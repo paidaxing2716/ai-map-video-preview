@@ -1,0 +1,39 @@
+:root{--ink:#25342e;--muted:#65736c;--paper:#e8e3d4;--panel:rgba(238,234,220,.94);--line:rgba(49,62,53,.25)}
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#d5d2c6;color:var(--ink);font-family:Inter,"Microsoft YaHei","PingFang SC",sans-serif}.topbar{height:62px;position:absolute;z-index:5;top:0;left:0;right:0;display:flex;align-items:center;justify-content:space-between;padding:0 24px;background:rgba(28,43,36,.94);color:#e9e5d8;box-shadow:0 3px 18px #15231b33}.brand{display:flex;align-items:center;gap:11px}.brand-mark{width:34px;height:34px;border:1px solid #a9b79e;display:grid;place-items:center;color:#d3d9b9;font-family:Georgia,serif;font-size:21px}.brand strong{display:block;font-family:Georgia,serif;font-size:13px;letter-spacing:2px}.brand small{display:block;margin-top:3px;color:#aeb9a9;font-size:10px;letter-spacing:1px}.status{font-size:12px;color:#c5cebd;display:flex;align-items:center;gap:8px}.status-dot{width:7px;height:7px;border-radius:50%;background:#d2aa60;box-shadow:0 0 8px #d2aa60}.workspace{position:absolute;inset:62px 0 34px;overflow:hidden}#map{position:absolute;inset:0;background:#9eabb0}.map-vignette{position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 110px #24372b40;z-index:1}.map-heading{position:absolute;z-index:3;top:25px;left:28px;padding:14px 18px;border-left:3px solid #c5a46b;background:linear-gradient(90deg,rgba(235,230,211,.94),rgba(235,230,211,.65),transparent);pointer-events:none}.eyebrow{font:10px Georgia,serif;letter-spacing:2px;color:#667266}.map-heading h1{font-family:Georgia,"Songti SC",serif;font-size:25px;letter-spacing:3px;margin:7px 0 4px;color:#26382d}.map-heading p{margin:0;font-size:11px;color:#667166;letter-spacing:1px}.panel{position:absolute;z-index:4;background:var(--panel);border:1px solid rgba(68,77,62,.25);box-shadow:0 5px 20px #1b2b2030;backdrop-filter:blur(8px)}.legend{top:28px;right:25px;width:154px;padding:13px 14px}.panel-title{font-family:Georgia,"Songti SC",serif;font-weight:bold;font-size:13px;letter-spacing:1px;padding-bottom:9px;margin-bottom:8px;border-bottom:1px solid var(--line)}.legend-row{display:flex;align-items:center;gap:9px;font-size:11px;margin:8px 0;color:#465249}.swatch{width:13px;height:9px;border:1px solid #6c7568}.india{background:#d6b36e}.pakistan{background:#769b78}.bangladesh{background:#c98758}.other{background:#c9c1a7}.line-swatch{width:13px;height:0;border-top:2px solid #4d5549}.dot-swatch{width:7px;height:7px;border-radius:50%;background:#f3e7c5;border:2px solid #4a584b}.tools{right:25px;bottom:26px;width:154px;padding:13px 14px}.tool-button{width:100%;border:1px solid #a6a997;background:#e5e0cf;color:#3d4b40;padding:8px 9px;text-align:left;font-size:11px;margin:3px 0;cursor:pointer}.tool-button:hover,.tool-button.active{background:#425a48;color:#f1ead8;border-color:#425a48}.tool-separator{height:1px;background:var(--line);margin:10px 0}.toggle-row{display:flex;justify-content:space-between;align-items:center;font-size:11px;margin:10px 0;color:#485449;cursor:pointer}.toggle-row input{accent-color:#526c53}.coordinate-readout{left:25px;bottom:25px;padding:9px 12px;display:flex;gap:14px;align-items:center;font-size:10px;color:#647066}.coordinate-readout strong{font:12px ui-monospace,monospace;color:#34453a}.map-caption{position:absolute;z-index:3;bottom:7px;left:50%;transform:translateX(-50%);font-size:10px;color:#f4f0e5;text-shadow:0 1px 4px #26382d;white-space:nowrap;pointer-events:none}.footer{position:absolute;bottom:0;left:0;right:0;height:34px;background:#263a30;color:#aeb9a8;display:flex;justify-content:space-between;align-items:center;padding:0 20px;font-size:9px;letter-spacing:1px}.maplibregl-ctrl-group{border-radius:0!important;box-shadow:0 2px 8px #17251d44!important}.maplibregl-ctrl-group button{background-color:#eee9d9!important}.city-marker{width:10px;height:10px;border-radius:50%;background:#f1dfb6;border:2px solid #33483a;box-shadow:0 0 0 3px #f1dfb655;cursor:pointer}.city-label{font-family:"Microsoft YaHei",sans-serif;font-size:11px;font-weight:600;color:#293b30;text-shadow:-1px -1px 0 #eee7d6,1px -1px 0 #eee7d6,-1px 1px 0 #eee7d6,1px 1px 0 #eee7d6;white-space:nowrap;pointer-events:none}.maplibregl-popup-content{background:#eee8d7;color:#344337;border-radius:0;font-family:"Microsoft YaHei",sans-serif;font-size:12px;box-shadow:0 3px 15px #17251d44}.maplibregl-popup-tip{border-top-color:#eee8d7!important}
+.city-marker-wrap{display:flex;align-items:center;gap:5px;transform:translateX(-5px);cursor:pointer;white-space:nowrap}.city-marker{display:block;flex:0 0 auto;width:10px;height:10px;border-radius:50%;background:#f1dfb6;border:2px solid #33483a;box-shadow:0 0 0 3px #f1dfb655}.city-label{display:inline-block;font-family:"Microsoft YaHei",sans-serif;font-size:11px;font-weight:700;color:#293b30;text-shadow:-1px -1px 0 #eee7d6,1px -1px 0 #eee7d6,-1px 1px 0 #eee7d6,1px 1px 0 #eee7d6;white-space:nowrap;pointer-events:none}
+
+/* ---- 纸张颗粒：纯 CSS 噪点，不引入背景图片，保持图层可编辑 ---- */
+.paper-grain{position:absolute;inset:0;pointer-events:none;z-index:2;opacity:.22;mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)' opacity='0.5'/></svg>");
+  background-size:180px 180px}
+
+/* ---- 军事地图风格城市标记：星形重点 + 定位针 ---- */
+.city-marker-wrap{display:flex;align-items:center;gap:5px;transform:translateX(-5px);cursor:pointer;white-space:nowrap}
+.city-pin{position:relative;display:block;flex:0 0 auto;width:9px;height:9px;border-radius:50%;
+  background:#e9d9ae;border:1.6px solid #2f4235;box-shadow:0 0 0 2.5px rgba(233,217,174,.42)}
+.city-pin::after{content:"";position:absolute;inset:-6px;border-radius:50%;border:1px solid rgba(47,66,53,.55);
+  animation:pin-pulse 3.4s ease-out infinite;pointer-events:none}
+@keyframes pin-pulse{0%{transform:scale(.55);opacity:.85}70%{transform:scale(1.5);opacity:0}100%{transform:scale(1.5);opacity:0}}
+.city-marker-wrap.is-capital .city-pin{width:11px;height:11px;border-radius:0;
+  clip-path:polygon(50% 0%,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%);
+  background:#d8b268;border:none;box-shadow:none}
+.city-marker-wrap.is-capital .city-pin::after{border-radius:50%;inset:-7px}
+.city-marker-wrap.is-capital .city-label{font-weight:800;letter-spacing:.4px}
+@media (prefers-reduced-motion:reduce){.city-pin::after{animation:none}}
+
+/* ---- V0.3 动画层标签（地理锚定，JS 用 map.project 定位） ---- */
+.anim-label{position:absolute;top:0;left:0;pointer-events:none;z-index:3;
+  padding:3px 8px;background:rgba(238,233,217,.94);color:#2b3d31;
+  font-family:"Microsoft YaHei",sans-serif;font-size:12px;font-weight:700;
+  border:1px solid rgba(68,77,62,.4);box-shadow:0 2px 8px #1b2b2030;
+  white-space:nowrap;letter-spacing:.3px}
+.anim-label::after{content:"";position:absolute;left:50%;bottom:-5px;transform:translateX(-50%);
+  width:0;height:0;border-left:4px solid transparent;border-right:4px solid transparent;
+  border-top:5px solid rgba(68,77,62,.4)}
+
+
+/* 南亚动态演示控件 */
+.demo-button{background:#425a48;color:#f4efdf;border-color:#425a48;font-weight:700}
+.demo-button:hover{background:#314738;color:#fff}
+.demo-button:disabled{opacity:.55;cursor:wait}
+.demo-status{font-size:10px;line-height:1.5;color:#657064;margin:7px 1px 2px;min-height:30px}

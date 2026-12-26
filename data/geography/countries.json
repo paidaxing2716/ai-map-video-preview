@@ -1,0 +1,13 @@
+{
+  "version": "0.4.0",
+  "records": [
+    {"id":"AFG","name":"阿富汗","nameEn":"Afghanistan","iso2":"AF","iso3":"AFG","isoNumeric":"004","sourceId":"iso-3166-reference","verificationStatus":"reference_code"},
+    {"id":"BGD","name":"孟加拉国","nameEn":"Bangladesh","iso2":"BD","iso3":"BGD","isoNumeric":"050","sourceId":"iso-3166-reference","verificationStatus":"reference_code"},
+    {"id":"BTN","name":"不丹","nameEn":"Bhutan","iso2":"BT","iso3":"BTN","isoNumeric":"064","sourceId":"iso-3166-reference","verificationStatus":"reference_code"},
+    {"id":"IND","name":"印度","nameEn":"India","iso2":"IN","iso3":"IND","isoNumeric":"356","sourceId":"iso-3166-reference","verificationStatus":"reference_code"},
+    {"id":"MDV","name":"马尔代夫","nameEn":"Maldives","iso2":"MV","iso3":"MDV","isoNumeric":"462","sourceId":"iso-3166-reference","verificationStatus":"reference_code"},
+    {"id":"NPL","name":"尼泊尔","nameEn":"Nepal","iso2":"NP","iso3":"NPL","isoNumeric":"524","sourceId":"iso-3166-reference","verificationStatus":"reference_code"},
+    {"id":"PAK","name":"巴基斯坦","nameEn":"Pakistan","iso2":"PK","iso3":"PAK","isoNumeric":"586","sourceId":"iso-3166-reference","verificationStatus":"reference_code"},
+    {"id":"LKA","name":"斯里兰卡","nameEn":"Sri Lanka","iso2":"LK","iso3":"LKA","isoNumeric":"144","sourceId":"iso-3166-reference","verificationStatus":"reference_code"}
+  ]
+}

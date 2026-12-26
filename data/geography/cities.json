@@ -1,0 +1,16 @@
+{
+  "version": "0.4.0",
+  "coordinateOrder": ["longitude", "latitude"],
+  "coordinateSystem": "WGS84",
+  "records": [
+    {"id":"new_delhi","name":"新德里","nameEn":"New Delhi","coordinates":[77.209,28.6139],"countryId":"IND","kind":"capital","sourceId":"legacy-mapjs-citydata","verificationStatus":"inherited_unverified"},
+    {"id":"islamabad","name":"伊斯兰堡","nameEn":"Islamabad","coordinates":[73.0479,33.6844],"countryId":"PAK","kind":"capital","sourceId":"legacy-mapjs-citydata","verificationStatus":"inherited_unverified"},
+    {"id":"karachi","name":"卡拉奇","nameEn":"Karachi","coordinates":[67.0011,24.8607],"countryId":"PAK","kind":"port","sourceId":"legacy-mapjs-citydata","verificationStatus":"inherited_unverified"},
+    {"id":"dhaka","name":"达卡","nameEn":"Dhaka","coordinates":[90.4125,23.8103],"countryId":"BGD","kind":"capital","sourceId":"legacy-mapjs-citydata","verificationStatus":"inherited_unverified"},
+    {"id":"kolkata","name":"加尔各答","nameEn":"Kolkata","coordinates":[88.3639,22.5726],"countryId":"IND","kind":"port","sourceId":"legacy-mapjs-citydata","verificationStatus":"inherited_unverified"},
+    {"id":"kathmandu","name":"加德满都","nameEn":"Kathmandu","coordinates":[85.324,27.7172],"countryId":"NPL","kind":"capital","sourceId":"legacy-mapjs-citydata","verificationStatus":"inherited_unverified"},
+    {"id":"colombo","name":"科伦坡","nameEn":"Colombo","coordinates":[79.8612,6.9271],"countryId":"LKA","kind":"capital","sourceId":"legacy-mapjs-citydata","verificationStatus":"inherited_unverified"},
+    {"id":"kabul","name":"喀布尔","nameEn":"Kabul","coordinates":[69.2075,34.5553],"countryId":"AFG","kind":"capital","sourceId":"legacy-mapjs-citydata","verificationStatus":"inherited_unverified"},
+    {"id":"lahore","name":"拉合尔","nameEn":"Lahore","coordinates":[74.3587,31.5204],"countryId":"PAK","kind":"city","sourceId":"legacy-mapjs-citydata","verificationStatus":"inherited_unverified"}
+  ]
+}

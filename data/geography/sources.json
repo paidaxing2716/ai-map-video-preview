@@ -1,0 +1,22 @@
+{
+  "version": "0.4.0",
+  "records": [
+    {
+      "id": "legacy-mapjs-citydata",
+      "type": "project_legacy_data",
+      "description": "Coordinates copied unchanged from the V0.3 js/map.js cityData array.",
+      "uri": null,
+      "scope": "The nine city coordinates already used by the map engine.",
+      "limitations": "This record documents code provenance only. It is not an independent geographic authority and does not certify coordinate accuracy.",
+      "verificationStatus": "not_independently_verified"
+    },
+    {
+      "id": "iso-3166-reference",
+      "type": "standard_reference",
+      "description": "ISO 3166 country identifiers (alpha-2, alpha-3 and numeric codes).",
+      "uri": "https://www.iso.org/iso-3166-country-codes.html",
+      "scope": "Country identifiers only; not country boundary geometry.",
+      "verificationStatus": "reference_code"
+    }
+  ]
+}

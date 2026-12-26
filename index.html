@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>地图视频 MVP · 南亚军事历史地图</title>
+  <link href="https://unpkg.com/maplibre-gl@5.6.2/dist/maplibre-gl.css" rel="stylesheet" />
+  <link href="./css/style.css" rel="stylesheet" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><span class="brand-mark">M</span><div><strong>MAP VIDEO LAB</strong><small>地图视频引擎 · MVP 01</small></div></div>
+    <div class="status"><span class="status-dot"></span><span id="statusText">正在加载地图数据…</span></div>
+  </header>
+  <main class="workspace">
+    <div id="map" aria-label="南亚地图"></div>
+    <div class="map-vignette"></div>
+    <div class="paper-grain"></div>
+    <section class="map-heading">
+      <div class="eyebrow">GEOPOLITICAL ATLAS / SOUTH ASIA</div>
+      <h1>南亚地缘地图</h1>
+      <p>国家边界 · 地形阴影 · 地理坐标绑定</p>
+    </section>
+    <aside class="legend panel">
+      <div class="panel-title">地图图例</div>
+      <div class="legend-row"><i class="swatch india"></i>印度</div>
+      <div class="legend-row"><i class="swatch pakistan"></i>巴基斯坦</div>
+      <div class="legend-row"><i class="swatch bangladesh"></i>孟加拉国</div>
+      <div class="legend-row"><i class="swatch other"></i>其他国家</div>
+      <div class="legend-row"><i class="line-swatch"></i>国界线</div>
+      <div class="legend-row"><i class="dot-swatch"></i>城市位置</div>
+    </aside>
+    <aside class="tools panel">
+      <div class="panel-title">地图控制</div>
+      <button id="southAsiaBtn" class="tool-button active">南亚全景</button>
+      <button id="indiaBtn" class="tool-button">聚焦印度</button>
+      <button id="bengalBtn" class="tool-button">聚焦孟加拉湾</button>
+      <div class="tool-separator"></div>
+      <button id="playDemoBtn" class="tool-button demo-button">▶ 播放南亚动态演示</button>
+      <button id="resetDemoBtn" class="tool-button">重置地图</button>
+      <p id="demoStatus" class="demo-status" aria-live="polite">准备就绪：可播放完整地图讲解</p>
+      <div class="tool-separator"></div>
+      <label class="toggle-row"><span>地形阴影</span><input id="hillshadeToggle" type="checkbox" checked><b></b></label>
+      <label class="toggle-row"><span>城市标记</span><input id="citiesToggle" type="checkbox" checked><b></b></label>
+      <label class="toggle-row"><span>国家名称</span><input id="labelsToggle" type="checkbox" checked><b></b></label>
+    </aside>
+    <div class="coordinate-readout panel"><span>经度 / 纬度</span><strong id="coords">—</strong></div>
+    <div class="map-caption">示范地图使用现代国家边界，仅用于验证地图引擎，不代表任何历史年份的政治边界。</div>
+  </main>
+  <footer class="footer"><span>MAP VIDEO LAB</span><span>Natural Earth / World Atlas · MapLibre GL JS</span><span>第一阶段：地图引擎验证</span></footer>
+  <script type="module" src="./js/map.js"></script>
+  <script type="module" src="./js/animations.js"></script>
+  <script type="module" src="./js/demo.js"></script>
+</body>
+</html>

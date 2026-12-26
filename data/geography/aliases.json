@@ -1,0 +1,24 @@
+{
+  "version": "0.4.0",
+  "cityAliases": {
+    "new_delhi": ["Delhi","德里"],
+    "islamabad": [],
+    "karachi": [],
+    "dhaka": [],
+    "kolkata": ["Calcutta","加尔各答市"],
+    "kathmandu": [],
+    "colombo": [],
+    "kabul": [],
+    "lahore": []
+  },
+  "countryAliases": {
+    "AFG": ["Afghanistan","阿富汗"],
+    "BGD": ["Bangladesh","孟加拉国"],
+    "BTN": ["Bhutan","不丹"],
+    "IND": ["India","印度"],
+    "MDV": ["Maldives","马尔代夫"],
+    "NPL": ["Nepal","尼泊尔"],
+    "PAK": ["Pakistan","巴基斯坦"],
+    "LKA": ["Sri Lanka","斯里兰卡"]
+  }
+}

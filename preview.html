@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101a22">
+  <title>Map Video Lab · 在线预览中心</title>
+  <style>
+    :root{color-scheme:dark;--bg:#101a22;--panel:#172630;--line:#29404b;--muted:#9bb0b9;--text:#eaf1f2;--accent:#d5a85c}
+    *{box-sizing:border-box}
+    body{margin:0;background:radial-gradient(ellipse at 15% 0%,#213743 0,transparent 42%),var(--bg);color:var(--text);font:15px/1.5 Inter,"Segoe UI","Microsoft YaHei",sans-serif}
+    header{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:18px clamp(16px,4vw,52px);border-bottom:1px solid var(--line);background:#101a22eF}
+    .brand{display:flex;align-items:center;gap:12px}.mark{display:grid;place-items:center;width:38px;height:38px;border:1px solid #8d7449;border-radius:10px;color:var(--accent);font-weight:800}
+    h1{margin:0;font-size:18px;letter-spacing:.08em}.sub{color:var(--muted);font-size:12px;margin-top:2px}
+    .tag{border:1px solid var(--line);border-radius:99px;padding:6px 11px;color:#b9cbd0;font-size:12px;white-space:nowrap}
+    main{max-width:1600px;margin:auto;padding:24px clamp(12px,3vw,40px) 36px}
+    .intro{display:flex;justify-content:space-between;align-items:end;gap:20px;margin:0 0 16px}
+    .eyebrow{color:var(--accent);font-size:11px;letter-spacing:.16em;font-weight:700}
+    h2{font-size:25px;margin:5px 0 4px}.desc{color:var(--muted);margin:0;font-size:13px}
+    .actions{display:flex;gap:9px;flex-wrap:wrap}
+    button,a{font:inherit;text-decoration:none;cursor:pointer;border:1px solid var(--line);border-radius:8px;padding:9px 14px;color:var(--text);background:var(--panel)}
+    button.primary{background:var(--accent);border-color:var(--accent);color:#1b211f;font-weight:700}
+    button:disabled{opacity:.5;cursor:wait}
+    .frame-wrap{overflow:hidden;border:1px solid var(--line);border-radius:13px;background:#0b1319;box-shadow:0 18px 60px #0005}
+    iframe{display:block;width:100%;height:min(78vh,900px);min-height:620px;border:0;background:#0b1319}
+    .foot{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:var(--muted);font-size:12px;padding:13px 3px}
+    .foot strong{color:#d6e0e2;font-weight:600}
+    @media(max-width:700px){header{align-items:flex-start}.tag{display:none}.intro{align-items:flex-start;flex-direction:column}h2{font-size:21px}iframe{height:76vh;min-height:600px}}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand"><div class="mark">M</div><div><h1>MAP VIDEO LAB</h1><div class="sub">在线预览中心 · DEVELOPMENT PREVIEW</div></div></div>
+    <div class="tag">FEATURE BRANCH · V0.4</div>
+  </header>
+  <main>
+    <section class="intro">
+      <div><div class="eyebrow">INTERACTIVE MAP DEMO / SOUTH ASIA</div><h2>南亚地图动态演示</h2><p class="desc">直接在浏览器中查看当前开发版本。点击播放即可运行完整镜头流程，无需下载视频或压缩包。</p></div>
+      <div class="actions">
+        <button class="primary" id="play">▶ 播放演示</button>
+        <button id="reset">↺ 重置地图</button>
+        <a href="./index.html" target="_blank" rel="noopener">单独打开地图 ↗</a>
+      </div>
+    </section>
+    <div class="frame-wrap"><iframe id="mapFrame" src="./index.html" title="南亚地图交互式预览" loading="eager"></iframe></div>
+    <div class="foot"><span><strong>预览说明：</strong>这是实时运行的交互式地图，不是预先渲染的视频文件。</span><span id="connection">正在载入地图…</span></div>
+  </main>
+  <script>
+    const frame = document.getElementById('mapFrame');
+    const play = document.getElementById('play');
+    const reset = document.getElementById('reset');
+    const connection = document.getElementById('connection');
+    frame.addEventListener('load', () => { connection.textContent = '地图页面已载入 · 等待地图数据就绪'; });
+    function trigger(id) {
+      const doc = frame.contentDocument;
+      const target = doc && doc.getElementById(id);
+      if (!target) { connection.textContent = '地图尚未就绪，请稍候再试'; return; }
+      target.click();
+      connection.textContent = id === 'playDemoBtn' ? '演示正在播放…' : '正在重置地图…';
+    }
+    play.addEventListener('click', () => trigger('playDemoBtn'));
+    reset.addEventListener('click', () => trigger('resetDemoBtn'));
+    setInterval(() => {
+      try {
+        const status = frame.contentDocument?.getElementById('demoStatus')?.textContent;
+        if (status) connection.textContent = status;
+      } catch (_) {}
+    }, 800);
+  </script>
+</body>
+</html>

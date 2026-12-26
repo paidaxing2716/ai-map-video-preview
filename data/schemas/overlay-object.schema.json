@@ -1,67 +1,96 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://ai-map-video.local/schemas/overlay-object.schema.json",
-  "title": "Scene Overlay Object",
+  "title": "Scene Object (V0.6 canonical + legacy input)",
   "type": "object",
-  "additionalProperties": false,
-  "required": ["id", "type", "coordinateSpace", "position"],
+  "additionalProperties": true,
+  "required": ["id", "type"],
   "properties": {
     "id": { "type": "string", "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]*$" },
-    "type": { "enum": ["image", "pip", "label"] },
-    "coordinateSpace": { "enum": ["geographic", "canvas-normalized"] },
-    "position": {},
+    "type": { "enum": ["image", "pip", "label", "character", "icon", "flag", "text"] },
     "assetUrl": { "type": "string", "minLength": 1 },
     "text": { "type": "string", "minLength": 1 },
     "alt": { "type": "string" },
     "caption": { "type": "string" },
-    "anchor": { "enum": ["center", "bottom-center", "top-left"], "default": "center" },
-    "width": { "type": "number", "exclusiveMinimum": 0 },
-    "height": { "type": "number", "exclusiveMinimum": 0 },
-    "opacity": { "type": "number", "minimum": 0, "maximum": 1 },
-    "scale": { "type": "number", "exclusiveMinimum": 0 },
-    "rotation": { "type": "number" },
-    "zIndex": { "type": "integer" },
-    "visible": { "type": "boolean" }
-  },
-  "allOf": [
-    {
-      "if": { "properties": { "coordinateSpace": { "const": "geographic" } } },
-      "then": {
-        "properties": {
-          "position": {
-            "type": "array",
-            "prefixItems": [
+    "visible": { "type": "boolean", "default": true },
+    "transform": {
+      "type": "object",
+      "required": ["coordinateSpace", "position"],
+      "properties": {
+        "coordinateSpace": { "enum": ["geographic", "canvas-normalized"] },
+        "position": {},
+        "size": {
+          "type": "object",
+          "properties": {
+            "width": { "type": "number", "exclusiveMinimum": 0 },
+            "height": { "type": "number", "exclusiveMinimum": 0 },
+            "unit": { "const": "px", "default": "px" }
+          },
+          "additionalProperties": false
+        },
+        "anchor": { "enum": ["center", "bottom-center", "top-left"], "default": "center" },
+        "rotation": { "type": "number", "default": 0 },
+        "scale": {
+          "type": "object",
+          "properties": {
+            "x": { "type": "number", "exclusiveMinimum": 0, "default": 1 },
+            "y": { "type": "number", "exclusiveMinimum": 0, "default": 1 }
+          },
+          "required": ["x", "y"],
+          "additionalProperties": false
+        },
+        "opacity": { "type": "number", "minimum": 0, "maximum": 1, "default": 1 }
+      },
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": { "properties": { "coordinateSpace": { "const": "geographic" } } },
+          "then": { "properties": { "position": {
+            "type": "array", "prefixItems": [
               { "type": "number", "minimum": -180, "maximum": 180 },
               { "type": "number", "minimum": -90, "maximum": 90 }
-            ],
-            "minItems": 2,
-            "maxItems": 2
-          }
+            ], "minItems": 2, "maxItems": 2
+          } } }
+        },
+        {
+          "if": { "properties": { "coordinateSpace": { "const": "canvas-normalized" } } },
+          "then": { "properties": { "position": {
+            "type": "object", "required": ["x", "y"], "additionalProperties": false,
+            "properties": { "x": { "type": "number", "minimum": 0, "maximum": 1 }, "y": { "type": "number", "minimum": 0, "maximum": 1 } }
+          } } }
         }
-      }
+      ]
     },
-    {
-      "if": { "properties": { "coordinateSpace": { "const": "canvas-normalized" } } },
-      "then": {
-        "properties": {
-          "position": {
-            "type": "object",
-            "required": ["x", "y"],
-            "additionalProperties": false,
-            "properties": {
-              "x": { "type": "number", "minimum": 0, "maximum": 1 },
-              "y": { "type": "number", "minimum": 0, "maximum": 1 }
-            }
-          }
-        }
-      }
+    "composition": {
+      "type": "object",
+      "properties": {
+        "layer": { "type": "string", "minLength": 1, "default": "objects" },
+        "zIndex": { "type": "integer", "default": 1 }
+      },
+      "additionalProperties": false
     },
+    "coordinateSpace": { "enum": ["geographic", "canvas-normalized"] },
+    "position": {},
+    "width": { "type": "number", "exclusiveMinimum": 0 },
+    "height": { "type": "number", "exclusiveMinimum": 0 },
+    "anchor": { "enum": ["center", "bottom-center", "top-left"] },
+    "opacity": { "type": "number", "minimum": 0, "maximum": 1 },
+    "scale": { "oneOf": [{ "type": "number", "exclusiveMinimum": 0 }, { "type": "object", "required": ["x", "y"] }] },
+    "rotation": { "type": "number" },
+    "zIndex": { "type": "integer" },
+    "layer": { "type": "string" }
+  },
+  "anyOf": [
+    { "required": ["transform"] },
+    { "required": ["coordinateSpace", "position"] }
+  ],
+  "allOf": [
     {
-      "if": { "properties": { "type": { "enum": ["image", "pip"] } } },
+      "if": { "properties": { "type": { "enum": ["image", "pip", "character", "icon", "flag"] } } },
       "then": { "required": ["assetUrl"] }
     },
     {
-      "if": { "properties": { "type": { "const": "label" } } },
+      "if": { "properties": { "type": { "enum": ["label", "text"] } } },
       "then": { "required": ["text"] }
     }
   ]

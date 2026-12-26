@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ai-map-video.local/schemas/scene-document.schema.json",
+  "title": "V0.6 Scene Document",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "id", "objects"],
+  "properties": {
+    "schemaVersion": { "const": "0.6.0" },
+    "id": { "type": "string", "minLength": 1 },
+    "objects": {
+      "type": "array",
+      "items": { "$ref": "overlay-object.schema.json" }
+    }
+  }
+}

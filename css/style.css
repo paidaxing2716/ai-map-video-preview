@@ -84,3 +84,9 @@
 /* Keep the long legacy control panel below the map legend at normal desktop heights. */
 .tools{top:230px;bottom:26px;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin}
 @media(max-height:650px){.legend{top:12px;padding:8px 14px}.legend-row{margin:5px 0}.tools{top:192px;bottom:12px}}
+
+/* V0.7 frame readiness feedback; keep navigation left of the long right panel. */
+.timeline-ready{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:10px;color:#435247;min-height:24px}
+.timeline-ready span{overflow-wrap:anywhere}
+.timeline-ready .tool-button{width:auto;flex-shrink:0;padding:5px 7px}
+.maplibregl-ctrl-bottom-right{right:188px!important}

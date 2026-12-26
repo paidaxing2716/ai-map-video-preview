@@ -1,0 +1,446 @@
+{
+  "schemaVersion": "0.7.0",
+  "id": "scene.v07.asset-readiness-preview",
+  "durationMs": 6000,
+  "fps": 10,
+  "camera": [
+    {
+      "timeMs": 0,
+      "center": [
+        79.5,
+        23.5
+      ],
+      "zoom": 3.45,
+      "bearing": 0,
+      "pitch": 0,
+      "easing": "ease-in-out"
+    },
+    {
+      "timeMs": 3000,
+      "center": [
+        76.5,
+        20
+      ],
+      "zoom": 4.2,
+      "bearing": 0,
+      "pitch": 0,
+      "easing": "linear"
+    },
+    {
+      "timeMs": 6000,
+      "center": [
+        80,
+        15
+      ],
+      "zoom": 4.5,
+      "bearing": 0,
+      "pitch": 0
+    }
+  ],
+  "objects": [
+    {
+      "startMs": 0,
+      "endMs": 6000,
+      "object": {
+        "id": "tl-traveler",
+        "type": "character",
+        "alt": "行旅人物示意",
+        "transform": {
+          "coordinateSpace": "geographic",
+          "position": [
+            72.88,
+            19.08
+          ],
+          "size": {
+            "width": 72,
+            "height": 96
+          },
+          "anchor": "bottom-center"
+        },
+        "composition": {
+          "layer": "objects",
+          "zIndex": 1
+        },
+        "assetId": "character.ming.traveler.prototype"
+      }
+    },
+    {
+      "startMs": 0,
+      "endMs": 3000,
+      "object": {
+        "id": "tl-title-a",
+        "type": "label",
+        "text": "01 · 示意航线与城市位置",
+        "transform": {
+          "coordinateSpace": "canvas-normalized",
+          "position": {
+            "x": 0.5,
+            "y": 0.83
+          }
+        },
+        "composition": {
+          "layer": "text"
+        }
+      }
+    },
+    {
+      "startMs": 3000,
+      "endMs": 6000,
+      "object": {
+        "id": "tl-title-b",
+        "type": "label",
+        "text": "02 · 示意地图动效与双视频",
+        "transform": {
+          "coordinateSpace": "canvas-normalized",
+          "position": {
+            "x": 0.5,
+            "y": 0.83
+          }
+        },
+        "composition": {
+          "layer": "text"
+        }
+      }
+    },
+    {
+      "startMs": 0,
+      "endMs": 6000,
+      "object": {
+        "id": "tl-video-a",
+        "type": "video",
+        "alt": "航路片段 A",
+        "transform": {
+          "coordinateSpace": "canvas-normalized",
+          "position": {
+            "x": 0.055,
+            "y": 0.19
+          },
+          "anchor": "top-left",
+          "size": {
+            "width": 280,
+            "height": 158
+          }
+        },
+        "composition": {
+          "layer": "media",
+          "zIndex": 0
+        },
+        "media": {
+          "inMs": 500,
+          "outMs": 5500,
+          "muted": true
+        },
+        "assetId": "video.maritime-route.prototype"
+      }
+    },
+    {
+      "startMs": 2000,
+      "endMs": 5500,
+      "object": {
+        "id": "tl-video-b",
+        "type": "video",
+        "alt": "航路片段 B",
+        "transform": {
+          "coordinateSpace": "canvas-normalized",
+          "position": {
+            "x": 0.055,
+            "y": 0.41
+          },
+          "anchor": "top-left",
+          "size": {
+            "width": 260,
+            "height": 147
+          }
+        },
+        "composition": {
+          "layer": "media",
+          "zIndex": 1
+        },
+        "media": {
+          "inMs": 1000,
+          "outMs": 5500,
+          "muted": true
+        },
+        "assetId": "video.maritime-route.prototype"
+      }
+    },
+    {
+      "startMs": 5000,
+      "endMs": 6000,
+      "object": {
+        "id": "tl-archive",
+        "type": "pip",
+        "assetId": "image.archive.maritime-route.prototype",
+        "alt": "航线档案插画（技术示意）",
+        "caption": "示意航线 · 项目原型插画",
+        "transform": {
+          "coordinateSpace": "canvas-normalized",
+          "position": {
+            "x": 0.055,
+            "y": 0.19
+          },
+          "anchor": "top-left",
+          "size": {
+            "width": 280,
+            "height": 180
+          }
+        },
+        "composition": {
+          "layer": "media",
+          "zIndex": 0
+        }
+      }
+    }
+  ],
+  "clips": [
+    {
+      "id": "traveler-position",
+      "type": "object",
+      "targetId": "tl-traveler",
+      "startMs": 0,
+      "animation": {
+        "durationMs": 6000,
+        "tracks": {
+          "position": [
+            {
+              "timeMs": 0,
+              "value": [
+                72.88,
+                19.08
+              ]
+            },
+            {
+              "timeMs": 6000,
+              "value": [
+                78.12,
+                9.92
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "traveler-scale",
+      "type": "object",
+      "targetId": "tl-traveler",
+      "startMs": 1000,
+      "animation": {
+        "durationMs": 4000,
+        "tracks": {
+          "scale.x": [
+            {
+              "timeMs": 0,
+              "value": 1
+            },
+            {
+              "timeMs": 4000,
+              "value": 1.5
+            }
+          ],
+          "scale.y": [
+            {
+              "timeMs": 0,
+              "value": 1
+            },
+            {
+              "timeMs": 4000,
+              "value": 1.5
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "a-media",
+      "type": "media",
+      "targetId": "tl-video-a",
+      "startMs": 0,
+      "durationMs": 5000
+    },
+    {
+      "id": "b-media",
+      "type": "media",
+      "targetId": "tl-video-b",
+      "startMs": 2000,
+      "durationMs": 3500,
+      "sourceOffsetMs": 500
+    },
+    {
+      "id": "b-fade",
+      "type": "object",
+      "targetId": "tl-video-b",
+      "startMs": 2000,
+      "animation": {
+        "durationMs": 500,
+        "tracks": {
+          "opacity": [
+            {
+              "timeMs": 0,
+              "value": 0
+            },
+            {
+              "timeMs": 500,
+              "value": 1
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "mapEffects": [
+    {
+      "id": "bay-region",
+      "type": "region-highlight",
+      "country": "BGD",
+      "startMs": 2000,
+      "endMs": 5500,
+      "progress": [
+        {
+          "timeMs": 0,
+          "value": 0
+        },
+        {
+          "timeMs": 1000,
+          "value": 1
+        },
+        {
+          "timeMs": 3000,
+          "value": 1
+        },
+        {
+          "timeMs": 3500,
+          "value": 0
+        }
+      ]
+    },
+    {
+      "id": "coastal-route",
+      "type": "path",
+      "points": [
+        {
+          "city": "karachi"
+        },
+        {
+          "coordinates": [
+            72.88,
+            19.08
+          ]
+        },
+        {
+          "coordinates": [
+            70.8,
+            17.1
+          ]
+        },
+        {
+          "coordinates": [
+            73.2,
+            10.8
+          ]
+        },
+        {
+          "city": "colombo"
+        }
+      ],
+      "startMs": 0,
+      "endMs": 6000,
+      "progress": [
+        {
+          "timeMs": 0,
+          "value": 0
+        },
+        {
+          "timeMs": 4500,
+          "value": 1
+        },
+        {
+          "timeMs": 6000,
+          "value": 1
+        }
+      ]
+    },
+    {
+      "id": "east-arrow",
+      "type": "arrow",
+      "points": [
+        {
+          "city": "new_delhi"
+        },
+        {
+          "city": "kolkata"
+        }
+      ],
+      "startMs": 1200,
+      "endMs": 5000,
+      "progress": [
+        {
+          "timeMs": 0,
+          "value": 0
+        },
+        {
+          "timeMs": 3000,
+          "value": 1
+        },
+        {
+          "timeMs": 3800,
+          "value": 1
+        }
+      ]
+    },
+    {
+      "id": "delhi-pulse",
+      "type": "point-highlight",
+      "target": {
+        "city": "new_delhi"
+      },
+      "startMs": 500,
+      "endMs": 4500,
+      "progress": [
+        {
+          "timeMs": 0,
+          "value": 0
+        },
+        {
+          "timeMs": 1500,
+          "value": 1
+        },
+        {
+          "timeMs": 1501,
+          "value": 0
+        },
+        {
+          "timeMs": 3000,
+          "value": 1
+        },
+        {
+          "timeMs": 3001,
+          "value": 0
+        },
+        {
+          "timeMs": 4000,
+          "value": 1
+        }
+      ]
+    },
+    {
+      "id": "kolkata-marker",
+      "type": "marker",
+      "target": {
+        "city": "kolkata"
+      },
+      "startMs": 1600,
+      "endMs": 6000,
+      "progress": [
+        {
+          "timeMs": 0,
+          "value": 0
+        },
+        {
+          "timeMs": 400,
+          "value": 1
+        }
+      ]
+    }
+  ]
+}

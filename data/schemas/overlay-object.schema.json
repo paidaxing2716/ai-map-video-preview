@@ -336,6 +336,11 @@
           "default": "contain"
         }
       }
+    },
+    "assetId": {
+      "type": "string",
+      "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]*$",
+      "description": "V0.7 timeline input only; resolve via asset manifest before overlay creation."
     }
   },
   "anyOf": [
@@ -367,8 +372,27 @@
         }
       },
       "then": {
-        "required": [
-          "assetUrl"
+        "oneOf": [
+          {
+            "required": [
+              "assetUrl"
+            ],
+            "not": {
+              "required": [
+                "assetId"
+              ]
+            }
+          },
+          {
+            "required": [
+              "assetId"
+            ],
+            "not": {
+              "required": [
+                "assetUrl"
+              ]
+            }
+          }
         ]
       }
     },
@@ -386,7 +410,12 @@
       "then": {
         "required": [
           "text"
-        ]
+        ],
+        "not": {
+          "required": [
+            "assetId"
+          ]
+        }
       }
     },
     {
@@ -429,8 +458,27 @@
         }
       },
       "then": {
-        "required": [
-          "assetUrl"
+        "oneOf": [
+          {
+            "required": [
+              "assetUrl"
+            ],
+            "not": {
+              "required": [
+                "assetId"
+              ]
+            }
+          },
+          {
+            "required": [
+              "assetId"
+            ],
+            "not": {
+              "required": [
+                "assetUrl"
+              ]
+            }
+          }
         ]
       }
     }

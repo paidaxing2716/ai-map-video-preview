@@ -1,3 +1,4 @@
+import { bounded } from './frame-readiness.js';
 import { normalizeVideoMedia, validateVideoMedia, resolveVideoRange, createVideoMediaAdapter } from './video-media.js';
 
 const COORDINATE_SPACES = new Set(['geographic', 'canvas-normalized', 'parent-local']);
@@ -445,6 +446,7 @@ export function createOverlayEngine({ map, container } = {}) {
 
   function syncContent(record) {
     const { object, element } = record;
+    record.decodedSource = null;
     if (object.type === 'video') {
       record.media.configure(object);
       return;
@@ -661,6 +663,42 @@ export function createOverlayEngine({ map, container } = {}) {
     };
   }
 
+  function getVisualState(id) {
+    const record=objects.get(id);
+    if(!record) return null;
+    const {object,element}=record;
+    const displayed=element.style.display!=='none' && element.isConnected!==false;
+    if (record.media) return {...record.media.getVisualState(),displayed};
+    if (TEXT_TYPES.has(object.type)) return {kind:'text',status:'ready',displayed};
+    const img=object.type==='pip'?element.querySelector('img'):element;
+    const src=img?.currentSrc||img?.src;
+    const broken=img?.complete && !img.naturalWidth;
+    return {kind:'image',status:broken?'error':img?.complete&&img.naturalWidth>0&&record.decodedSource===src?'ready':'pending',
+      sourceUrl:src,width:img?.naturalWidth??0,height:img?.naturalHeight??0,displayed,
+      error:broken?'图片未成功解码':null};
+  }
+
+  async function waitForVisual(id,{signal,timeoutMs=10000}={}) {
+    const record=objects.get(id);
+    if(!record) return {ok:false,error:'对象不存在：'+id};
+    try {
+      if(record.media) {
+        const ready=await bounded(record.media.ready(),{signal,timeoutMs,label:id});
+        if(!ready.ok) throw new Error(ready.error);
+      } else if(!TEXT_TYPES.has(record.object.type)) {
+        const img=record.object.type==='pip'?record.element.querySelector('img'):record.element;
+        const src=img.src;
+        await bounded(img.decode(),{signal,timeoutMs,label:id+' 图片'});
+        if(signal?.aborted||objects.get(id)!==record||img.src!==src) throw new Error('图片准备已取消或更换');
+        record.decodedSource=img.currentSrc||img.src;
+      }
+      if(signal?.aborted||objects.get(id)!==record) throw new Error('素材准备已取消');
+      const visual=getVisualState(id);
+      if(visual.status!=='ready') throw new Error(visual.error||'素材尚未绘制');
+      return {ok:true,visual};
+    } catch(e) {return {ok:false,error:id+'：'+e.message};}
+  }
+
   function getFrameState(id) {
     const record = objects.get(id);
     if (!record) return null;
@@ -694,7 +732,7 @@ export function createOverlayEngine({ map, container } = {}) {
   return {
     add, update, setZIndex, setLayerOrder, remove, setVisible, sample, clearAnimation, get, render, destroy,
     list: (filter = {}) => [...objects.values()].filter(record => !filter.groupId || record.object.composition.groupId === filter.groupId).map(record => record.object.id),
-    setGroupVisible, getFrameState, applyFrame, clearFrame,
+    setGroupVisible, getFrameState, getVisualState, waitForVisual, applyFrame, clearFrame,
     getMediaState: id => objects.get(id)?.media?.getState() ?? null,
     waitForMedia: id => Promise.resolve(mediaCommand(id, 'ready')),
     playMedia: id => Promise.resolve(mediaCommand(id, 'play')),

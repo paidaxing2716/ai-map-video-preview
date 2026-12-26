@@ -57,7 +57,7 @@ export function createVideoMediaAdapter(video, initialObject, { frame = video, s
   let revision = 0, command = 0, readyPromise;
   const waiters = new Set();
   const context = surface?.getContext?.('2d');
-  let paintRequest = null;
+  let paintRequest = null, paintedTimeMs = null, paintError = null;
 
   // Paint decoded frames into a normal canvas layer. Direct Chromium video
   // compositing above MapLibre's WebGL canvas can leave a mirrored blank
@@ -68,7 +68,11 @@ export function createVideoMediaAdapter(video, initialObject, { frame = video, s
       surface.width = video.videoWidth;
       surface.height = video.videoHeight;
     }
-    context.drawImage(video, 0, 0, surface.width, surface.height);
+    try {
+      context.drawImage(video, 0, 0, surface.width, surface.height);
+      paintedTimeMs = video.currentTime * 1000;
+      paintError = null;
+    } catch (e) { paintedTimeMs = null; paintError = e.message; }
   }
   function paintTick() {
     paintRequest = null;
@@ -173,6 +177,7 @@ export function createVideoMediaAdapter(video, initialObject, { frame = video, s
     cancelWaiters();
     wantsPlay = false;
     video.pause();
+    paintedTimeMs = null; paintError = null;
     if (context && surface) context.clearRect(0, 0, surface.width, surface.height);
     range = null;
     prepared = false;
@@ -203,6 +208,15 @@ export function createVideoMediaAdapter(video, initialObject, { frame = video, s
       seeking: video.seeking,
       error: failure
     };
+  }
+
+  function getVisualState() {
+    const state = getState();
+    return {kind:'video', status:state.error || paintError ? 'error' :
+      prepared && !video.seeking && video.readyState >= 2 && paintedTimeMs !== null ? 'ready' : 'pending',
+      sourceUrl:video.currentSrc||video.src,width:video.videoWidth,height:video.videoHeight,durationMs:state.sourceDurationMs,
+      nativeReadyState:video.readyState,sourceTimeMs:state.sourceTimeMs,paintedTimeMs,
+      surfaceWidth:surface?.width??null,surfaceHeight:surface?.height??null,error:state.error||paintError};
   }
 
   async function ready() {
@@ -316,5 +330,6 @@ export function createVideoMediaAdapter(video, initialObject, { frame = video, s
   video.addEventListener('ended', enforceBoundary);
   video.addEventListener('error', onError);
   configure(initialObject);
-  return { configure, getState, ready, play, pause, seek, destroy };
+  return { configure, getState, getVisualState, ready, play, pause, seek, destroy };
 }
+

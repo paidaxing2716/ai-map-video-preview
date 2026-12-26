@@ -1,3 +1,5 @@
+import { createAssetResolver } from './asset-resolver.js';
+import { createMapReadinessMonitor } from './frame-readiness.js';
 import { createTimelineEngine } from './timeline-engine.js';
 import { createMapEffectRenderer } from './map-effect-engine.js';
 
@@ -8,7 +10,20 @@ const closeButton = document.getElementById('timelineCloseBtn');
 const slider = document.getElementById('timelineSeek');
 const time = document.getElementById('timelineTime');
 const status = document.getElementById('timelineStatus');
-let engine, unlocked = [], opening = false, active = false;
+const readyStatus=document.getElementById('timelineReadyStatus');
+const checkButton=document.getElementById('timelineCheckBtn');
+let checkVersion=0;
+async function checkFrame(){
+  const ticket=++checkVersion;
+  checkButton.disabled=true; readyStatus.textContent='检查当前帧…';
+  const result=await engine.waitForFrameReady();
+  if(ticket!==checkVersion||!active)return;
+  const report=result.readiness, count=report.preparation.filter(r=>r.status==='ready').length;
+  readyStatus.textContent=result.ok?'帧已就绪 · '+count+'/'+report.preparation.length+' 对象 · 地图已渲染':
+    '帧未就绪：'+result.error;
+  checkButton.disabled=!['paused','ended'].includes(engine.getState().status);
+}
+let engine, unlocked = [], opening = false, active = false, openVersion=0;
 
 function render(state) {
   slider.max = state.durationMs || 1;
@@ -17,8 +32,12 @@ function render(state) {
   playButton.disabled = state.status === 'loading' || state.status === 'idle' || state.status === 'error' || state.status === 'seeking';
   slider.disabled = state.status === 'loading' || state.status === 'idle';
   playButton.textContent = state.status === 'playing' ? '暂停' : '播放';
+  checkVersion++;
+  checkButton.disabled=!['paused','ended'].includes(state.status);
+  readyStatus.textContent=state.status==='loading'?'正在准备素材及地图…':
+    state.status==='error'?'资源或帧准备失败':state.status==='idle'?'':state.status==='playing'?'播放预览 · 未逐帧检查':'当前帧待检查';
   status.textContent = state.status === 'error' ? '失败：' + state.error :
-    ({ idle: '等待加载', loading: '准备地图动效与视频…', paused: '已暂停', seeking: '正在定位场景帧…', playing: '统一时钟播放中', ended: '播放完成' }[state.status] || state.status);
+    ({ idle: '等待加载', loading: '准备素材与地图帧…', paused: '已暂停', seeking: '正在定位场景帧…', playing: '统一时钟播放中', ended: '播放完成' }[state.status] || state.status);
 }
 function lockLegacy() {
   for (const id of ['southAsiaBtn', 'indiaBtn', 'bengalBtn', 'playDemoBtn', 'resetDemoBtn', 'playSceneBtn', 'pauseSceneBtn', 'stopSceneBtn', 'showOverlayDemoBtn']) {
@@ -51,8 +70,8 @@ function lockLegacy() {
   }
 }
 function close() {
-  engine?.unload();
-  active = false;
+  openVersion++; checkVersion++; engine?.unload();
+  active = false; opening=false;
   panel.hidden = true;
   unlocked.splice(0).reverse().forEach(fn => fn());
   openButton.disabled = false;
@@ -65,33 +84,47 @@ async function open() {
     panel.hidden = false;
     return;
   }
+  const version=++openVersion;
   opening = true; active = true; openButton.disabled = true;
   window.overlayDemo.hide();
   lockLegacy();
-  panel.hidden = false; closeButton.disabled = true; status.textContent = '正在读取时间轴…';
+  panel.hidden = false; closeButton.disabled = false; status.textContent = '正在读取时间轴…';
   try {
-    const response = await fetch(new URL('../scenes/v07-map-effects-demo.json', import.meta.url));
+    const response = await fetch(new URL('../scenes/v07-asset-readiness-demo.json', import.meta.url));
     if (!response.ok) throw new Error('时间轴文件 HTTP ' + response.status);
     const document = await response.json();
+    if(version!==openVersion)return;
     for (const { object } of document.objects) {
       if (object.assetUrl) object.assetUrl = new URL('../' + object.assetUrl, import.meta.url).href;
     }
     const loaded = await engine.load(document);
+    if(version!==openVersion)return;
     if (!loaded.ok) status.textContent = '加载失败：' + loaded.error;
-  } catch (error) { status.textContent = '加载失败：' + error.message; }
-  finally { opening = false; closeButton.disabled = false; }
+    else await checkFrame();
+  } catch (error) { if(version===openVersion)status.textContent = '加载失败：' + error.message; }
+  finally { if(version===openVersion){opening = false; closeButton.disabled = false;} }
 }
 openButton.addEventListener('click', open);
 closeButton.addEventListener('click', close);
-playButton.addEventListener('click', () => engine.getState().status === 'playing' ? engine.pause() : engine.play());
-slider.addEventListener('change', () => { engine.seek(Number(slider.value)); });
+playButton.addEventListener('click', async () => {
+  if(engine.getState().status==='playing'){const r=await engine.pause();if(r.ok&&active)await checkFrame();}
+  else await engine.play();
+});
+slider.addEventListener('change', async () => { const r=await engine.seek(Number(slider.value));if(r.ok&&active)await checkFrame(); });
+checkButton.addEventListener('click',checkFrame);
 openButton.disabled = true;
 (async () => {
   for (let i = 0; i < 120; i++) {
     if (window.__map?.getSource('countries') && window.mapGeography && window.overlayEngine && window.overlayDemo) {
       const map = window.__map, geography = window.mapGeography;
       const mapEffectRenderer = createMapEffectRenderer({ map, hasCountry: geography.hasCountryBoundary });
-      engine = createTimelineEngine({ map, overlayEngine: window.overlayEngine, geography, mapEffectRenderer, onState: render });
+      try {
+        const response=await fetch(new URL('../assets/manifest.json',import.meta.url));
+        if(!response.ok)throw new Error('素材清单 HTTP '+response.status);
+        const assetResolver=createAssetResolver(await response.json(),{baseUrl:new URL('../',import.meta.url)});
+        const mapReadiness=createMapReadinessMonitor(map);
+        engine = createTimelineEngine({ map, overlayEngine: window.overlayEngine, geography, mapEffectRenderer, assetResolver,mapReadiness,onState:render });
+      } catch(e) {openButton.textContent='素材清单加载失败：'+e.message;return;}
       window.timelineEngine = engine;
       window.timelineDemo = { open, close };
       render(engine.getState());

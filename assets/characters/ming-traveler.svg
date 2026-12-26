@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 160" role="img" aria-labelledby="title">
+<svg xmlns="http://www.w3.org/2000/svg" width="120" height="160" viewBox="0 0 120 160" role="img" aria-labelledby="title">
   <title id="title">Historical traveler character</title>
   <ellipse cx="60" cy="151" rx="34" ry="6" fill="#1f3027" opacity=".22"/>
   <path d="M34 66 Q24 83 29 111 L22 145 Q40 153 58 145 L60 106 L66 145 Q84 153 101 144 L91 104 Q97 82 83 65Z" fill="#536b55" stroke="#293b30" stroke-width="4"/>

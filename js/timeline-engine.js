@@ -1,4 +1,6 @@
 import { validateOverlayObject, sampleOverlayAnimation } from './overlay-engine.js';
+import { resolveTimelineObject, validatePreparedAsset } from './asset-resolver.js';
+import { mapVideoTime } from './video-media.js';
 import { compileMapEffects, sampleMapEffects } from './map-effect-engine.js';
 
 const EASINGS = new Set(['linear', 'ease-in-out', 'step']);
@@ -20,7 +22,7 @@ function nonOverlapping(intervals, key, start, end) {
   intervals.set(key, existing);
 }
 
-export function compileTimeline(input, { geography } = {}) {
+export function compileTimeline(input, { geography, assetResolver } = {}) {
   requireValue(plain(input) && input.schemaVersion === '0.7.0', 'timeline schemaVersion 必须为 0.7.0');
   const { durationMs, fps } = input;
   requireValue(Number.isInteger(durationMs) && durationMs > 0 && durationMs <= 3600000, 'durationMs 必须为 1–3600000 毫秒整数');
@@ -37,9 +39,12 @@ export function compileTimeline(input, { geography } = {}) {
   }
   requireValue(input.camera[0].timeMs === 0, 'camera 第一帧必须为 0ms');
   requireValue(Array.isArray(input.objects) && Array.isArray(input.clips), 'objects/clips 必须为数组');
-  const objects = new Map();
-  for (const entry of input.objects) {
-    requireValue(plain(entry), '对象条目无效');
+  const objects = new Map(), assetReferences = [];
+  for (const raw of input.objects) {
+    requireValue(plain(raw), '对象条目无效');
+    const {object,asset}=resolveTimelineObject(raw.object,assetResolver);
+    const entry={...raw,object};
+    if(asset) assetReferences.push({objectId:object.id,asset});
     const checked = validateOverlayObject(entry.object);
     requireValue(checked.valid, checked.errors.join('；'));
     const { id } = entry.object;
@@ -88,7 +93,7 @@ export function compileTimeline(input, { geography } = {}) {
       '视频缺少 media clip：' + entry.object.id);
   }
   const mapEffects = compileMapEffects(input.mapEffects === undefined ? [] : input.mapEffects, durationMs, geography);
-  return copy({ ...input, mapEffects, objects: ordered, clips: [...input.clips].sort((a, b) => a.startMs - b.startMs) });
+  return copy({ ...input, assetReferences, mapEffects, objects: ordered, clips: [...input.clips].sort((a, b) => a.startMs - b.startMs) });
 }
 
 function cameraAt(frames, time) {
@@ -131,10 +136,13 @@ export function sampleTimeline(plan, timeMs) {
     media: [...media].filter(([id]) => visibility.get(id)).map(([id, localTimeMs]) => ({ id, localTimeMs })) };
 }
 
-export function createTimelineEngine({ map, overlayEngine, geography, mapEffectRenderer, now = () => performance.now(),
+export function createTimelineEngine({ map, overlayEngine, geography, mapEffectRenderer, assetResolver, mapReadiness, now = () => performance.now(),
   requestFrame = callback => requestAnimationFrame(callback), cancelFrame = handle => cancelAnimationFrame(handle),
   onState = () => {} }) {
   let plan = null, owned = [], frame = null, status = 'idle', error = null;
+  let preparation=[], loadAbort=null, checkAbort=null, requestedTimeMs=null, committedTicket=null;
+  function cancelCheck(){checkAbort?.abort();checkAbort=null;}
+  const assetFor=id=>plan?.assetReferences.find(a=>a.objectId===id)?.asset??null;
   let generation = 0, sequence = 0, handle = null, tail = Promise.resolve(), advancing = false, playbackOrigin = 0, clockIntent = 0;
   const getState = () => ({ status, error, timeMs: frame?.timeMs ?? 0, durationMs: plan?.durationMs ?? 0, fps: plan?.fps ?? null });
   const emit = () => onState(getState());
@@ -149,7 +157,8 @@ export function createTimelineEngine({ map, overlayEngine, geography, mapEffectR
     stopClock(); status = 'error'; error = String(message); emit(); return failed(error);
   }
   function unload() {
-    generation++; sequence++; stopClock();
+    generation++; sequence++; stopClock(); cancelCheck(); loadAbort?.abort(); loadAbort=null;
+    preparation=[]; requestedTimeMs=null; committedTicket=null;
     for (const id of [...owned].reverse()) overlayEngine.remove(id);
     owned = []; plan = null; frame = null; status = 'idle'; error = null;
     const cleared = mapEffectRenderer?.unload();
@@ -157,7 +166,9 @@ export function createTimelineEngine({ map, overlayEngine, geography, mapEffectR
     emit(); return result();
   }
   function queueFrame(timeMs) {
+    cancelCheck();
     const ticket = ++sequence, version = generation;
+    requestedTimeMs=Math.max(0,Math.min(plan.durationMs,timeMs));
     const work = async () => {
       const current = () => ticket === sequence && version === generation && plan;
       if (!current()) return failed('定位已被替代或取消');
@@ -167,6 +178,7 @@ export function createTimelineEngine({ map, overlayEngine, geography, mapEffectR
         if (!current()) return failed('定位已被替代或取消');
         const bad = decoded.find(r => !r.ok);
         if (bad) return fail(bad.error);
+        mapReadiness?.markFrame({preserveErrors:status==='loading'});
         map.jumpTo({ ...next.camera, padding: { top: 0, bottom: 0, left: 0, right: 0 } });
         if (mapEffectRenderer) {
           const effectsApplied = mapEffectRenderer.applyFrame(next.mapEffects);
@@ -174,7 +186,7 @@ export function createTimelineEngine({ map, overlayEngine, geography, mapEffectR
         }
         const applied = overlayEngine.applyFrame(next.objects);
         if (!applied.ok) return fail(applied.error);
-        frame = next;
+        frame = next; committedTicket=ticket;
         emit();
         return result();
       } catch (e) {
@@ -188,7 +200,8 @@ export function createTimelineEngine({ map, overlayEngine, geography, mapEffectR
     if (status === 'loading') return failed('正在加载时间轴');
     let next;
     try {
-      next = compileTimeline(input, { geography });
+      next = compileTimeline(input, { geography, assetResolver });
+      requireValue(!next.assetReferences.length || overlayEngine.waitForVisual, 'assetId 需要素材准备适配器');
       requireValue(next.mapEffects.length === 0 || mapEffectRenderer, '地图动效需要 mapEffectRenderer');
       if (mapEffectRenderer) {
         const checked = mapEffectRenderer.checkPlan(next.mapEffects);
@@ -199,9 +212,19 @@ export function createTimelineEngine({ map, overlayEngine, geography, mapEffectR
     } catch (e) { return failed(e.message); }
     const unloaded = unload();
     if (!unloaded.ok) return unloaded;
-    const version = generation; plan = next; status = 'loading'; emit();
+    const version = generation; plan = next; status = 'loading';
+    loadAbort=new AbortController();
+    const signal=loadAbort.signal;
+    preparation=plan.objects.map(({object})=>{
+      const asset=assetFor(object.id);
+      return {objectId:object.id,assetId:asset?.id??null,url:object.assetUrl??null,
+        source:asset?'manifest':object.assetUrl?'legacy-url':'inline',mimeType:asset?.source.mimeType??null,
+        license:asset?.source.license??null,expectedMetadata:asset?.metadata??null,status:'pending',visual:null,error:null};
+    });
+    emit();
     try {
       map.stop?.();
+      mapReadiness?.markFrame();
       if (mapEffectRenderer) {
         const effectsLoaded = mapEffectRenderer.load(plan.mapEffects);
         requireValue(effectsLoaded.ok, effectsLoaded.error);
@@ -213,17 +236,31 @@ export function createTimelineEngine({ map, overlayEngine, geography, mapEffectR
       }
       const hidden = overlayEngine.applyFrame(owned.map(id => ({ id, visible: false, values: {} })));
       requireValue(hidden.ok, hidden.error);
-      const ready = await Promise.all(plan.objects.filter(e => e.object.type === 'video').map(e => overlayEngine.waitForMedia(e.object.id)));
+      const report=preparation;
+      await Promise.all(plan.objects.map(async ({object},index)=>{
+        const row=report[index];
+        try {
+          const ready=overlayEngine.waitForVisual?
+            await overlayEngine.waitForVisual(object.id,{signal}):
+            object.type==='video'?await overlayEngine.waitForMedia(object.id):{ok:true};
+          if(signal.aborted) throw new Error('素材准备已取消');
+          requireValue(ready.ok,ready.error);
+          validatePreparedAsset(assetFor(object.id),ready.visual);
+          Object.assign(row,{status:'ready',visual:ready.visual??null});
+        } catch(e) {Object.assign(row,{status:'error',error:e.message});}
+      }));
       if (version !== generation) return failed('加载已取消');
-      const bad = ready.find(r => !r.ok);
-      requireValue(!bad, bad?.error);
+      const bad=report.find(r=>r.status==='error');
+      requireValue(!bad,bad?.objectId+'：'+bad?.error);
       const first = await queueFrame(0);
       if (version !== generation) return failed('加载已取消');
       requireValue(first.ok, first.error);
+      if(mapReadiness) await mapReadiness.wait({signal,timeoutMs:15000});
+      if(version!==generation) return failed('加载已取消');
       status = 'paused'; emit(); return result();
     } catch (e) {
       if (version !== generation) return failed('加载已取消');
-      unload(); return fail(e.message);
+      const failedPreparation=preparation; unload(); preparation=failedPreparation; return fail(e.message);
     }
   }
   async function seek(timeMs) {
@@ -264,6 +301,7 @@ export function createTimelineEngine({ map, overlayEngine, geography, mapEffectR
   async function play() {
     if (!plan || status === 'loading' || status === 'error') return failed('时间轴未就绪');
     if (advancing) return result();
+    cancelCheck();
     const version = generation, ticket = sequence, intent = ++clockIntent;
     await tail;
     if (!plan || generation !== version || ticket !== sequence || intent !== clockIntent || status === 'error') return failed('播放已取消');
@@ -282,5 +320,64 @@ export function createTimelineEngine({ map, overlayEngine, geography, mapEffectR
       bearing: map.getBearing(), pitch: map.getPitch() }, objects: owned.map(id => overlayEngine.getFrameState(id)),
       mapEffects: mapEffectRenderer?.getFrameState() ?? { error: null, effects: [] } };
   }
-  return { load, unload, seek, play, pause, getState, getFrameState };
+  function getReadiness() {
+    const mapState=frame && mapReadiness?mapReadiness.inspect():null;
+    const current=frame && committedTicket===sequence;
+    const readback=frame?getFrameState():null;
+    const near=(a,b)=>Number.isFinite(a)&&Number.isFinite(b)&&Math.abs(a-b)<1e-5;
+    const valueMatches=(a,b)=>typeof b==='number'?near(a,b):Array.isArray(b)?Array.isArray(a)&&a.length===b.length&&b.every((v,i)=>valueMatches(a[i],v)):
+      plain(b)?plain(a)&&Object.keys(b).every(k=>valueMatches(a[k],b[k])):a===b;
+    const cameraMatches=!!readback && ['zoom','bearing','pitch'].every(k=>near(readback.camera[k],frame.camera[k])) &&
+      readback.camera.center.every((v,i)=>near(v,frame.camera.center[i]));
+    const objects=frame?frame.objects.map(expected=>{
+      const id=expected.id, actual=readback.objects.find(o=>o?.id===id), visual=overlayEngine.getVisualState?.(id)??null;
+      const target=plan.objects.find(e=>e.object.id===id).object, media=frame.media.find(m=>m.id===id);
+      let expectedSourceTimeMs=null, matches=!!actual && actual.layout?.visible===expected.visible &&
+        visual?.displayed===expected.visible && visual.status==='ready';
+      const tracksMatch=!!actual&&Object.entries(expected.values).every(([key,value])=>
+        valueMatches(key.split('.').reduce((v,k)=>v?.[k],actual.transform),value));
+      matches=matches&&tracksMatch;
+      if(assetFor(id)) {try{validatePreparedAsset(assetFor(id),visual);}catch{matches=false;}}
+      if(media && visual) {
+        try {
+          expectedSourceTimeMs=mapVideoTime(target.media,visual.durationMs,media.localTimeMs).sourceTimeMs;
+          matches=matches && Math.abs(visual.sourceTimeMs-expectedSourceTimeMs)<=50 &&
+            visual.paintedTimeMs!==null && Math.abs(visual.paintedTimeMs-expectedSourceTimeMs)<=50 &&
+            visual.surfaceWidth===visual.width && visual.surfaceHeight===visual.height &&
+            actual.media?.seeking===false && ['paused','ended'].includes(actual.media?.status);
+        } catch {matches=false;}
+      }
+      return {objectId:id,assetId:assetFor(id)?.id??null,expectedVisible:expected.visible,expectedSourceTimeMs,
+        visual, tracksMatch, matches:Boolean(matches)};
+    }):[];
+    const effectStates=readback?.mapEffects;
+    const mapEffectsMatch=!!frame&&!!effectStates&&!effectStates.error&&effectStates.effects.length===frame.mapEffects.length&&
+      frame.mapEffects.every(expected=>{
+        const actual=effectStates.effects.find(e=>e.id===expected.id);
+        return !!actual&&valueMatches(actual,expected)&&actual.layerVisibility.every(v=>v===(expected.visible?'visible':'none'));
+      });
+    const mediaReady=objects.every(o=>o.matches), available=!!mapReadiness&&!!overlayEngine.getVisualState;
+    const errorState=status==='error'||mapState?.status==='error'||objects.some(o=>o.visual?.status==='error');
+    const frameStatus=errorState?'error':!frame||!current||!['paused','ended'].includes(status)?'pending':!available?'unsupported':
+      cameraMatches && mapEffectsMatch && mediaReady && mapState.status==='ready'?'ready':'pending';
+    return {status:frameStatus, error, requestedTimeMs, committedTimeMs:frame?.timeMs??null,
+      preparation:copy(preparation), cameraMatches, mapEffectsMatch, map:mapState, objects, pixelVerified:false};
+  }
+  async function waitForFrameReady({timeoutMs=10000}={}) {
+    if(!plan||!frame||!['paused','ended'].includes(status)||committedTicket!==sequence)
+      return {ok:false,error:'请先暂停并定位到已提交的帧',readiness:getReadiness()};
+    if(!mapReadiness||!overlayEngine.getVisualState) return {ok:false,error:'缺少帧检查适配器',readiness:getReadiness()};
+    if(!Number.isFinite(timeoutMs)||timeoutMs<=0||timeoutMs>60000) return {ok:false,error:'timeoutMs 必须在 0–60000',readiness:getReadiness()};
+    cancelCheck(); const controller=new AbortController(); checkAbort=controller;
+    const version=generation,ticket=sequence;
+    try {
+      await mapReadiness.wait({signal:controller.signal,timeoutMs});
+      requireValue(!controller.signal.aborted&&version===generation&&ticket===sequence,'帧检查已取消');
+      const readiness=getReadiness();
+      requireValue(readiness.status==='ready','实际对象/相机状态与预期帧不一致');
+      return {ok:true,readiness};
+    } catch(e) {return {ok:false,error:e.message,readiness:getReadiness()};}
+    finally {if(checkAbort===controller)checkAbort=null;}
+  }
+  return { load, unload, seek, play, pause, getState, getFrameState, getReadiness, waitForFrameReady };
 }

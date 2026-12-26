@@ -21,7 +21,8 @@
         "character",
         "icon",
         "flag",
-        "text"
+        "text",
+        "video"
       ]
     },
     "assetUrl": {
@@ -301,6 +302,40 @@
     },
     "layer": {
       "type": "string"
+    },
+    "media": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "inMs": {
+          "type": "number",
+          "minimum": 0,
+          "default": 0
+        },
+        "outMs": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "exclusiveMinimum": 0,
+          "default": null
+        },
+        "muted": {
+          "type": "boolean",
+          "default": true
+        },
+        "loop": {
+          "type": "boolean",
+          "default": false
+        },
+        "fit": {
+          "enum": [
+            "contain",
+            "cover"
+          ],
+          "default": "contain"
+        }
+      }
     }
   },
   "anyOf": [
@@ -383,6 +418,20 @@
             }
           }
         }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "type": {
+            "const": "video"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "assetUrl"
+        ]
       }
     }
   ]

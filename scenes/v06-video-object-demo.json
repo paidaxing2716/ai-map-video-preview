@@ -1,0 +1,21 @@
+{
+  "schemaVersion": "0.6.0",
+  "id": "scene.v06.video-prototype",
+  "objects": [
+    {
+      "id": "archive-video",
+      "type": "video",
+      "assetId": "video.maritime-route.prototype",
+      "assetUrl": "assets/videos/maritime-route-demo.webm",
+      "alt": "航海路线动态示意（原创静音视频）",
+      "transform": {
+        "coordinateSpace": "canvas-normalized",
+        "position": { "x": 0.055, "y": 0.19 },
+        "size": { "width": 300, "height": 169, "unit": "px" },
+        "anchor": "top-left"
+      },
+      "composition": { "layer": "media", "zIndex": 12 },
+      "media": { "inMs": 500, "outMs": 5500, "muted": true, "loop": true, "fit": "contain" }
+    }
+  ]
+}

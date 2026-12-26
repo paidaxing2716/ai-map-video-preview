@@ -5,7 +5,12 @@
       "id": "character.ming.traveler.prototype",
       "name": "明代行旅人物（原型素材）",
       "category": "character",
-      "tags": ["historical", "ming", "character", "prototype"],
+      "tags": [
+        "historical",
+        "ming",
+        "character",
+        "prototype"
+      ],
       "source": {
         "path": "assets/characters/ming-traveler.svg",
         "mimeType": "image/svg+xml",
@@ -23,13 +28,25 @@
         "defaultCoordinateSpace": "canvas-normalized",
         "defaultAnchor": "bottom-center"
       },
-      "availableActions": ["appear", "fade", "move", "scale", "rotate"]
+      "availableActions": [
+        "appear",
+        "fade",
+        "move",
+        "scale",
+        "rotate"
+      ]
     },
     {
       "id": "image.archive.maritime-route.prototype",
       "name": "航海路线档案插画（PIP 原型素材）",
       "category": "historical-image",
-      "tags": ["archive", "maritime", "route", "illustration", "prototype"],
+      "tags": [
+        "archive",
+        "maritime",
+        "route",
+        "illustration",
+        "prototype"
+      ],
       "source": {
         "path": "assets/images/archive-maritime-route.svg",
         "mimeType": "image/svg+xml",
@@ -47,7 +64,55 @@
         "defaultCoordinateSpace": "canvas-normalized",
         "defaultAnchor": "top-left"
       },
-      "availableActions": ["appear", "fade", "move", "scale", "crop"]
+      "availableActions": [
+        "appear",
+        "fade",
+        "move",
+        "scale",
+        "crop"
+      ]
+    },
+    {
+      "id": "video.maritime-route.prototype",
+      "name": "航线路径动态示意（静音媒体测试片）",
+      "category": "video",
+      "tags": [
+        "maritime",
+        "route",
+        "prototype",
+        "silent"
+      ],
+      "source": {
+        "path": "assets/videos/maritime-route-demo.webm",
+        "mimeType": "video/webm",
+        "creator": "ai-map-video project",
+        "license": "project-created",
+        "attribution": ""
+      },
+      "metadata": {
+        "width": 640,
+        "height": 360,
+        "aspectRatio": 1.7777777777777777,
+        "hasAlpha": false,
+        "durationSeconds": 6
+      },
+      "placement": {
+        "defaultCoordinateSpace": "canvas-normalized",
+        "defaultAnchor": "top-left"
+      },
+      "availableActions": [
+        "appear",
+        "fade",
+        "move",
+        "scale",
+        "rotate",
+        "play",
+        "pause",
+        "seek",
+        "trim",
+        "loop",
+        "mute"
+      ]
     }
   ]
 }

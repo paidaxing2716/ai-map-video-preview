@@ -1,5 +1,7 @@
+import { normalizeVideoMedia, validateVideoMedia, resolveVideoRange, createVideoMediaAdapter } from './video-media.js';
+
 const COORDINATE_SPACES = new Set(['geographic', 'canvas-normalized', 'parent-local']);
-const OBJECT_TYPES = new Set(['image', 'pip', 'label', 'character', 'icon', 'flag', 'text']);
+const OBJECT_TYPES = new Set(['image', 'pip', 'label', 'character', 'icon', 'flag', 'text', 'video']);
 const ASSET_TYPES = new Set(['image', 'pip', 'character', 'icon', 'flag']);
 const TEXT_TYPES = new Set(['label', 'text']);
 const ANCHORS = new Set(['center', 'bottom-center', 'top-left']);
@@ -57,6 +59,7 @@ function normalizeOverlayObject(input) {
     parentId: normalizedComposition.parentId,
     transform: normalizedTransform,
     composition: normalizedComposition,
+    ...(input.type === 'video' ? { media: normalizeVideoMedia(isPlainObject(input.media) ? input.media : {}) } : {}),
     visible: input.visible ?? true
   };
 }
@@ -92,6 +95,10 @@ export function validateOverlayObject(input) {
   }
   if (ASSET_TYPES.has(input.type) && (typeof input.assetUrl !== 'string' || !input.assetUrl.trim())) {
     errors.push('图片类对象必须提供 assetUrl');
+  }
+  if (input.type === 'video') {
+    if (typeof input.assetUrl !== 'string' || !input.assetUrl.trim()) errors.push('视频对象必须提供 assetUrl');
+    errors.push(...validateVideoMedia(input.media));
   }
   if (TEXT_TYPES.has(input.type) && (typeof input.text !== 'string' || !input.text.trim())) {
     errors.push('文字对象必须提供 text');
@@ -130,6 +137,13 @@ function mergeOverlayPatch(current, patch) {
   next.transform.size = { ...(currentTransform.size || {}), ...(patchTransform.size || {}) };
   next.transform.scale = { ...(currentTransform.scale || {}), ...(patchTransform.scale || {}) };
   next.composition = { ...currentComposition, ...patchComposition };
+  if (current.type === 'video' && Object.hasOwn(patch, 'media')) {
+    if (!isPlainObject(patch.media)) throw new Error('media patch 必须是对象');
+    const media = { ...current.media, ...patch.media };
+    const errors = validateVideoMedia(media);
+    if (errors.length) throw new Error(errors.join('；'));
+    next.media = media;
+  }
   // Legacy flat fields remain accepted and are folded into the canonical model.
   const legacyToTransform = {
     coordinateSpace: 'coordinateSpace', position: 'position', width: 'width',
@@ -291,6 +305,11 @@ export function createOverlayEngine({ map, container } = {}) {
   };
 
   function createElement(object) {
+    if (object.type === 'video') {
+      const video = doc.createElement('video');
+      video.className = 'scene-overlay-video';
+      return video;
+    }
     if (TEXT_TYPES.has(object.type)) {
       const label = doc.createElement('div');
       label.className = 'scene-overlay-label';
@@ -333,7 +352,10 @@ export function createOverlayEngine({ map, container } = {}) {
       a.object.composition.zIndex - b.object.composition.zIndex ||
       a.sequence - b.sequence
     );
-    for (const record of sorted) root.appendChild(record.element);
+    // Avoid moving already-ordered native media nodes on every animation/map frame.
+    if (sorted.some((record, index) => root.children[index] !== record.element)) {
+      for (const record of sorted) root.appendChild(record.element);
+    }
     sorted.forEach((record, index) => {
       record.element.style.zIndex = String(index + 1);
     });
@@ -414,6 +436,10 @@ export function createOverlayEngine({ map, container } = {}) {
 
   function syncContent(record) {
     const { object, element } = record;
+    if (object.type === 'video') {
+      record.media.configure(object);
+      return;
+    }
     if (TEXT_TYPES.has(object.type)) {
       element.textContent = object.text;
       return;
@@ -450,6 +476,7 @@ export function createOverlayEngine({ map, container } = {}) {
     element.dataset.objectId = object.id;
     element.classList.add('scene-overlay-object');
     const record = { object, element, animationValues: null, sequence: sequence++ };
+    if (object.type === 'video') record.media = createVideoMediaAdapter(element, object);
     objects.set(object.id, record);
     root.appendChild(element);
     renderOne(record);
@@ -481,6 +508,13 @@ export function createOverlayEngine({ map, container } = {}) {
       }
     }
     const previous = record.object;
+    if (record.media && candidate.assetUrl === previous.assetUrl) {
+      const duration = record.media.getState().sourceDurationMs;
+      if (duration !== null) {
+        try { resolveVideoRange(candidate.media, duration); }
+        catch (error) { return { ok: false, error: error.message }; }
+      }
+    }
     const contentChanged = ['assetUrl', 'alt', 'caption', 'text'].some(key =>
       candidate[key] !== previous[key]
     );
@@ -491,7 +525,7 @@ export function createOverlayEngine({ map, container } = {}) {
       record.animationValues = null;
       record.animationMode = null;
     }
-    if (contentChanged) syncContent(record);
+    if (contentChanged || (candidate.type === 'video' && JSON.stringify(candidate.media) !== JSON.stringify(previous.media))) syncContent(record);
     render();
     return { ok: true, id, object: get(id) };
   }
@@ -516,6 +550,7 @@ export function createOverlayEngine({ map, container } = {}) {
     const children = [...objects.values()].filter(item => item.object.composition.parentId === id);
     if (children.length && !cascade) return { ok: false, error: '对象仍有子对象；如需一并删除请传入 cascade: true' };
     if (cascade) for (const child of children) remove(child.object.id, { cascade: true });
+    record.media?.destroy();
     record.element.remove();
     objects.delete(id);
     return { ok: true, id };
@@ -573,14 +608,31 @@ export function createOverlayEngine({ map, container } = {}) {
         size: { ...record.object.transform.size },
         scale: { ...record.object.transform.scale }
       },
-      composition: { ...record.object.composition }
+      composition: { ...record.object.composition },
+      ...(record.media ? { media: { ...record.object.media } } : {})
     };
+  }
+
+  function getFrameState(id) {
+    const record = objects.get(id);
+    if (!record) return null;
+    const transform = effectiveTransform(record);
+    return { id, type: record.object.type, transform: {
+      ...transform, position: cloneValue(transform.position), size: { ...transform.size }, scale: { ...transform.scale }
+    }, layout: resolveLayout(record), media: record.media?.getState() ?? null };
+  }
+
+  function mediaCommand(id, method, ...args) {
+    const record = objects.get(id);
+    if (!record) return { ok: false, error: '对象不存在：' + id };
+    if (!record.media) return { ok: false, error: '对象不是视频：' + id };
+    return record.media[method](...args);
   }
 
   function destroy() {
     for (const eventName of listeners) map.off(eventName, render);
     if (resizeObserver) resizeObserver.disconnect();
-    for (const record of objects.values()) record.element.remove();
+    for (const record of objects.values()) { record.media?.destroy(); record.element.remove(); }
     objects.clear();
     root.remove();
   }
@@ -594,8 +646,14 @@ export function createOverlayEngine({ map, container } = {}) {
   return {
     add, update, setZIndex, setLayerOrder, remove, setVisible, sample, clearAnimation, get, render, destroy,
     list: (filter = {}) => [...objects.values()].filter(record => !filter.groupId || record.object.composition.groupId === filter.groupId).map(record => record.object.id),
-    setGroupVisible,
+    setGroupVisible, getFrameState,
+    getMediaState: id => objects.get(id)?.media?.getState() ?? null,
+    waitForMedia: id => Promise.resolve(mediaCommand(id, 'ready')),
+    playMedia: id => Promise.resolve(mediaCommand(id, 'play')),
+    pauseMedia: id => mediaCommand(id, 'pause'),
+    seekMedia: (id, timeMs) => Promise.resolve(mediaCommand(id, 'seek', timeMs)),
     getRoot: () => root
   };
 }
+
 

@@ -53,50 +53,55 @@ function showDemo() {
     engine.add({
       id: 'geo-traveler',
       type: 'image',
-      coordinateSpace: 'geographic',
-      position: [73.0551, 33.6844],
       assetUrl: travelerUrl,
       alt: '地图上地理坐标绑定的历史人物',
-      width: 38,
-      height: 52,
-      anchor: 'bottom-center',
-      zIndex: 8
+      transform: {
+        coordinateSpace: 'geographic',
+        position: [73.0551, 33.6844],
+        size: { width: 38, height: 52, unit: 'px' },
+        anchor: 'bottom-center'
+      },
+      composition: { layer: 'objects', zIndex: 8 }
     }),
     engine.add({
       id: 'screen-traveler',
       type: 'image',
-      coordinateSpace: 'canvas-normalized',
-      position: { x: 0.16, y: 0.82 },
       assetUrl: travelerUrl,
       alt: '固定在画面上的历史人物',
-      width: 44,
-      height: 60,
-      anchor: 'bottom-center',
-      zIndex: 12
+      transform: {
+        coordinateSpace: 'canvas-normalized',
+        position: { x: 0.16, y: 0.82 },
+        size: { width: 44, height: 60, unit: 'px' },
+        anchor: 'bottom-center'
+      },
+      composition: { layer: 'objects', zIndex: 12 }
     }),
     engine.add({
       id: 'screen-traveler-label',
       type: 'label',
-      coordinateSpace: 'canvas-normalized',
-      position: { x: 0.055, y: 0.70 },
       text: '屏幕固定人物 · 不随地图移动',
-      width: 170,
-      anchor: 'top-left',
-      zIndex: 12
+      transform: {
+        coordinateSpace: 'canvas-normalized',
+        position: { x: 0.055, y: 0.70 },
+        size: { width: 170, unit: 'px' },
+        anchor: 'top-left'
+      },
+      composition: { layer: 'text', zIndex: 12 }
     }),
     engine.add({
       id: 'archive-pip',
       type: 'pip',
-      coordinateSpace: 'canvas-normalized',
-      position: { x: 0.68, y: 0.66 },
       assetUrl: archiveUrl,
       alt: '航海路线档案插画',
       caption: '档案插图 · 航海路线（PIP）',
-      width: 240,
-      height: 170,
-      anchor: 'top-left',
-      opacity: 0,
-      zIndex: 11
+      transform: {
+        coordinateSpace: 'canvas-normalized',
+        position: { x: 0.68, y: 0.66 },
+        size: { width: 240, height: 170, unit: 'px' },
+        anchor: 'top-left',
+        opacity: 0
+      },
+      composition: { layer: 'media', zIndex: 11 }
     })
   ];
   const failure = results.find(result => !result.ok);

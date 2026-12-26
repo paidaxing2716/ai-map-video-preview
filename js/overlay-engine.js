@@ -1,4 +1,4 @@
-const COORDINATE_SPACES = new Set(['geographic', 'canvas-normalized']);
+const COORDINATE_SPACES = new Set(['geographic', 'canvas-normalized', 'parent-local']);
 const OBJECT_TYPES = new Set(['image', 'pip', 'label', 'character', 'icon', 'flag', 'text']);
 const ASSET_TYPES = new Set(['image', 'pip', 'character', 'icon', 'flag']);
 const TEXT_TYPES = new Set(['label', 'text']);
@@ -34,7 +34,9 @@ function normalizeOverlayObject(input) {
   };
   const normalizedComposition = {
     layer: composition.layer ?? input.layer ?? 'objects',
-    zIndex: composition.zIndex ?? input.zIndex ?? 1
+    zIndex: composition.zIndex ?? input.zIndex ?? 1,
+    groupId: composition.groupId ?? input.groupId ?? null,
+    parentId: composition.parentId ?? input.parentId ?? null
   };
   return {
     ...input,
@@ -51,6 +53,8 @@ function normalizeOverlayObject(input) {
       ? normalizedTransform.scale.x : { ...normalizedTransform.scale },
     layer: normalizedComposition.layer,
     zIndex: normalizedComposition.zIndex,
+    groupId: normalizedComposition.groupId,
+    parentId: normalizedComposition.parentId,
     transform: normalizedTransform,
     composition: normalizedComposition,
     visible: input.visible ?? true
@@ -80,6 +84,11 @@ export function validateOverlayObject(input) {
         p.x < 0 || p.x > 1 || p.y < 0 || p.y > 1) {
       errors.push('canvas-normalized position 的 x/y 必须在 0 到 1 之间');
     }
+  } else if (transform.coordinateSpace === 'parent-local') {
+    const p = transform.position;
+    if (!isPlainObject(p) || !Number.isFinite(p.x) || !Number.isFinite(p.y)) {
+      errors.push('parent-local position 必须包含有限数值 x/y');
+    }
   }
   if (ASSET_TYPES.has(input.type) && (typeof input.assetUrl !== 'string' || !input.assetUrl.trim())) {
     errors.push('图片类对象必须提供 assetUrl');
@@ -100,6 +109,10 @@ export function validateOverlayObject(input) {
   if (!isPlainObject(object.composition) || typeof object.composition.layer !== 'string' ||
       !object.composition.layer.trim()) errors.push('composition.layer 必须是非空字符串');
   if (!Number.isInteger(object.composition.zIndex)) errors.push('composition.zIndex 必须是整数');
+  if (object.composition.groupId !== null && (typeof object.composition.groupId !== 'string' || !object.composition.groupId.trim())) errors.push('composition.groupId 必须是非空字符串或 null');
+  if (object.composition.parentId !== null && (typeof object.composition.parentId !== 'string' || !object.composition.parentId.trim())) errors.push('composition.parentId 必须是非空字符串或 null');
+  if (transform.coordinateSpace === 'parent-local' && !object.composition.parentId) errors.push('parent-local 对象必须指定 composition.parentId');
+  if (transform.coordinateSpace !== 'parent-local' && object.composition.parentId) errors.push('指定 parentId 的对象必须使用 parent-local 坐标');
   if (input.visible !== undefined && typeof input.visible !== 'boolean') errors.push('visible 必须是布尔值');
   return { valid: errors.length === 0, errors };
 }
@@ -134,6 +147,8 @@ function mergeOverlayPatch(current, patch) {
   }
   if (Object.prototype.hasOwnProperty.call(patch, 'zIndex')) next.composition.zIndex = patch.zIndex;
   if (Object.prototype.hasOwnProperty.call(patch, 'layer')) next.composition.layer = patch.layer;
+  if (Object.prototype.hasOwnProperty.call(patch, 'groupId')) next.composition.groupId = patch.groupId;
+  if (Object.prototype.hasOwnProperty.call(patch, 'parentId')) next.composition.parentId = patch.parentId;
   return normalizeOverlayObject(next);
 }
 
@@ -176,6 +191,7 @@ export function createOverlayEngine({ map, container } = {}) {
   const objects = new Map();
   const listeners = ['move', 'zoom', 'rotate', 'pitch', 'resize'];
   const layerOrder = [...DEFAULT_LAYERS];
+  const groupVisibility = new Map();
   let sequence = 0;
   const anchorTransform = {
     center: 'translate(-50%, -50%)',
@@ -232,22 +248,42 @@ export function createOverlayEngine({ map, container } = {}) {
     });
   }
 
+  function resolveLayout(record, visiting = new Set()) {
+    const { object } = record;
+    const transform = object.transform;
+    const parentId = object.composition.parentId;
+    if (visiting.has(object.id)) throw new Error('检测到 parentId 循环引用：' + object.id);
+    if (!parentId) {
+      const rect = container.getBoundingClientRect();
+      const point = transform.coordinateSpace === 'geographic'
+        ? map.project(transform.position)
+        : { x: transform.position.x * rect.width, y: transform.position.y * rect.height };
+      return { x: point.x, y: point.y, rotation: transform.rotation, scaleX: transform.scale.x, scaleY: transform.scale.y };
+    }
+    const parent = objects.get(parentId);
+    if (!parent) throw new Error('父对象不存在：' + parentId);
+    visiting.add(object.id);
+    const base = resolveLayout(parent, visiting);
+    visiting.delete(object.id);
+    const local = transform.position;
+    const radians = base.rotation * Math.PI / 180;
+    const dx = local.x * base.scaleX;
+    const dy = local.y * base.scaleY;
+    return {
+      x: base.x + dx * Math.cos(radians) - dy * Math.sin(radians),
+      y: base.y + dx * Math.sin(radians) + dy * Math.cos(radians),
+      rotation: base.rotation + transform.rotation,
+      scaleX: base.scaleX * transform.scale.x,
+      scaleY: base.scaleY * transform.scale.y
+    };
+  }
+
   function renderOne(record) {
     const { object, element, animationValues } = record;
     const transform = object.transform;
-    const rect = container.getBoundingClientRect();
-    let x;
-    let y;
-    if (transform.coordinateSpace === 'geographic') {
-      const point = map.project(transform.position);
-      x = point.x;
-      y = point.y;
-    } else {
-      x = transform.position.x * rect.width;
-      y = transform.position.y * rect.height;
-    }
-    element.style.left = x + 'px';
-    element.style.top = y + 'px';
+    const layout = resolveLayout(record);
+    element.style.left = layout.x + 'px';
+    element.style.top = layout.y + 'px';
     element.style.width = transform.size.width ? transform.size.width + 'px' : '';
     element.style.height = transform.size.height ? transform.size.height + 'px' : '';
     const values = animationValues || {};
@@ -255,10 +291,13 @@ export function createOverlayEngine({ map, container } = {}) {
     const animationScale = Number.isFinite(values.scale) ? values.scale : 1;
     const offsetX = Number.isFinite(values.offsetX) ? values.offsetX : 0;
     const offsetY = Number.isFinite(values.offsetY) ? values.offsetY : 0;
-    const rotation = Number.isFinite(values.rotation) ? values.rotation : transform.rotation;
+    const rotation = layout.rotation + (Number.isFinite(values.rotation) ? values.rotation : 0);
+    const groupVisible = object.composition.groupId === null || groupVisibility.get(object.composition.groupId) !== false;
+    const parentVisible = object.composition.parentId ? objects.get(object.composition.parentId)?.effectiveVisible !== false : true;
+    record.effectiveVisible = object.visible !== false && groupVisible && parentVisible;
     element.style.opacity = String(Math.max(0, Math.min(1, opacity)));
-    element.style.display = object.visible === false ? 'none' : '';
-    element.style.transform = `${anchorTransform[transform.anchor]} translate(${offsetX}px, ${offsetY}px) rotate(${rotation}deg) scale(${transform.scale.x * animationScale}, ${transform.scale.y * animationScale})`;
+    element.style.display = record.effectiveVisible ? '' : 'none';
+    element.style.transform = `${anchorTransform[transform.anchor]} translate(${offsetX}px, ${offsetY}px) rotate(${rotation}deg) scale(${layout.scaleX * animationScale}, ${layout.scaleY * animationScale})`;
   }
 
   function render() {
@@ -296,8 +335,10 @@ export function createOverlayEngine({ map, container } = {}) {
   function add(input) {
     const checked = validateOverlayObject(input);
     if (!checked.valid) return { ok: false, error: checked.errors.join('；') };
+    const normalized = normalizeOverlayObject(input);
+    if (normalized.composition.parentId && !objects.has(normalized.composition.parentId)) return { ok: false, error: '父对象不存在：' + normalized.composition.parentId };
     if (objects.has(input.id)) return { ok: false, error: '对象 ID 已存在：' + input.id };
-    const object = normalizeOverlayObject(input);
+    const object = normalized;
     const element = createElement(object);
     element.dataset.objectId = object.id;
     element.classList.add('scene-overlay-object');
@@ -320,6 +361,18 @@ export function createOverlayEngine({ map, container } = {}) {
     }
     const checked = validateOverlayObject(candidate);
     if (!checked.valid) return { ok: false, error: checked.errors.join('；') };
+    const nextParentId = candidate.composition.parentId;
+    if (nextParentId && !objects.has(nextParentId)) return { ok: false, error: '父对象不存在：' + nextParentId };
+    if (nextParentId) {
+      let cursor = objects.get(nextParentId);
+      const seen = new Set([id]);
+      while (cursor) {
+        if (seen.has(cursor.object.id)) return { ok: false, error: 'parentId 不允许形成循环引用' };
+        seen.add(cursor.object.id);
+        const ancestorId = cursor.object.composition.parentId;
+        cursor = ancestorId ? objects.get(ancestorId) : null;
+      }
+    }
     const previous = record.object;
     const contentChanged = ['assetUrl', 'alt', 'caption', 'text'].some(key =>
       candidate[key] !== previous[key]
@@ -345,19 +398,29 @@ export function createOverlayEngine({ map, container } = {}) {
     return { ok: true, layerOrder: [...layerOrder] };
   }
 
-  function remove(id) {
+  function remove(id, { cascade = false } = {}) {
     const record = objects.get(id);
     if (!record) return { ok: false, error: '对象不存在：' + id };
+    const children = [...objects.values()].filter(item => item.object.composition.parentId === id);
+    if (children.length && !cascade) return { ok: false, error: '对象仍有子对象；如需一并删除请传入 cascade: true' };
+    if (cascade) for (const child of children) remove(child.object.id, { cascade: true });
     record.element.remove();
     objects.delete(id);
     return { ok: true, id };
+  }
+
+  function setGroupVisible(groupId, visible) {
+    if (typeof groupId !== 'string' || !groupId.trim()) return { ok: false, error: 'groupId 必须是非空字符串' };
+    groupVisibility.set(groupId, Boolean(visible));
+    render();
+    return { ok: true, groupId, visible: Boolean(visible) };
   }
 
   function setVisible(id, visible) {
     const record = objects.get(id);
     if (!record) return { ok: false, error: '对象不存在：' + id };
     record.object.visible = Boolean(visible);
-    renderOne(record);
+    render();
     return { ok: true, id, visible: record.object.visible };
   }
 
@@ -403,7 +466,8 @@ export function createOverlayEngine({ map, container } = {}) {
 
   return {
     add, update, setZIndex, setLayerOrder, remove, setVisible, sample, get, render, destroy,
-    list: () => [...objects.keys()],
+    list: (filter = {}) => [...objects.values()].filter(record => !filter.groupId || record.object.composition.groupId === filter.groupId).map(record => record.object.id),
+    setGroupVisible,
     getRoot: () => root
   };
 }

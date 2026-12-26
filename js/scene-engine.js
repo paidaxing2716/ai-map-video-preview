@@ -1,21 +1,18 @@
 /**
- * V0.5 declarative scene runner.
- * Scenes contain data, never executable JavaScript. The engine translates
- * supported actions into the existing mapCommand / mapAnimations APIs.
+ * V0.5.1 declarative scene runner with pause/resume/stop.
+ * Camera commands are atomic: pause/stop take effect after an in-flight camera
+ * transition completes. Waits and animation progress are interruptible.
  */
 const CAMERA_ACTIONS = new Set(['fly_to', 'fit_bounds', 'jump_to', 'ease_to']);
 const ANIMATION_TYPES = new Set(['highlight', 'arrow', 'path']);
 
 export function validateScene(scene) {
   const errors = [];
-  if (!scene || typeof scene !== 'object' || Array.isArray(scene)) {
-    return { valid: false, errors: ['场景必须是对象'] };
-  }
+  if (!scene || typeof scene !== 'object' || Array.isArray(scene)) return { valid: false, errors: ['场景必须是对象'] };
   if (scene.version !== '0.5.0') errors.push('version 必须为 0.5.0');
   if (typeof scene.id !== 'string' || !/^[a-z0-9][a-z0-9_-]*$/.test(scene.id)) errors.push('id 格式无效');
   if (typeof scene.title !== 'string' || !scene.title.trim()) errors.push('title 不能为空');
   if (!Array.isArray(scene.shots) || scene.shots.length === 0) errors.push('shots 必须是非空数组');
-
   const shotIds = new Set();
   for (const [index, shot] of (Array.isArray(scene.shots) ? scene.shots : []).entries()) {
     const prefix = `shots[${index}]`;
@@ -45,18 +42,41 @@ export function createSceneEngine({ mapCommand, animations, geography, onState =
   let currentScene = null;
   let currentShot = null;
   let stopRequested = false;
+  let resumeGate = null;
+  let completedShots = 0;
 
   const publish = (extra = {}) => onState({
     state, sceneId: currentScene?.id || null, shotId: currentShot?.id || null, ...extra
   });
 
+  function waitForResume() {
+    if (state !== 'paused') return Promise.resolve();
+    if (!resumeGate) {
+      let resolve;
+      const promise = new Promise(r => { resolve = r; });
+      resumeGate = { promise, resolve };
+    }
+    return resumeGate.promise;
+  }
+
+  async function checkpoint() {
+    await waitForResume();
+    return !stopRequested;
+  }
+
   async function runAction(action) {
     if (action.type === 'camera') {
       if (typeof mapCommand !== 'function') throw new Error('地图镜头接口 mapCommand 不可用');
+      // MapLibre camera transitions are atomic here; pause/stop is observed afterwards.
       return mapCommand({ ...action.command });
     }
     if (action.type === 'wait') {
-      await new Promise(resolve => setTimeout(resolve, action.duration));
+      let remaining = action.duration;
+      while (remaining > 0 && await checkpoint()) {
+        const slice = Math.min(remaining, 100);
+        await new Promise(resolve => setTimeout(resolve, slice));
+        remaining -= slice;
+      }
       return { waited: action.duration };
     }
     if (action.type === 'animation') {
@@ -81,7 +101,7 @@ export function createSceneEngine({ mapCommand, animations, geography, onState =
       const created = animations.create(config);
       if (!created?.ok) throw new Error(created?.error?.message || '动画创建失败：' + config.type);
       for (const progress of [0.2, 0.4, 0.6, 0.8, 1]) {
-        if (stopRequested) break;
+        if (!await checkpoint()) break;
         const result = animations.seek(created.id, progress);
         if (!result?.ok) {
           animations.clear?.(created.id);
@@ -95,27 +115,27 @@ export function createSceneEngine({ mapCommand, animations, geography, onState =
   }
 
   async function play(scene) {
-    if (state === 'running') throw new Error('场景正在播放');
+    if (state === 'running' || state === 'paused') throw new Error('场景正在播放');
     const checked = validateScene(scene);
     if (!checked.valid) throw new Error('场景校验失败：' + checked.errors.join('；'));
     if (typeof mapCommand !== 'function') throw new Error('地图镜头接口尚未就绪');
-
     currentScene = scene;
     currentShot = null;
     stopRequested = false;
+    completedShots = 0;
     state = 'running';
-    publish({ totalShots: scene.shots.length, completedShots: 0 });
-    let completedShots = 0;
+    publish({ totalShots: scene.shots.length, completedShots });
     try {
       for (const shot of scene.shots) {
-        if (stopRequested) break;
+        if (!await checkpoint()) break;
         currentShot = shot;
         publish({ shotTitle: shot.title, shotIndex: completedShots + 1, totalShots: scene.shots.length, narration: shot.narration || '' });
         for (const action of shot.actions) {
-          if (stopRequested) break;
+          if (!await checkpoint()) break;
           await runAction(action);
         }
-        if (!stopRequested) completedShots += 1;
+        if (stopRequested) break;
+        completedShots += 1;
         publish({ completedShots, totalShots: scene.shots.length });
       }
       state = stopRequested ? 'stopped' : 'completed';
@@ -127,18 +147,39 @@ export function createSceneEngine({ mapCommand, animations, geography, onState =
       return { ok: false, state, error: error.message, completedShots, totalShots: scene.shots.length };
     } finally {
       currentShot = null;
+      if (resumeGate) { resumeGate.resolve(); resumeGate = null; }
     }
   }
 
-  function stop() {
+  function pause() {
     if (state !== 'running') return { ok: false, state, message: '当前没有正在播放的场景' };
-    stopRequested = true;
+    state = 'paused';
     publish();
+    return { ok: true, state };
+  }
+
+  function resume() {
+    if (state !== 'paused') return { ok: false, state, message: '当前场景未暂停' };
+    state = 'running';
+    const gate = resumeGate;
+    resumeGate = null;
+    publish();
+    gate?.resolve();
+    return { ok: true, state };
+  }
+
+  function stop() {
+    if (state !== 'running' && state !== 'paused') return { ok: false, state, message: '当前没有正在播放的场景' };
+    stopRequested = true;
+    if (state === 'paused') {
+      state = 'running';
+      const gate = resumeGate;
+      resumeGate = null;
+      gate?.resolve();
+    }
+    publish({ stopping: true });
     return { ok: true, state: 'stopping' };
   }
 
-  return {
-    play, stop,
-    getState: () => ({ state, sceneId: currentScene?.id || null, shotId: currentShot?.id || null })
-  };
+  return { play, pause, resume, stop, getState: () => ({ state, sceneId: currentScene?.id || null, shotId: currentShot?.id || null, completedShots }) };
 }

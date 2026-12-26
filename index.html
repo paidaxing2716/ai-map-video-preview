@@ -52,6 +52,15 @@
       <label class="toggle-row"><span>城市标记</span><input id="citiesToggle" type="checkbox" checked><b></b></label>
       <label class="toggle-row"><span>国家名称</span><input id="labelsToggle" type="checkbox" checked><b></b></label>
     </aside>
+    <section class="timeline-launch panel">
+      <button id="openTimelineBtn" class="tool-button" disabled>统一时间轴演示</button>
+      <div id="timelinePanel" hidden>
+        <div class="timeline-row"><strong>场景时间轴</strong><span id="timelineTime">0.00 / 0.00 s</span></div>
+        <input id="timelineSeek" type="range" min="0" max="6000" step="100" value="0" aria-label="场景时间" disabled>
+        <div class="timeline-row"><button id="timelinePlayBtn" class="tool-button" disabled>播放</button><button id="timelineCloseBtn" class="tool-button">关闭</button></div>
+        <p id="timelineStatus" class="demo-status" aria-live="polite">等待加载</p>
+      </div>
+    </section>
     <div class="coordinate-readout panel"><span>经度 / 纬度</span><strong id="coords">—</strong></div>
     <div class="map-caption">示范地图使用现代国家边界，仅用于验证地图引擎，不代表任何历史年份的政治边界。</div>
   </main>
@@ -61,6 +70,8 @@
   <script type="module" src="./js/demo.js"></script>
   <script type="module" src="./js/scene-player.js"></script>
   <script type="module" src="./js/overlay-player.js"></script>
+  <script type="module" src="./js/timeline-player.js"></script>
 </body>
 </html>
+
 

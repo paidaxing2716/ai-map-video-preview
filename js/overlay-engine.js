@@ -395,7 +395,7 @@ export function createOverlayEngine({ map, container } = {}) {
     const parentId = object.composition.parentId;
     if (visiting.has(object.id)) throw new Error('检测到 parentId 循环引用：' + object.id);
     const groupVisible = object.composition.groupId === null || groupVisibility.get(object.composition.groupId) !== false;
-    const visible = object.visible !== false && groupVisible;
+    const visible = object.visible !== false && record.frameVisible !== false && groupVisible;
     if (!parentId) {
       const rect = container.getBoundingClientRect();
       const point = transform.coordinateSpace === 'geographic'
@@ -595,6 +595,45 @@ export function createOverlayEngine({ map, container } = {}) {
     return { ok: true, id, ...frame };
   }
 
+  // A timeline frame replaces all ephemeral overrides, not the authored object.
+  // Validate the entire batch before touching any object.
+  function applyFrame(states) {
+    if (!Array.isArray(states)) return { ok: false, error: 'frame 必须是数组' };
+    const prepared = new Map();
+    for (const state of states) {
+      const record = objects.get(state?.id);
+      if (!record || prepared.has(record) || typeof state.visible !== 'boolean' || !isPlainObject(state.values)) {
+        return { ok: false, error: '无效或重复的 frame 对象：' + state?.id };
+      }
+      for (const [key, value] of Object.entries(state.values)) {
+        if (!TRACK_PROPERTIES.has(key) || !validateTrackValue(key, value, record.object.transform.coordinateSpace)) {
+          return { ok: false, error: '无效的 frame 属性：' + key };
+        }
+      }
+      prepared.set(record, { visible: state.visible, values: Object.fromEntries(
+        Object.entries(state.values).map(([key, value]) => [key, cloneValue(value)])) });
+    }
+    for (const [record, state] of prepared) {
+      record.frameVisible = state.visible;
+      record.animationValues = state.values;
+      record.animationMode = 'tracks';
+    }
+    render();
+    return { ok: true };
+  }
+
+  function clearFrame(ids) {
+    if (!Array.isArray(ids) || ids.some(id => !objects.has(id))) return { ok: false, error: 'frame 对象不存在' };
+    for (const id of ids) {
+      const record = objects.get(id);
+      record.frameVisible = undefined;
+      record.animationValues = null;
+      record.animationMode = null;
+    }
+    render();
+    return { ok: true };
+  }
+
   function clearAnimation(id) {
     const record = objects.get(id);
     if (!record) return { ok: false, error: '对象不存在：' + id };
@@ -655,7 +694,7 @@ export function createOverlayEngine({ map, container } = {}) {
   return {
     add, update, setZIndex, setLayerOrder, remove, setVisible, sample, clearAnimation, get, render, destroy,
     list: (filter = {}) => [...objects.values()].filter(record => !filter.groupId || record.object.composition.groupId === filter.groupId).map(record => record.object.id),
-    setGroupVisible, getFrameState,
+    setGroupVisible, getFrameState, applyFrame, clearFrame,
     getMediaState: id => objects.get(id)?.media?.getState() ?? null,
     waitForMedia: id => Promise.resolve(mediaCommand(id, 'ready')),
     playMedia: id => Promise.resolve(mediaCommand(id, 'play')),
@@ -664,5 +703,6 @@ export function createOverlayEngine({ map, container } = {}) {
     getRoot: () => root
   };
 }
+
 
 

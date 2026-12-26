@@ -1,0 +1,48 @@
+{
+  "schemaVersion": "0.7.0",
+  "id": "scene.v07.timeline-preview",
+  "durationMs": 6000,
+  "fps": 10,
+  "camera": [
+    {"timeMs": 0, "center": [79.5, 23.5], "zoom": 3.45, "bearing": 0, "pitch": 0, "easing": "ease-in-out"},
+    {"timeMs": 3000, "center": [76.5, 20], "zoom": 4.2, "bearing": 0, "pitch": 0, "easing": "linear"},
+    {"timeMs": 6000, "center": [80, 15], "zoom": 4.5, "bearing": 0, "pitch": 0}
+  ],
+  "objects": [
+    {"startMs": 0, "endMs": 6000, "object": {
+      "id": "tl-traveler", "type": "character", "assetUrl": "assets/characters/ming-traveler.svg", "alt": "行旅人物示意",
+      "transform": {"coordinateSpace": "geographic", "position": [72.88, 19.08], "size": {"width": 72, "height": 96}, "anchor": "bottom-center"},
+      "composition": {"layer": "objects", "zIndex": 1}
+    }},
+    {"startMs": 0, "endMs": 3000, "object": {
+      "id": "tl-title-a", "type": "label", "text": "01 · 航路与地理位置",
+      "transform": {"coordinateSpace": "canvas-normalized", "position": {"x": 0.5, "y": 0.83}},
+      "composition": {"layer": "text"}
+    }},
+    {"startMs": 3000, "endMs": 6000, "object": {
+      "id": "tl-title-b", "type": "label", "text": "02 · 同一素材，不同片段",
+      "transform": {"coordinateSpace": "canvas-normalized", "position": {"x": 0.5, "y": 0.83}},
+      "composition": {"layer": "text"}
+    }},
+    {"startMs": 0, "endMs": 6000, "object": {
+      "id": "tl-video-a", "type": "video", "assetUrl": "assets/videos/maritime-route-demo.webm", "alt": "航路片段 A",
+      "transform": {"coordinateSpace": "canvas-normalized", "position": {"x": 0.055, "y": 0.19}, "anchor": "top-left", "size": {"width": 280, "height": 158}},
+      "composition": {"layer": "media", "zIndex": 0}, "media": {"inMs": 500, "outMs": 5500, "muted": true}
+    }},
+    {"startMs": 2000, "endMs": 5500, "object": {
+      "id": "tl-video-b", "type": "video", "assetUrl": "assets/videos/maritime-route-demo.webm", "alt": "航路片段 B",
+      "transform": {"coordinateSpace": "canvas-normalized", "position": {"x": 0.055, "y": 0.41}, "anchor": "top-left", "size": {"width": 260, "height": 147}},
+      "composition": {"layer": "media", "zIndex": 1}, "media": {"inMs": 1000, "outMs": 5500, "muted": true}
+    }}
+  ],
+  "clips": [
+    {"id": "traveler-position", "type": "object", "targetId": "tl-traveler", "startMs": 0,
+      "animation": {"durationMs": 6000, "tracks": {"position": [{"timeMs": 0, "value": [72.88, 19.08]}, {"timeMs": 6000, "value": [78.12, 9.92]}]}}},
+    {"id": "traveler-scale", "type": "object", "targetId": "tl-traveler", "startMs": 1000,
+      "animation": {"durationMs": 4000, "tracks": {"scale.x": [{"timeMs": 0, "value": 1}, {"timeMs": 4000, "value": 1.5}], "scale.y": [{"timeMs": 0, "value": 1}, {"timeMs": 4000, "value": 1.5}]}}},
+    {"id": "a-media", "type": "media", "targetId": "tl-video-a", "startMs": 0, "durationMs": 5000},
+    {"id": "b-media", "type": "media", "targetId": "tl-video-b", "startMs": 2000, "durationMs": 3500, "sourceOffsetMs": 500},
+    {"id": "b-fade", "type": "object", "targetId": "tl-video-b", "startMs": 2000,
+      "animation": {"durationMs": 500, "tracks": {"opacity": [{"timeMs": 0, "value": 0}, {"timeMs": 500, "value": 1}]}}}
+  ]
+}

@@ -66,3 +66,15 @@
 .scene-overlay-video-surface{width:100%;height:100%;display:block;object-fit:contain}
 .scene-overlay-video.is-broken{background:#d4c8aa;border:1px dashed #675b45}
 .video-demo-controls[hidden]{display:none}
+
+
+/* V0.7 unified scene clock prototype */
+.timeline-launch{left:25px;bottom:72px;width:min(340px,calc(100% - 210px));padding:9px 12px}
+.timeline-launch>.tool-button{font-weight:700;background:#425a48;color:#f4efdf;text-align:center}
+.timeline-launch>.tool-button:disabled{background:#e5e0cf;color:#3d4b40}
+#timelinePanel[hidden]{display:none}
+#timelinePanel{padding-top:8px}
+.timeline-row{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:12px;color:#344337}
+.timeline-row span{font:11px ui-monospace,monospace;font-variant-numeric:tabular-nums}
+#timelineSeek{width:100%;accent-color:#526c53;margin:10px 0 6px}
+#timelinePanel .demo-status{min-height:0;margin:4px 0 0;overflow-wrap:anywhere}

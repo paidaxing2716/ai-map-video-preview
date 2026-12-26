@@ -6,13 +6,32 @@
   <title>地图视频 MVP · 南亚军事历史地图</title>
   <link href="https://unpkg.com/maplibre-gl@5.6.2/dist/maplibre-gl.css" rel="stylesheet" />
   <link href="./css/style.css" rel="stylesheet" />
+  <style>
+    .latest-video-toggle{margin-left:12px;border:1px solid #879786;background:#344b3c;color:#f0ead8;padding:7px 11px;cursor:pointer}
+    .latest-video-panel{position:absolute;z-index:30;top:72px;right:20px;width:min(460px,calc(100vw - 32px));padding:15px;background:rgba(24,39,32,.97);color:#eee9d9;border:1px solid #9b987d;box-shadow:0 12px 36px #14221988}
+    .latest-video-panel[hidden]{display:none}.latest-video-panel h2{font-size:16px;margin:0 0 10px}
+    .latest-video-panel video{display:block;width:100%;max-height:260px;background:#080d0b}
+    .latest-video-meta{display:flex;flex-wrap:wrap;gap:8px 14px;margin-top:10px;color:#c3c9b9;font-size:11px}
+    .latest-video-status{margin:8px 0 0;color:#d4b875;font-size:11px}
+    .latest-video-close{float:right;border:0;background:transparent;color:#e8dfc7;font-size:20px;cursor:pointer}
+  </style>
 </head>
 <body>
   <header class="topbar">
     <div class="brand"><span class="brand-mark">M</span><div><strong>MAP VIDEO LAB</strong><small>地图视频引擎 · MVP 01</small></div></div>
-    <div class="status"><span class="status-dot"></span><span id="statusText">正在加载地图数据…</span></div>
+    <div class="status"><span class="status-dot"></span><span id="statusText">正在加载地图数据…</span><button id="latestVideoToggle" class="latest-video-toggle" type="button">▶ 最新成片</button></div>
   </header>
   <main class="workspace">
+    <section id="latestVideoPanel" class="latest-video-panel" hidden aria-label="最新生成视频">
+      <button id="latestVideoClose" class="latest-video-close" type="button" aria-label="关闭">×</button>
+      <h2>最新生成视频</h2>
+      <video id="latestVideo" controls playsinline preload="metadata" poster="./media/contact-sheet.jpg">
+        <source id="latestVideoSource" src="./media/first-official-test.mp4" type="video/mp4">
+        当前浏览器不支持 MP4 播放。
+      </video>
+      <div id="latestVideoMeta" class="latest-video-meta">正在读取视频信息…</div>
+      <p id="latestVideoStatus" class="latest-video-status" aria-live="polite">加载最新测试样片…</p>
+    </section>
     <div id="map" aria-label="南亚地图"></div>
     <div class="map-vignette"></div>
     <div class="paper-grain"></div>
@@ -72,6 +91,31 @@
   <script type="module" src="./js/scene-player.js"></script>
   <script type="module" src="./js/overlay-player.js"></script>
   <script type="module" src="./js/timeline-player.js"></script>
+<script>
+(() => {
+  const panel=document.getElementById('latestVideoPanel');
+  const toggle=document.getElementById('latestVideoToggle');
+  const close=document.getElementById('latestVideoClose');
+  const video=document.getElementById('latestVideo');
+  const source=document.getElementById('latestVideoSource');
+  const meta=document.getElementById('latestVideoMeta');
+  const status=document.getElementById('latestVideoStatus');
+  if(!panel||!toggle||!video||!source)return;
+  toggle.addEventListener('click',()=>{panel.hidden=!panel.hidden;});
+  close.addEventListener('click',()=>{panel.hidden=true;video.pause();});
+  fetch('./media/render-report.json',{cache:'no-store'})
+    .then(r=>{if(!r.ok)throw new Error('暂无已发布视频');return r.json();})
+    .then(report=>{
+      const v=encodeURIComponent(report.generatedAt||report.sourceCommit||'latest');
+      source.src='./media/first-official-test.mp4?v='+v;
+      video.poster='./media/contact-sheet.jpg?v='+v;
+      video.load();
+      meta.textContent=[report.durationSeconds+' 秒',report.width+' × '+report.height,report.fps+' FPS',report.codec||'H.264',report.generatedAt?new Date(report.generatedAt).toLocaleString():''].filter(Boolean).join(' · ');
+      status.textContent='最新样片已就绪，可直接在网页内播放。';
+    })
+    .catch(()=>{meta.textContent='暂无已发布的 MP4 测试样片。';status.textContent='等待下一次成功渲染后自动更新。';});
+})();
+</script>
 </body>
 </html>
 

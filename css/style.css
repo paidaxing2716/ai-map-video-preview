@@ -78,3 +78,9 @@
 .timeline-row span{font:11px ui-monospace,monospace;font-variant-numeric:tabular-nums}
 #timelineSeek{width:100%;accent-color:#526c53;margin:10px 0 6px}
 #timelinePanel .demo-status{min-height:0;margin:4px 0 0;overflow-wrap:anywhere}
+
+/* The timeline owns animated map effects. Static city pins must not pulse on a second clock. */
+.timeline-active .city-pin::after{animation:none;opacity:0}
+/* Keep the long legacy control panel below the map legend at normal desktop heights. */
+.tools{top:230px;bottom:26px;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin}
+@media(max-height:650px){.legend{top:12px;padding:8px 14px}.legend-row{margin:5px 0}.tools{top:192px;bottom:12px}}

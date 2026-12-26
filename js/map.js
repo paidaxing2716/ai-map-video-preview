@@ -55,6 +55,7 @@ const map = new maplibregl.Map({
   }
 });
 window.__map = map;
+const countryBoundaryIds = new Set();
 
 const countryColors = [
   356, '#d4b16e', // India
@@ -80,7 +81,10 @@ map.on('load', async () => {
     const topology = await response.json();
     const countries = feature(topology, topology.objects.countries);
     // Promote TopoJSON feature IDs into ordinary properties so the style expression can match them.
-    countries.features.forEach(f => { f.properties = { ...(f.properties || {}), id: Number(f.id) }; });
+    countries.features.forEach(f => {
+      f.properties = { ...(f.properties || {}), id: Number(f.id) };
+      if (f.geometry && ['Polygon', 'MultiPolygon'].includes(f.geometry.type)) countryBoundaryIds.add(Number(f.id));
+    });
 
     map.addSource('countries', { type:'geojson', data:countries, promoteId:'id' });
     // 填充改为 multiply 混合：颜色仍然区分国家，但底层地形阴影透出来。
@@ -247,6 +251,7 @@ window.mapGeography = Object.freeze({
   countries: () => countries.map(country => ({ ...country })),
   getCity,
   getCountry,
+  hasCountryBoundary: isoNumeric => !!map.getSource('countries') && countryBoundaryIds.has(Number(isoNumeric)),
   getSource,
   sources: () => geographySources.map(source => ({ ...source }))
 });

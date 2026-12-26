@@ -1,4 +1,5 @@
 import { validateOverlayObject, sampleOverlayAnimation } from './overlay-engine.js';
+import { compileMapEffects, sampleMapEffects } from './map-effect-engine.js';
 
 const EASINGS = new Set(['linear', 'ease-in-out', 'step']);
 const finite = Number.isFinite;
@@ -19,7 +20,7 @@ function nonOverlapping(intervals, key, start, end) {
   intervals.set(key, existing);
 }
 
-export function compileTimeline(input) {
+export function compileTimeline(input, { geography } = {}) {
   requireValue(plain(input) && input.schemaVersion === '0.7.0', 'timeline schemaVersion 必须为 0.7.0');
   const { durationMs, fps } = input;
   requireValue(Number.isInteger(durationMs) && durationMs > 0 && durationMs <= 3600000, 'durationMs 必须为 1–3600000 毫秒整数');
@@ -86,7 +87,8 @@ export function compileTimeline(input) {
     if (entry.object.type === 'video') requireValue(input.clips.some(c => c.type === 'media' && c.targetId === entry.object.id),
       '视频缺少 media clip：' + entry.object.id);
   }
-  return copy({ ...input, objects: ordered, clips: [...input.clips].sort((a, b) => a.startMs - b.startMs) });
+  const mapEffects = compileMapEffects(input.mapEffects === undefined ? [] : input.mapEffects, durationMs, geography);
+  return copy({ ...input, mapEffects, objects: ordered, clips: [...input.clips].sort((a, b) => a.startMs - b.startMs) });
 }
 
 function cameraAt(frames, time) {
@@ -125,10 +127,11 @@ export function sampleTimeline(plan, timeMs) {
     return { id: object.id, visible, values: values.get(object.id) };
   });
   return { timeMs: time, camera: cameraAt(plan.camera, time), objects,
+    mapEffects: sampleMapEffects(plan.mapEffects, time, plan.durationMs),
     media: [...media].filter(([id]) => visibility.get(id)).map(([id, localTimeMs]) => ({ id, localTimeMs })) };
 }
 
-export function createTimelineEngine({ map, overlayEngine, now = () => performance.now(),
+export function createTimelineEngine({ map, overlayEngine, geography, mapEffectRenderer, now = () => performance.now(),
   requestFrame = callback => requestAnimationFrame(callback), cancelFrame = handle => cancelAnimationFrame(handle),
   onState = () => {} }) {
   let plan = null, owned = [], frame = null, status = 'idle', error = null;
@@ -148,8 +151,10 @@ export function createTimelineEngine({ map, overlayEngine, now = () => performan
   function unload() {
     generation++; sequence++; stopClock();
     for (const id of [...owned].reverse()) overlayEngine.remove(id);
-    owned = []; plan = null; frame = null; status = 'idle'; error = null; emit();
-    return result();
+    owned = []; plan = null; frame = null; status = 'idle'; error = null;
+    const cleared = mapEffectRenderer?.unload();
+    if (cleared && !cleared.ok) return fail(cleared.error);
+    emit(); return result();
   }
   function queueFrame(timeMs) {
     const ticket = ++sequence, version = generation;
@@ -163,6 +168,10 @@ export function createTimelineEngine({ map, overlayEngine, now = () => performan
         const bad = decoded.find(r => !r.ok);
         if (bad) return fail(bad.error);
         map.jumpTo({ ...next.camera, padding: { top: 0, bottom: 0, left: 0, right: 0 } });
+        if (mapEffectRenderer) {
+          const effectsApplied = mapEffectRenderer.applyFrame(next.mapEffects);
+          if (!effectsApplied.ok) return fail(effectsApplied.error);
+        }
         const applied = overlayEngine.applyFrame(next.objects);
         if (!applied.ok) return fail(applied.error);
         frame = next;
@@ -179,13 +188,24 @@ export function createTimelineEngine({ map, overlayEngine, now = () => performan
     if (status === 'loading') return failed('正在加载时间轴');
     let next;
     try {
-      next = compileTimeline(input);
+      next = compileTimeline(input, { geography });
+      requireValue(next.mapEffects.length === 0 || mapEffectRenderer, '地图动效需要 mapEffectRenderer');
+      if (mapEffectRenderer) {
+        const checked = mapEffectRenderer.checkPlan(next.mapEffects);
+        requireValue(checked.ok, checked.error);
+      }
       for (const { object } of next.objects) requireValue(!overlayEngine.get(object.id) || owned.includes(object.id),
         '对象 ID 与其他场景冲突：' + object.id);
     } catch (e) { return failed(e.message); }
-    unload(); const version = generation; plan = next; status = 'loading'; emit();
+    const unloaded = unload();
+    if (!unloaded.ok) return unloaded;
+    const version = generation; plan = next; status = 'loading'; emit();
     try {
       map.stop?.();
+      if (mapEffectRenderer) {
+        const effectsLoaded = mapEffectRenderer.load(plan.mapEffects);
+        requireValue(effectsLoaded.ok, effectsLoaded.error);
+      }
       for (const { object } of plan.objects) {
         const added = overlayEngine.add(object);
         requireValue(added.ok, added.error);
@@ -259,7 +279,8 @@ export function createTimelineEngine({ map, overlayEngine, now = () => performan
     if (!frame) return null;
     const center = map.getCenter();
     return { expected: copy(frame), camera: { center: [center.lng, center.lat], zoom: map.getZoom(),
-      bearing: map.getBearing(), pitch: map.getPitch() }, objects: owned.map(id => overlayEngine.getFrameState(id)) };
+      bearing: map.getBearing(), pitch: map.getPitch() }, objects: owned.map(id => overlayEngine.getFrameState(id)),
+      mapEffects: mapEffectRenderer?.getFrameState() ?? { error: null, effects: [] } };
   }
   return { load, unload, seek, play, pause, getState, getFrameState };
 }

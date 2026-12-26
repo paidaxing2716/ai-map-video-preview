@@ -19,25 +19,40 @@ function normalizeOverlayObject(input) {
     : { x: rawScale?.x ?? 1, y: rawScale?.y ?? 1 };
   const position = transform.position ?? input.position;
   const size = transform.size || {};
+  const normalizedTransform = {
+    coordinateSpace: transform.coordinateSpace ?? input.coordinateSpace,
+    position: Array.isArray(position) ? [...position] : (isPlainObject(position) ? { ...position } : position),
+    size: {
+      width: size.width ?? input.width,
+      height: size.height ?? input.height,
+      unit: size.unit ?? 'px'
+    },
+    anchor: transform.anchor ?? input.anchor ?? 'center',
+    rotation: transform.rotation ?? input.rotation ?? 0,
+    scale,
+    opacity: transform.opacity ?? input.opacity ?? 1
+  };
+  const normalizedComposition = {
+    layer: composition.layer ?? input.layer ?? 'objects',
+    zIndex: composition.zIndex ?? input.zIndex ?? 1
+  };
   return {
     ...input,
-    transform: {
-      coordinateSpace: transform.coordinateSpace ?? input.coordinateSpace,
-      position: Array.isArray(position) ? [...position] : (isPlainObject(position) ? { ...position } : position),
-      size: {
-        width: size.width ?? input.width,
-        height: size.height ?? input.height,
-        unit: size.unit ?? 'px'
-      },
-      anchor: transform.anchor ?? input.anchor ?? 'center',
-      rotation: transform.rotation ?? input.rotation ?? 0,
-      scale,
-      opacity: transform.opacity ?? input.opacity ?? 1
-    },
-    composition: {
-      layer: composition.layer ?? input.layer ?? 'objects',
-      zIndex: composition.zIndex ?? input.zIndex ?? 1
-    },
+    // Keep the original flat aliases synchronized for V0.6 callers migrating from the prototype API.
+    coordinateSpace: normalizedTransform.coordinateSpace,
+    position: Array.isArray(normalizedTransform.position)
+      ? [...normalizedTransform.position] : { ...normalizedTransform.position },
+    width: normalizedTransform.size.width,
+    height: normalizedTransform.size.height,
+    anchor: normalizedTransform.anchor,
+    rotation: normalizedTransform.rotation,
+    opacity: normalizedTransform.opacity,
+    scale: normalizedTransform.scale.x === normalizedTransform.scale.y
+      ? normalizedTransform.scale.x : { ...normalizedTransform.scale },
+    layer: normalizedComposition.layer,
+    zIndex: normalizedComposition.zIndex,
+    transform: normalizedTransform,
+    composition: normalizedComposition,
     visible: input.visible ?? true
   };
 }

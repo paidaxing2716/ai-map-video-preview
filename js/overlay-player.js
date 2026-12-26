@@ -13,7 +13,12 @@ const archiveUrl = new URL('../assets/images/archive-maritime-route.svg', import
 
 async function waitForMap() {
   for (let attempt = 0; attempt < 120; attempt++) {
-    if (window.__map?.loaded() && workspace) return window.__map;
+    const map = window.__map;
+    const container = map?.getContainer?.();
+    // MapLibre loaded() can remain false while DEM/raster tiles are pending.
+    // Overlay projection only needs the map instance and a measurable container.
+    if (map && typeof map.project === 'function' && container?.clientWidth > 0 &&
+        container?.clientHeight > 0 && typeof window.mapCommand === 'function') return map;
     await new Promise(resolve => setTimeout(resolve, 250));
   }
   throw new Error('地图尚未就绪，无法创建叠加对象层');

@@ -1,0 +1,57 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ai-map-video.local/schemas/asset-manifest.schema.json",
+  "title": "Video Engine Asset Manifest",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["version", "assets"],
+  "properties": {
+    "version": { "type": "string", "minLength": 1 },
+    "assets": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "name", "category", "source", "metadata", "placement", "availableActions"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]*$" },
+          "name": { "type": "string", "minLength": 1 },
+          "category": { "type": "string", "minLength": 1 },
+          "tags": { "type": "array", "items": { "type": "string" } },
+          "source": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["path", "mimeType", "creator", "license"],
+            "properties": {
+              "path": { "type": "string", "minLength": 1 },
+              "mimeType": { "type": "string", "minLength": 1 },
+              "creator": { "type": "string", "minLength": 1 },
+              "license": { "type": "string", "minLength": 1 },
+              "attribution": { "type": "string" }
+            }
+          },
+          "metadata": {
+            "type": "object",
+            "required": ["width", "height", "aspectRatio", "hasAlpha"],
+            "properties": {
+              "width": { "type": "number", "exclusiveMinimum": 0 },
+              "height": { "type": "number", "exclusiveMinimum": 0 },
+              "aspectRatio": { "type": "number", "exclusiveMinimum": 0 },
+              "hasAlpha": { "type": "boolean" },
+              "durationSeconds": { "type": "number", "minimum": 0 }
+            }
+          },
+          "placement": {
+            "type": "object",
+            "required": ["defaultCoordinateSpace", "defaultAnchor"],
+            "properties": {
+              "defaultCoordinateSpace": { "enum": ["geographic", "canvas-normalized"] },
+              "defaultAnchor": { "enum": ["center", "bottom-center", "top-left"] }
+            }
+          },
+          "availableActions": { "type": "array", "uniqueItems": true, "items": { "type": "string" } }
+        }
+      }
+    }
+  }
+}

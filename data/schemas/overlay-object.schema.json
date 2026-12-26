@@ -1,0 +1,68 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ai-map-video.local/schemas/overlay-object.schema.json",
+  "title": "Scene Overlay Object",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "type", "coordinateSpace", "position"],
+  "properties": {
+    "id": { "type": "string", "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]*$" },
+    "type": { "enum": ["image", "pip", "label"] },
+    "coordinateSpace": { "enum": ["geographic", "canvas-normalized"] },
+    "position": {},
+    "assetUrl": { "type": "string", "minLength": 1 },
+    "text": { "type": "string", "minLength": 1 },
+    "alt": { "type": "string" },
+    "caption": { "type": "string" },
+    "anchor": { "enum": ["center", "bottom-center", "top-left"], "default": "center" },
+    "width": { "type": "number", "exclusiveMinimum": 0 },
+    "height": { "type": "number", "exclusiveMinimum": 0 },
+    "opacity": { "type": "number", "minimum": 0, "maximum": 1 },
+    "scale": { "type": "number", "exclusiveMinimum": 0 },
+    "rotation": { "type": "number" },
+    "zIndex": { "type": "integer" },
+    "visible": { "type": "boolean" }
+  },
+  "allOf": [
+    {
+      "if": { "properties": { "coordinateSpace": { "const": "geographic" } } },
+      "then": {
+        "properties": {
+          "position": {
+            "type": "array",
+            "prefixItems": [
+              { "type": "number", "minimum": -180, "maximum": 180 },
+              { "type": "number", "minimum": -90, "maximum": 90 }
+            ],
+            "minItems": 2,
+            "maxItems": 2
+          }
+        }
+      }
+    },
+    {
+      "if": { "properties": { "coordinateSpace": { "const": "canvas-normalized" } } },
+      "then": {
+        "properties": {
+          "position": {
+            "type": "object",
+            "required": ["x", "y"],
+            "additionalProperties": false,
+            "properties": {
+              "x": { "type": "number", "minimum": 0, "maximum": 1 },
+              "y": { "type": "number", "minimum": 0, "maximum": 1 }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": { "properties": { "type": { "enum": ["image", "pip"] } } },
+      "then": { "required": ["assetUrl"] }
+    },
+    {
+      "if": { "properties": { "type": { "const": "label" } } },
+      "then": { "required": ["text"] }
+    }
+  ]
+}

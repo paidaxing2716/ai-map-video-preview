@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 160" role="img" aria-labelledby="title">
+  <title id="title">Historical traveler character</title>
+  <ellipse cx="60" cy="151" rx="34" ry="6" fill="#1f3027" opacity=".22"/>
+  <path d="M34 66 Q24 83 29 111 L22 145 Q40 153 58 145 L60 106 L66 145 Q84 153 101 144 L91 104 Q97 82 83 65Z" fill="#536b55" stroke="#293b30" stroke-width="4"/>
+  <path d="M39 68 Q60 55 81 68 L88 96 Q60 108 32 95Z" fill="#b18b55" stroke="#293b30" stroke-width="4"/>
+  <path d="M43 43 Q43 17 61 14 Q81 16 81 44 L77 61 Q60 73 45 59Z" fill="#d5a878" stroke="#293b30" stroke-width="4"/>
+  <path d="M35 38 Q34 12 61 8 Q88 12 88 39 Q71 30 60 31 Q48 31 35 38Z" fill="#3d493b" stroke="#293b30" stroke-width="4"/>
+  <path d="M37 43 Q60 51 85 42" fill="none" stroke="#293b30" stroke-width="4"/>
+  <path d="M48 60 L60 76 L73 60" fill="#eee0bd" stroke="#293b30" stroke-width="3"/>
+  <path d="M29 87 L10 120 M91 87 L109 117" stroke="#293b30" stroke-width="7" stroke-linecap="round"/>
+  <path d="M9 118 L4 143 M109 117 L116 142" stroke="#8b6840" stroke-width="5" stroke-linecap="round"/>
+  <path d="M40 146 L36 155 M80 146 L84 155" stroke="#293b30" stroke-width="6" stroke-linecap="round"/>
+</svg>

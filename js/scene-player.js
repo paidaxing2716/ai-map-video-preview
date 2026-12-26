@@ -34,7 +34,7 @@ async function waitForMap() {
 function updateControls(state) {
   const active = state === 'running' || state === 'paused';
   playButton.disabled = active;
-  pauseButton.disabled = state !== 'running';
+  pauseButton.disabled = state !== 'running' && state !== 'paused';
   pauseButton.textContent = state === 'paused' ? '继续播放' : '暂停';
   stopButton.disabled = !active;
 }

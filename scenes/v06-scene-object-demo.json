@@ -1,0 +1,54 @@
+{
+  "schemaVersion": "0.6.0",
+  "id": "v06-scene-object-demo",
+  "objects": [
+    {
+      "id": "character.traveler",
+      "type": "character",
+      "assetUrl": "assets/characters/ming-traveler.svg",
+      "alt": "明代旅行者插画",
+      "transform": {
+        "coordinateSpace": "geographic",
+        "position": [73.0551, 33.6844],
+        "size": { "width": 64, "height": 96, "unit": "px" },
+        "anchor": "bottom-center",
+        "rotation": 0,
+        "scale": { "x": 1, "y": 1 },
+        "opacity": 1
+      },
+      "composition": { "layer": "objects", "zIndex": 20 }
+    },
+    {
+      "id": "pip.archive",
+      "type": "pip",
+      "assetUrl": "assets/images/archive-maritime-route.svg",
+      "alt": "航海路线档案插图",
+      "caption": "档案插图 · 航海路线",
+      "transform": {
+        "coordinateSpace": "canvas-normalized",
+        "position": { "x": 0.68, "y": 0.66 },
+        "size": { "width": 240, "height": 170, "unit": "px" },
+        "anchor": "top-left",
+        "rotation": 0,
+        "scale": { "x": 1, "y": 1 },
+        "opacity": 1
+      },
+      "composition": { "layer": "media", "zIndex": 10 }
+    },
+    {
+      "id": "text.chapter-title",
+      "type": "text",
+      "text": "海上交通路线",
+      "transform": {
+        "coordinateSpace": "canvas-normalized",
+        "position": { "x": 0.05, "y": 0.08 },
+        "size": { "width": 260, "unit": "px" },
+        "anchor": "top-left",
+        "rotation": 0,
+        "scale": { "x": 1, "y": 1 },
+        "opacity": 1
+      },
+      "composition": { "layer": "text", "zIndex": 5 }
+    }
+  ]
+}

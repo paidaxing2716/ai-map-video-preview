@@ -51,11 +51,36 @@ export function mapVideoTime(media, sourceDurationMs, localTimeMs) {
   return { ...range, localTimeMs: timeMs, sourceTimeMs: range.inMs + timeMs, done: !loop && elapsed >= range.durationMs };
 }
 
-export function createVideoMediaAdapter(video, initialObject) {
+export function createVideoMediaAdapter(video, initialObject, { frame = video, surface = null } = {}) {
   let config, source, range = null, failure = null;
   let disposed = false, prepared = false, ended = false, wantsPlay = false;
   let revision = 0, command = 0, readyPromise;
   const waiters = new Set();
+  const context = surface?.getContext?.('2d');
+  let paintRequest = null;
+
+  // Paint decoded frames into a normal canvas layer. Direct Chromium video
+  // compositing above MapLibre's WebGL canvas can leave a mirrored blank
+  // rectangle on the map; the hidden native element still owns the media clock.
+  function paintFrame() {
+    if (!context || video.readyState < 2 || video.seeking || !video.videoWidth || !video.videoHeight) return;
+    if (surface.width !== video.videoWidth || surface.height !== video.videoHeight) {
+      surface.width = video.videoWidth;
+      surface.height = video.videoHeight;
+    }
+    context.drawImage(video, 0, 0, surface.width, surface.height);
+  }
+  function paintTick() {
+    paintRequest = null;
+    if (disposed) return;
+    paintFrame();
+    if (!video.paused && typeof requestAnimationFrame === 'function') paintRequest = requestAnimationFrame(paintTick);
+  }
+  function startPaint() {
+    paintFrame();
+    if (!video.paused && paintRequest === null && typeof requestAnimationFrame === 'function') paintRequest = requestAnimationFrame(paintTick);
+  }
+  const paintEvents = ['loadeddata', 'seeked', 'playing', 'pause', 'ended', 'timeupdate'];
   const waitEvents = ['loadedmetadata', 'loadeddata', 'canplay', 'seeked', 'timeupdate', 'error', 'durationchange'];
   video.preload = 'auto';
   video.playsInline = true;
@@ -102,6 +127,7 @@ export function createVideoMediaAdapter(video, initialObject) {
     await waitFor(() => !video.seeking && video.readyState >= 2 &&
       Math.abs(video.currentTime * 1000 - ms) <= 50, version, operation);
     ensureCurrent(version, operation);
+    paintFrame();
   }
 
   async function prepare(version) {
@@ -111,12 +137,12 @@ export function createVideoMediaAdapter(video, initialObject) {
       range = resolveVideoRange(config, video.duration * 1000);
       await positionSource(range.inMs, version);
       prepared = true;
-      video.classList.remove('is-broken');
+      frame.classList.remove('is-broken');
       return ok();
     } catch (error) {
       if (!disposed && version === revision) {
         failure = error.message;
-        video.classList.add('is-broken');
+        frame.classList.add('is-broken');
       }
       return rejected(error);
     }
@@ -136,8 +162,8 @@ export function createVideoMediaAdapter(video, initialObject) {
     config = next;
     video.muted = config.muted;
     video.loop = false; // Native loop covers the whole file, not the selected trim.
-    video.style.objectFit = config.fit;
-    video.setAttribute('aria-label', object.alt || '场景视频素材');
+    (surface || video).style.objectFit = config.fit;
+    frame.setAttribute('aria-label', object.alt || '场景视频素材');
     if (!timingChanged) {
       if (!wasLooping && config.loop && ended) ended = false;
       return;
@@ -147,11 +173,12 @@ export function createVideoMediaAdapter(video, initialObject) {
     cancelWaiters();
     wantsPlay = false;
     video.pause();
+    if (context && surface) context.clearRect(0, 0, surface.width, surface.height);
     range = null;
     prepared = false;
     failure = null;
     ended = false;
-    video.classList.remove('is-broken');
+    frame.classList.remove('is-broken');
     if (sourceChanged) {
       source = object.assetUrl;
       video.src = source;
@@ -263,7 +290,7 @@ export function createVideoMediaAdapter(video, initialObject) {
     if (disposed || !video.error) return;
     failure = sourceError().message;
     wantsPlay = false;
-    video.classList.add('is-broken');
+    frame.classList.add('is-broken');
   }
 
   function destroy() {
@@ -276,11 +303,15 @@ export function createVideoMediaAdapter(video, initialObject) {
     video.removeEventListener('timeupdate', enforceBoundary);
     video.removeEventListener('ended', enforceBoundary);
     video.removeEventListener('error', onError);
+    for (const event of paintEvents) video.removeEventListener(event, startPaint);
+    if (paintRequest !== null && typeof cancelAnimationFrame === 'function') cancelAnimationFrame(paintRequest);
+    paintRequest = null;
     video.pause();
     video.removeAttribute('src');
     video.load();
   }
 
+  for (const event of paintEvents) video.addEventListener(event, startPaint);
   video.addEventListener('timeupdate', enforceBoundary);
   video.addEventListener('ended', enforceBoundary);
   video.addEventListener('error', onError);

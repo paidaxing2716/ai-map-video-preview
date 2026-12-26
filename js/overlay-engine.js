@@ -306,9 +306,18 @@ export function createOverlayEngine({ map, container } = {}) {
 
   function createElement(object) {
     if (object.type === 'video') {
+      const frame = doc.createElement('div');
+      frame.className = 'scene-overlay-video';
+      frame.setAttribute('role', 'img');
       const video = doc.createElement('video');
-      video.className = 'scene-overlay-video';
-      return video;
+      video.className = 'scene-overlay-video-decoder';
+      video.setAttribute('aria-hidden', 'true');
+      const canvas = doc.createElement('canvas');
+      canvas.className = 'scene-overlay-video-surface';
+      canvas.setAttribute('aria-hidden', 'true');
+      frame.appendChild(video);
+      frame.appendChild(canvas);
+      return frame;
     }
     if (TEXT_TYPES.has(object.type)) {
       const label = doc.createElement('div');
@@ -476,7 +485,7 @@ export function createOverlayEngine({ map, container } = {}) {
     element.dataset.objectId = object.id;
     element.classList.add('scene-overlay-object');
     const record = { object, element, animationValues: null, sequence: sequence++ };
-    if (object.type === 'video') record.media = createVideoMediaAdapter(element, object);
+    if (object.type === 'video') record.media = createVideoMediaAdapter(element.querySelector('video'), object, { frame: element, surface: element.querySelector('canvas') });
     objects.set(object.id, record);
     root.appendChild(element);
     renderOne(record);

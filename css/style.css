@@ -61,6 +61,8 @@
 
 
 /* Video shares object geometry, layers and animation; media clock is separate. */
-.scene-overlay-video{display:block;background:#263b36;border:1px solid #847e61;box-shadow:0 7px 20px #17251d55}
+.scene-overlay-video{display:block;background:#263b36;border:1px solid #847e61;box-shadow:0 7px 20px #17251d55;overflow:hidden}
+.scene-overlay-video-decoder{position:absolute;left:0;top:0;width:1px;height:1px;opacity:0;pointer-events:none}
+.scene-overlay-video-surface{width:100%;height:100%;display:block;object-fit:contain}
 .scene-overlay-video.is-broken{background:#d4c8aa;border:1px dashed #675b45}
 .video-demo-controls[hidden]{display:none}

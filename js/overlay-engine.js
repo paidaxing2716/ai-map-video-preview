@@ -379,8 +379,7 @@ export function createOverlayEngine({ map, container } = {}) {
     );
     record.object = candidate;
     if (contentChanged) syncContent(record);
-    renderOne(record);
-    sortElements();
+    render();
     return { ok: true, id, object: get(id) };
   }
 
@@ -429,7 +428,7 @@ export function createOverlayEngine({ map, container } = {}) {
     if (!record) return { ok: false, error: '对象不存在：' + id };
     const frame = sampleOverlayAnimation(animation, timeMs);
     record.animationValues = frame.values;
-    renderOne(record);
+    render();
     return { ok: true, id, ...frame };
   }
 

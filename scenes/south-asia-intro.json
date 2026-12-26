@@ -1,0 +1,54 @@
+{
+  "version": "0.5.0",
+  "id": "south-asia-intro",
+  "title": "南亚地理概览",
+  "description": "V0.5 首个数据驱动分镜样例：通过 JSON 编排全景、国家强调、城市定位和路线展示。",
+  "shots": [
+    {
+      "id": "regional-overview",
+      "title": "南亚全景",
+      "narration": "首先观察南亚地区的整体地理格局。",
+      "actions": [
+        { "type": "camera", "command": { "action": "fit_bounds", "bounds": [[60, 4], [101, 39]], "padding": 70, "duration": 1200 } }
+      ]
+    },
+    {
+      "id": "country-focus",
+      "title": "南亚主要国家",
+      "narration": "印度、巴基斯坦和孟加拉国构成南亚重要的地缘空间。",
+      "actions": [
+        { "type": "animation", "animation": { "type": "highlight", "country": "印度", "label": "印度", "duration": 900 } },
+        { "type": "animation", "animation": { "type": "highlight", "country": "巴基斯坦", "label": "巴基斯坦", "duration": 900 } },
+        { "type": "animation", "animation": { "type": "highlight", "country": "孟加拉国", "label": "孟加拉国", "duration": 900 } }
+      ]
+    },
+    {
+      "id": "pakistan-cities",
+      "title": "巴基斯坦主要城市",
+      "narration": "镜头推进巴基斯坦，观察伊斯兰堡、拉合尔和卡拉奇的位置。",
+      "actions": [
+        { "type": "camera", "command": { "action": "fly_to", "target": "伊斯兰堡", "zoom": 5.7, "duration": 1500 } },
+        { "type": "animation", "animation": { "type": "highlight", "target": "伊斯兰堡", "label": "伊斯兰堡", "duration": 800 } },
+        { "type": "animation", "animation": { "type": "highlight", "target": "拉合尔", "label": "拉合尔", "duration": 800 } }
+      ]
+    },
+    {
+      "id": "route-islamabad-karachi",
+      "title": "伊斯兰堡至卡拉奇",
+      "narration": "从首都伊斯兰堡向南，可以看到重要港口城市卡拉奇。",
+      "actions": [
+        { "type": "animation", "animation": { "type": "arrow", "from": "伊斯兰堡", "to": "卡拉奇", "duration": 1800 } },
+        { "type": "camera", "command": { "action": "fly_to", "target": "卡拉奇", "zoom": 5.8, "duration": 1300 } },
+        { "type": "animation", "animation": { "type": "highlight", "target": "卡拉奇", "label": "卡拉奇", "duration": 800 } }
+      ]
+    },
+    {
+      "id": "return-overview",
+      "title": "回到南亚全景",
+      "narration": "最后回到南亚全景，完成本段地理讲解。",
+      "actions": [
+        { "type": "camera", "command": { "action": "fit_bounds", "bounds": [[60, 4], [101, 39]], "padding": 70, "duration": 1500 } }
+      ]
+    }
+  ]
+}

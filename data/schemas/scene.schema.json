@@ -1,0 +1,74 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ai-map-video.local/schemas/scene.schema.json",
+  "title": "AI Map Video Scene",
+  "description": "Declarative scene format for the V0.5 map-scene execution engine.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["version", "id", "title", "shots"],
+  "properties": {
+    "version": { "const": "0.5.0" },
+    "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9_-]*$" },
+    "title": { "type": "string", "minLength": 1 },
+    "description": { "type": "string" },
+    "shots": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "title", "actions"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9_-]*$" },
+          "title": { "type": "string", "minLength": 1 },
+          "narration": { "type": "string" },
+          "actions": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "oneOf": [
+                {
+                  "type": "object", "required": ["type", "command"],
+                  "properties": {
+                    "type": { "const": "camera" },
+                    "command": { "type": "object", "required": ["action"],
+                      "properties": {
+                        "action": { "enum": ["fly_to", "fit_bounds", "jump_to", "ease_to"] },
+                        "target": { "type": "string" },
+                        "center": { "type": "array", "prefixItems": [{"type":"number"},{"type":"number"}], "minItems": 2, "maxItems": 2 },
+                        "bounds": { "type": "array", "minItems": 2, "maxItems": 2 },
+                        "zoom": { "type": "number" }, "pitch": { "type": "number" },
+                        "bearing": { "type": "number" }, "padding": { "type": "number" },
+                        "duration": { "type": "number", "minimum": 0 }
+                      }, "additionalProperties": true
+                    }
+                  }, "additionalProperties": false
+                },
+                {
+                  "type": "object", "required": ["type", "animation"],
+                  "properties": {
+                    "type": { "const": "animation" },
+                    "animation": { "type": "object", "required": ["type"],
+                      "properties": {
+                        "type": { "enum": ["highlight", "arrow", "path"] },
+                        "city": { "type": "string" }, "country": { "type": "string" },
+                        "target": { "type": "string" }, "from": { "type": "string" },
+                        "to": { "type": "string" }, "coordinates": { "type": "array" },
+                        "label": { "type": "string" }, "duration": { "type": "number", "minimum": 0 }
+                      }, "additionalProperties": true
+                    }
+                  }, "additionalProperties": false
+                },
+                {
+                  "type": "object", "required": ["type", "duration"],
+                  "properties": { "type": { "const": "wait" }, "duration": { "type": "number", "minimum": 0 } },
+                  "additionalProperties": false
+                }
+              ]
+            }
+          }
+        }
+      }
+    }
+  }
+}

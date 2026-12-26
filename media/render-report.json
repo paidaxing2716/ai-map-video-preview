@@ -1,0 +1,17 @@
+{
+  "status": "generated",
+  "source": "live MapLibre browser scene + V0.7 timelineEngine deterministic seek",
+  "output": "first-official-test.mp4",
+  "width": 1280,
+  "height": 720,
+  "fps": "10/1",
+  "durationSeconds": 6,
+  "frames": 60,
+  "codec": "h264",
+  "audio": false,
+  "bytes": 1368575,
+  "contactSheet": "contact-sheet.jpg",
+  "pageErrors": [],
+  "generatedAt": "2026-12-26T07:01:27.703Z",
+  "sourceCommit": "bb09c393422b5a356dec0f5bc53b92ad6bdb2f17"
+}

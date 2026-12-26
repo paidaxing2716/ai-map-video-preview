@@ -1,0 +1,133 @@
+import { createOverlayEngine } from './overlay-engine.js';
+
+const button = document.getElementById('showOverlayDemoBtn');
+const status = document.getElementById('overlayDemoStatus');
+const workspace = document.querySelector('.workspace');
+const ids = ['geo-traveler', 'screen-traveler', 'screen-traveler-label', 'archive-pip'];
+let engine = null;
+let visible = false;
+let animationFrame = 0;
+
+const travelerUrl = new URL('../assets/characters/ming-traveler.svg', import.meta.url).href;
+const archiveUrl = new URL('../assets/images/archive-maritime-route.svg', import.meta.url).href;
+
+async function waitForMap() {
+  for (let attempt = 0; attempt < 120; attempt++) {
+    if (window.__map?.loaded() && workspace) return window.__map;
+    await new Promise(resolve => setTimeout(resolve, 250));
+  }
+  throw new Error('地图尚未就绪，无法创建叠加对象层');
+}
+
+function removeDemo() {
+  cancelAnimationFrame(animationFrame);
+  animationFrame = 0;
+  for (const id of ids) engine?.remove(id);
+  visible = false;
+  button.textContent = '显示多媒体叠加原型';
+  status.textContent = '叠加对象已清理';
+}
+
+function animatePip(startTime) {
+  const elapsed = performance.now() - startTime;
+  engine.sample('archive-pip', {
+    durationMs: 900,
+    easing: 'ease-in-out',
+    from: { opacity: 0, scale: 0.92, offsetY: 12 },
+    to: { opacity: 1, scale: 1, offsetY: 0 }
+  }, elapsed);
+  if (elapsed < 900 && visible) animationFrame = requestAnimationFrame(() => animatePip(startTime));
+  else {
+    animationFrame = 0;
+    status.textContent = '已显示：地图锚定人物、屏幕固定人物、图片画中画';
+  }
+}
+
+function showDemo() {
+  const results = [
+    engine.add({
+      id: 'geo-traveler',
+      type: 'image',
+      coordinateSpace: 'geographic',
+      position: [73.0551, 33.6844],
+      assetUrl: travelerUrl,
+      alt: '地图上地理坐标绑定的历史人物',
+      width: 38,
+      height: 52,
+      anchor: 'bottom-center',
+      zIndex: 8
+    }),
+    engine.add({
+      id: 'screen-traveler',
+      type: 'image',
+      coordinateSpace: 'canvas-normalized',
+      position: { x: 0.16, y: 0.82 },
+      assetUrl: travelerUrl,
+      alt: '固定在画面上的历史人物',
+      width: 44,
+      height: 60,
+      anchor: 'bottom-center',
+      zIndex: 12
+    }),
+    engine.add({
+      id: 'screen-traveler-label',
+      type: 'label',
+      coordinateSpace: 'canvas-normalized',
+      position: { x: 0.055, y: 0.70 },
+      text: '屏幕固定人物 · 不随地图移动',
+      width: 170,
+      anchor: 'top-left',
+      zIndex: 12
+    }),
+    engine.add({
+      id: 'archive-pip',
+      type: 'pip',
+      coordinateSpace: 'canvas-normalized',
+      position: { x: 0.68, y: 0.66 },
+      assetUrl: archiveUrl,
+      alt: '航海路线档案插画',
+      caption: '档案插图 · 航海路线（PIP）',
+      width: 240,
+      height: 170,
+      anchor: 'top-left',
+      opacity: 0,
+      zIndex: 11
+    })
+  ];
+  const failure = results.find(result => !result.ok);
+  if (failure) {
+    removeDemo();
+    status.textContent = '叠加对象创建失败：' + failure.error;
+    return;
+  }
+  visible = true;
+  button.textContent = '隐藏多媒体叠加原型';
+  status.textContent = '正在显示叠加对象…';
+  animatePip(performance.now());
+}
+
+async function initialize() {
+  try {
+    const map = await waitForMap();
+    engine = createOverlayEngine({ map, container: workspace });
+    window.overlayEngine = engine;
+    window.overlayDemo = {
+      show: () => { if (!visible) showDemo(); },
+      hide: removeDemo,
+      toggle: () => visible ? removeDemo() : showDemo()
+    };
+    button.disabled = false;
+    status.textContent = '叠加对象层已就绪';
+  } catch (error) {
+    button.disabled = true;
+    status.textContent = '叠加对象初始化失败：' + error.message;
+  }
+}
+
+button?.addEventListener('click', () => {
+  if (!engine) return;
+  if (visible) removeDemo();
+  else showDemo();
+});
+if (button) button.disabled = true;
+initialize();

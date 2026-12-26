@@ -35,8 +35,8 @@ function normalizeOverlayObject(input) {
   const normalizedComposition = {
     layer: composition.layer ?? input.layer ?? 'objects',
     zIndex: composition.zIndex ?? input.zIndex ?? 1,
-    groupId: composition.groupId ?? input.groupId ?? null,
-    parentId: composition.parentId ?? input.parentId ?? null
+    groupId: Object.hasOwn(composition, 'groupId') ? composition.groupId : input.groupId ?? null,
+    parentId: Object.hasOwn(composition, 'parentId') ? composition.parentId : input.parentId ?? null
   };
   return {
     ...input,
@@ -152,9 +152,100 @@ function mergeOverlayPatch(current, patch) {
   return normalizeOverlayObject(next);
 }
 
-export function sampleOverlayAnimation(animation, timeMs) {
+// Canonical tracks are absolute property overrides; legacy from/to clips retain
+// their original opacity override and relative scale/rotation/offset semantics.
+const TRACK_PROPERTIES = new Set([
+  'position', 'size.width', 'size.height', 'anchor', 'rotation',
+  'scale.x', 'scale.y', 'opacity', 'offsetX', 'offsetY'
+]);
+const EASINGS = new Set(['linear', 'ease-in-out', 'step']);
+
+function ease(progress, easing) {
+  if (easing === 'step') return progress === 1 ? 1 : 0;
+  if (easing === 'ease-in-out') return progress < 0.5
+    ? 2 * progress * progress : 1 - Math.pow(-2 * progress + 2, 2) / 2;
+  return progress;
+}
+
+function validateTrackValue(property, value, coordinateSpace) {
+  if (property === 'anchor') return ANCHORS.has(value);
+  if (property === 'position') {
+    if (coordinateSpace === 'geographic' || (!coordinateSpace && Array.isArray(value))) {
+      return Array.isArray(value) && value.length === 2 && value.every(Number.isFinite) &&
+        Math.abs(value[0]) <= 180 && Math.abs(value[1]) <= 90;
+    }
+    return isPlainObject(value) && Number.isFinite(value.x) && Number.isFinite(value.y) &&
+      (coordinateSpace !== 'canvas-normalized' ||
+        (value.x >= 0 && value.x <= 1 && value.y >= 0 && value.y <= 1));
+  }
+  if (!Number.isFinite(value)) return false;
+  if (property.startsWith('size.') || property.startsWith('scale.')) return value > 0;
+  if (property === 'opacity') return value >= 0 && value <= 1;
+  return true;
+}
+
+function cloneValue(value) {
+  return Array.isArray(value) ? [...value] : isPlainObject(value) ? { ...value } : value;
+}
+
+function interpolateValue(a, b, progress) {
+  const lerp = (x, y) => x * (1 - progress) + y * progress;
+  if (typeof a === 'string') return progress === 1 ? b : a;
+  if (Array.isArray(a)) return a.map((v, i) => lerp(v, b[i]));
+  if (isPlainObject(a)) return { x: lerp(a.x, b.x), y: lerp(a.y, b.y) };
+  return lerp(a, b);
+}
+
+function sampleTracks(animation, elapsed, duration, coordinateSpace) {
+  if (!isPlainObject(animation.tracks) || !Object.keys(animation.tracks).length ||
+      animation.from !== undefined || animation.to !== undefined) {
+    throw new Error('tracks 必须为非空属性轨道对象，且不能混用 from/to');
+  }
+  const defaultEasing = animation.easing ?? 'linear';
+  if (!EASINGS.has(defaultEasing)) throw new Error('不支持的 easing：' + defaultEasing);
+  const values = {};
+  for (const [property, frames] of Object.entries(animation.tracks)) {
+    if (!TRACK_PROPERTIES.has(property)) throw new Error('不支持的动画属性：' + property);
+    if (!Array.isArray(frames) || !frames.length) throw new Error(property + ' 需要非空关键帧列表');
+    let previous = -1;
+    for (const frame of frames) {
+      if (!isPlainObject(frame) || !Number.isFinite(frame.timeMs) ||
+          frame.timeMs < 0 || frame.timeMs > duration || frame.timeMs <= previous) {
+        throw new Error(property + ' 的 timeMs 必须严格递增且在 durationMs 内');
+      }
+      if (!validateTrackValue(property, frame.value, coordinateSpace) ||
+          (property === 'position' && Array.isArray(frame.value) !== Array.isArray(frames[0].value))) {
+        throw new Error(property + ' 的关键帧值无效');
+      }
+      if (frame.easing !== undefined && !EASINGS.has(frame.easing)) {
+        throw new Error('不支持的 easing：' + frame.easing);
+      }
+      previous = frame.timeMs;
+    }
+    const first = frames[0], last = frames[frames.length - 1];
+    if (elapsed <= first.timeMs) values[property] = cloneValue(first.value);
+    else if (elapsed >= last.timeMs) values[property] = cloneValue(last.value);
+    else {
+      const index = frames.findIndex(frame => frame.timeMs >= elapsed);
+      const a = frames[index - 1], b = frames[index];
+      const progress = (elapsed - a.timeMs) / (b.timeMs - a.timeMs);
+      values[property] = interpolateValue(a.value, b.value,
+        ease(progress, property === 'anchor' ? 'step' : a.easing ?? defaultEasing));
+    }
+  }
+  return values;
+}
+
+export function sampleOverlayAnimation(animation, timeMs, coordinateSpace) {
   const duration = Number(animation?.durationMs);
   if (!Number.isFinite(duration) || duration <= 0) throw new Error('durationMs 必须是正数');
+  if (animation.tracks !== undefined) {
+    if (!Number.isFinite(animation.durationMs) || !Number.isFinite(timeMs)) {
+      throw new Error('tracks 采样要求有限数值 durationMs 和 timeMs');
+    }
+    const elapsed = Math.max(0, Math.min(duration, timeMs));
+    return { progress: elapsed / duration, values: sampleTracks(animation, elapsed, duration, coordinateSpace), done: elapsed >= duration };
+  }
   const elapsed = Math.max(0, Math.min(duration, Number(timeMs) || 0));
   let progress = elapsed / duration;
   if (animation.easing === 'ease-in-out') {
@@ -248,17 +339,39 @@ export function createOverlayEngine({ map, container } = {}) {
     });
   }
 
+  function effectiveTransform(record) {
+    const base = record.object.transform;
+    const v = record.animationValues || {};
+    const canonical = record.animationMode === 'tracks';
+    const legacyScale = Number.isFinite(v.scale) ? v.scale : 1;
+    return {
+      ...base,
+      position: v.position ?? base.position,
+      size: { ...base.size, width: v['size.width'] ?? base.size.width, height: v['size.height'] ?? base.size.height },
+      anchor: v.anchor ?? base.anchor,
+      rotation: canonical ? v.rotation ?? base.rotation : base.rotation + (v.rotation ?? 0),
+      scale: canonical ? { x: v['scale.x'] ?? base.scale.x, y: v['scale.y'] ?? base.scale.y }
+        : { x: base.scale.x * legacyScale, y: base.scale.y * legacyScale },
+      opacity: v.opacity ?? base.opacity,
+      offsetX: v.offsetX ?? 0,
+      offsetY: v.offsetY ?? 0
+    };
+  }
+
   function resolveLayout(record, visiting = new Set()) {
     const { object } = record;
-    const transform = object.transform;
+    const transform = effectiveTransform(record);
     const parentId = object.composition.parentId;
     if (visiting.has(object.id)) throw new Error('检测到 parentId 循环引用：' + object.id);
+    const groupVisible = object.composition.groupId === null || groupVisibility.get(object.composition.groupId) !== false;
+    const visible = object.visible !== false && groupVisible;
     if (!parentId) {
       const rect = container.getBoundingClientRect();
       const point = transform.coordinateSpace === 'geographic'
         ? map.project(transform.position)
         : { x: transform.position.x * rect.width, y: transform.position.y * rect.height };
-      return { x: point.x, y: point.y, rotation: transform.rotation, scaleX: transform.scale.x, scaleY: transform.scale.y };
+      return { x: point.x, y: point.y, rotation: transform.rotation, scaleX: transform.scale.x, scaleY: transform.scale.y,
+        offsetX: transform.offsetX, offsetY: transform.offsetY, visible };
     }
     const parent = objects.get(parentId);
     if (!parent) throw new Error('父对象不存在：' + parentId);
@@ -270,34 +383,28 @@ export function createOverlayEngine({ map, container } = {}) {
     const dx = local.x * base.scaleX;
     const dy = local.y * base.scaleY;
     return {
-      x: base.x + dx * Math.cos(radians) - dy * Math.sin(radians),
-      y: base.y + dx * Math.sin(radians) + dy * Math.cos(radians),
+      x: base.x + base.offsetX + dx * Math.cos(radians) - dy * Math.sin(radians),
+      y: base.y + base.offsetY + dx * Math.sin(radians) + dy * Math.cos(radians),
       rotation: base.rotation + transform.rotation,
       scaleX: base.scaleX * transform.scale.x,
-      scaleY: base.scaleY * transform.scale.y
+      scaleY: base.scaleY * transform.scale.y,
+      offsetX: transform.offsetX, offsetY: transform.offsetY,
+      visible: visible && base.visible
     };
   }
 
   function renderOne(record) {
-    const { object, element, animationValues } = record;
-    const transform = object.transform;
+    const { element } = record;
+    const transform = effectiveTransform(record);
     const layout = resolveLayout(record);
     element.style.left = layout.x + 'px';
     element.style.top = layout.y + 'px';
     element.style.width = transform.size.width ? transform.size.width + 'px' : '';
     element.style.height = transform.size.height ? transform.size.height + 'px' : '';
-    const values = animationValues || {};
-    const opacity = Number.isFinite(values.opacity) ? values.opacity : transform.opacity;
-    const animationScale = Number.isFinite(values.scale) ? values.scale : 1;
-    const offsetX = Number.isFinite(values.offsetX) ? values.offsetX : 0;
-    const offsetY = Number.isFinite(values.offsetY) ? values.offsetY : 0;
-    const rotation = layout.rotation + (Number.isFinite(values.rotation) ? values.rotation : 0);
-    const groupVisible = object.composition.groupId === null || groupVisibility.get(object.composition.groupId) !== false;
-    const parentVisible = object.composition.parentId ? objects.get(object.composition.parentId)?.effectiveVisible !== false : true;
-    record.effectiveVisible = object.visible !== false && groupVisible && parentVisible;
-    element.style.opacity = String(Math.max(0, Math.min(1, opacity)));
-    element.style.display = record.effectiveVisible ? '' : 'none';
-    element.style.transform = `${anchorTransform[transform.anchor]} translate(${offsetX}px, ${offsetY}px) rotate(${rotation}deg) scale(${layout.scaleX * animationScale}, ${layout.scaleY * animationScale})`;
+    record.effectiveVisible = layout.visible;
+    element.style.opacity = String(Math.max(0, Math.min(1, transform.opacity)));
+    element.style.display = layout.visible ? '' : 'none';
+    element.style.transform = `${anchorTransform[transform.anchor]} translate(${layout.offsetX}px, ${layout.offsetY}px) rotate(${layout.rotation}deg) scale(${layout.scaleX}, ${layout.scaleY})`;
   }
 
   function render() {
@@ -378,6 +485,12 @@ export function createOverlayEngine({ map, container } = {}) {
       candidate[key] !== previous[key]
     );
     record.object = candidate;
+    // The position track is defined in one coordinate space. Changing it
+    // invalidates the current sample rather than interpreting stale coordinates.
+    if (candidate.transform.coordinateSpace !== previous.transform.coordinateSpace) {
+      record.animationValues = null;
+      record.animationMode = null;
+    }
     if (contentChanged) syncContent(record);
     render();
     return { ok: true, id, object: get(id) };
@@ -426,10 +539,25 @@ export function createOverlayEngine({ map, container } = {}) {
   function sample(id, animation, timeMs) {
     const record = objects.get(id);
     if (!record) return { ok: false, error: '对象不存在：' + id };
-    const frame = sampleOverlayAnimation(animation, timeMs);
-    record.animationValues = frame.values;
+    let frame;
+    try {
+      frame = sampleOverlayAnimation(animation, timeMs, record.object.transform.coordinateSpace);
+    } catch (error) {
+      return { ok: false, error: error.message };
+    }
+    record.animationValues = Object.fromEntries(Object.entries(frame.values).map(([key, value]) => [key, cloneValue(value)]));
+    record.animationMode = animation.tracks !== undefined ? 'tracks' : 'legacy';
     render();
     return { ok: true, id, ...frame };
+  }
+
+  function clearAnimation(id) {
+    const record = objects.get(id);
+    if (!record) return { ok: false, error: '对象不存在：' + id };
+    record.animationValues = null;
+    record.animationMode = null;
+    render();
+    return { ok: true, id };
   }
 
   function get(id) {
@@ -464,9 +592,10 @@ export function createOverlayEngine({ map, container } = {}) {
   resizeObserver?.observe(container);
 
   return {
-    add, update, setZIndex, setLayerOrder, remove, setVisible, sample, get, render, destroy,
+    add, update, setZIndex, setLayerOrder, remove, setVisible, sample, clearAnimation, get, render, destroy,
     list: (filter = {}) => [...objects.values()].filter(record => !filter.groupId || record.object.composition.groupId === filter.groupId).map(record => record.object.id),
     setGroupVisible,
     getRoot: () => root
   };
 }
+

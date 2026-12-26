@@ -38,8 +38,15 @@ function animatePip(startTime) {
   engine.sample('archive-pip', {
     durationMs: 900,
     easing: 'ease-in-out',
-    from: { opacity: 0, scale: 0.92, offsetY: 12 },
-    to: { opacity: 1, scale: 1, offsetY: 0 }
+    tracks: {
+      opacity: [{ timeMs: 0, value: 0 }, { timeMs: 900, value: 1 }],
+      position: [
+        { timeMs: 0, value: { x: 0.68, y: 0.68 } },
+        { timeMs: 900, value: { x: 0.68, y: 0.66 } }
+      ],
+      'size.width': [{ timeMs: 0, value: 220 }, { timeMs: 900, value: 240 }],
+      'size.height': [{ timeMs: 0, value: 156 }, { timeMs: 900, value: 170 }]
+    }
   }, elapsed);
   if (elapsed < 900 && visible) animationFrame = requestAnimationFrame(() => animatePip(startTime));
   else {
@@ -141,3 +148,4 @@ button?.addEventListener('click', () => {
 });
 if (button) button.disabled = true;
 initialize();
+

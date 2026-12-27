@@ -1,0 +1,3656 @@
+{
+  "status": "generated",
+  "sceneId": "scene.research.r8.motion",
+  "source": "Actual MapLibre + timelineEngine + native unitCard (ship/ref variants) + overlayEngine; temporary research asset manifest",
+  "frames": 60,
+  "fps": 10,
+  "width": 1920,
+  "height": 1080,
+  "durationSeconds": 6,
+  "codec": "h264",
+  "audio": false,
+  "bytes": 2492840,
+  "preparation": [
+    {
+      "objectId": "r8m-classic-ship",
+      "assetId": null,
+      "url": null,
+      "source": "inline",
+      "mimeType": null,
+      "license": null,
+      "expectedMetadata": null,
+      "status": "ready",
+      "visual": {
+        "kind": "panel",
+        "status": "ready",
+        "displayed": false
+      },
+      "error": null
+    },
+    {
+      "objectId": "r8m-classic-ship.well",
+      "assetId": null,
+      "url": null,
+      "source": "inline",
+      "mimeType": null,
+      "license": null,
+      "expectedMetadata": null,
+      "status": "ready",
+      "visual": {
+        "kind": "panel",
+        "status": "ready",
+        "displayed": false
+      },
+      "error": null
+    },
+    {
+      "objectId": "r8m-classic-ship.equipment",
+      "assetId": "research.r7.nagato-top",
+      "url": "http://127.0.0.1:4173/assets/research/round-7/nagato-top.png",
+      "source": "manifest",
+      "mimeType": "image/png",
+      "license": "CC-BY-3.0",
+      "expectedMetadata": {
+        "width": 937,
+        "height": 156,
+        "aspectRatio": 6.006410256410256,
+        "hasAlpha": true
+      },
+      "status": "ready",
+      "visual": {
+        "kind": "image",
+        "status": "ready",
+        "sourceUrl": "http://127.0.0.1:4173/assets/research/round-7/nagato-top.png",
+        "width": 937,
+        "height": 156,
+        "displayed": false,
+        "error": null
+      },
+      "error": null
+    },
+    {
+      "objectId": "r8m-classic-ship.label",
+      "assetId": null,
+      "url": null,
+      "source": "inline",
+      "mimeType": null,
+      "license": null,
+      "expectedMetadata": null,
+      "status": "ready",
+      "visual": {
+        "kind": "text",
+        "status": "ready",
+        "displayed": false
+      },
+      "error": null
+    },
+    {
+      "objectId": "r8m-ship-ship",
+      "assetId": null,
+      "url": null,
+      "source": "inline",
+      "mimeType": null,
+      "license": null,
+      "expectedMetadata": null,
+      "status": "ready",
+      "visual": {
+        "kind": "panel",
+        "status": "ready",
+        "displayed": false
+      },
+      "error": null
+    },
+    {
+      "objectId": "r8m-ship-ship.well",
+      "assetId": null,
+      "url": null,
+      "source": "inline",
+      "mimeType": null,
+      "license": null,
+      "expectedMetadata": null,
+      "status": "ready",
+      "visual": {
+        "kind": "panel",
+        "status": "ready",
+        "displayed": false
+      },
+      "error": null
+    },
+    {
+      "objectId": "r8m-ship-ship.equipment",
+      "assetId": "research.r7.nagato-top",
+      "url": "http://127.0.0.1:4173/assets/research/round-7/nagato-top.png",
+      "source": "manifest",
+      "mimeType": "image/png",
+      "license": "CC-BY-3.0",
+      "expectedMetadata": {
+        "width": 937,
+        "height": 156,
+        "aspectRatio": 6.006410256410256,
+        "hasAlpha": true
+      },
+      "status": "ready",
+      "visual": {
+        "kind": "image",
+        "status": "ready",
+        "sourceUrl": "http://127.0.0.1:4173/assets/research/round-7/nagato-top.png",
+        "width": 937,
+        "height": 156,
+        "displayed": false,
+        "error": null
+      },
+      "error": null
+    },
+    {
+      "objectId": "r8m-ship-ship.label",
+      "assetId": null,
+      "url": null,
+      "source": "inline",
+      "mimeType": null,
+      "license": null,
+      "expectedMetadata": null,
+      "status": "ready",
+      "visual": {
+        "kind": "text",
+        "status": "ready",
+        "displayed": false
+      },
+      "error": null
+    },
+    {
+      "objectId": "r8m-ship-liberty",
+      "assetId": null,
+      "url": null,
+      "source": "inline",
+      "mimeType": null,
+      "license": null,
+      "expectedMetadata": null,
+      "status": "ready",
+      "visual": {
+        "kind": "panel",
+        "status": "ready",
+        "displayed": false
+      },
+      "error": null
+    },
+    {
+      "objectId": "r8m-ship-liberty.well",
+      "assetId": null,
+      "url": null,
+      "source": "inline",
+      "mimeType": null,
+      "license": null,
+      "expectedMetadata": null,
+      "status": "ready",
+      "visual": {
+        "kind": "panel",
+        "status": "ready",
+        "displayed": false
+      },
+      "error": null
+    },
+    {
+      "objectId": "r8m-ship-liberty.equipment",
+      "assetId": "research.r7.liberty-side",
+      "url": "http://127.0.0.1:4173/assets/research/round-7/liberty-side.png",
+      "source": "manifest",
+      "mimeType": "image/png",
+      "license": "CC-BY-SA-4.0",
+      "expectedMetadata": {
+        "width": 1200,
+        "height": 287,
+        "aspectRatio": 4.181184668989547,
+        "hasAlpha": true
+      },
+      "status": "ready",
+      "visual": {
+        "kind": "image",
+        "status": "ready",
+        "sourceUrl": "http://127.0.0.1:4173/assets/research/round-7/liberty-side.png",
+        "width": 1200,
+        "height": 287,
+        "displayed": false,
+        "error": null
+      },
+      "error": null
+    },
+    {
+      "objectId": "r8m-ship-liberty.label",
+      "assetId": null,
+      "url": null,
+      "source": "inline",
+      "mimeType": null,
+      "license": null,
+      "expectedMetadata": null,
+      "status": "ready",
+      "visual": {
+        "kind": "text",
+        "status": "ready",
+        "displayed": false
+      },
+      "error": null
+    },
+    {
+      "objectId": "r8m-ship-liberty.status-pole",
+      "assetId": null,
+      "url": null,
+      "source": "inline",
+      "mimeType": null,
+      "license": null,
+      "expectedMetadata": null,
+      "status": "ready",
+      "visual": {
+        "kind": "panel",
+        "status": "ready",
+        "displayed": false
+      },
+      "error": null
+    },
+    {
+      "objectId": "r8m-ship-liberty.status-flag",
+      "assetId": null,
+      "url": null,
+      "source": "inline",
+      "mimeType": null,
+      "license": null,
+      "expectedMetadata": null,
+      "status": "ready",
+      "visual": {
+        "kind": "panel",
+        "status": "ready",
+        "displayed": false
+      },
+      "error": null
+    },
+    {
+      "objectId": "r8m-ship-liberty.quantity",
+      "assetId": null,
+      "url": null,
+      "source": "inline",
+      "mimeType": null,
+      "license": null,
+      "expectedMetadata": null,
+      "status": "ready",
+      "visual": {
+        "kind": "text",
+        "status": "ready",
+        "displayed": false
+      },
+      "error": null
+    },
+    {
+      "objectId": "r8m-ref-infantry",
+      "assetId": null,
+      "url": null,
+      "source": "inline",
+      "mimeType": null,
+      "license": null,
+      "expectedMetadata": null,
+      "status": "ready",
+      "visual": {
+        "kind": "panel",
+        "status": "ready",
+        "displayed": false
+      },
+      "error": null
+    },
+    {
+      "objectId": "r8m-ref-infantry.well",
+      "assetId": null,
+      "url": null,
+      "source": "inline",
+      "mimeType": null,
+      "license": null,
+      "expectedMetadata": null,
+      "status": "ready",
+      "visual": {
+        "kind": "panel",
+        "status": "ready",
+        "displayed": false
+      },
+      "error": null
+    },
+    {
+      "objectId": "r8m-ref-infantry.equipment",
+      "assetId": "research.r7.b-17-type-3",
+      "url": "http://127.0.0.1:4173/assets/research/round-7/b-17-type-3.png",
+      "source": "manifest",
+      "mimeType": "image/png",
+      "license": "CC0-1.0",
+      "expectedMetadata": {
+        "width": 232,
+        "height": 121,
+        "aspectRatio": 1.9173553719008265,
+        "hasAlpha": true
+      },
+      "status": "ready",
+      "visual": {
+        "kind": "image",
+        "status": "ready",
+        "sourceUrl": "http://127.0.0.1:4173/assets/research/round-7/b-17-type-3.png",
+        "width": 232,
+        "height": 121,
+        "displayed": false,
+        "error": null
+      },
+      "error": null
+    },
+    {
+      "objectId": "r8m-ref-infantry.divider",
+      "assetId": null,
+      "url": null,
+      "source": "inline",
+      "mimeType": null,
+      "license": null,
+      "expectedMetadata": null,
+      "status": "ready",
+      "visual": {
+        "kind": "panel",
+        "status": "ready",
+        "displayed": false
+      },
+      "error": null
+    },
+    {
+      "objectId": "r8m-ref-infantry.label",
+      "assetId": null,
+      "url": null,
+      "source": "inline",
+      "mimeType": null,
+      "license": null,
+      "expectedMetadata": null,
+      "status": "ready",
+      "visual": {
+        "kind": "text",
+        "status": "ready",
+        "displayed": false
+      },
+      "error": null
+    },
+    {
+      "objectId": "r8m-ref-big",
+      "assetId": null,
+      "url": null,
+      "source": "inline",
+      "mimeType": null,
+      "license": null,
+      "expectedMetadata": null,
+      "status": "ready",
+      "visual": {
+        "kind": "panel",
+        "status": "ready",
+        "displayed": false
+      },
+      "error": null
+    },
+    {
+      "objectId": "r8m-ref-big.well",
+      "assetId": null,
+      "url": null,
+      "source": "inline",
+      "mimeType": null,
+      "license": null,
+      "expectedMetadata": null,
+      "status": "ready",
+      "visual": {
+        "kind": "panel",
+        "status": "ready",
+        "displayed": false
+      },
+      "error": null
+    },
+    {
+      "objectId": "r8m-ref-big.equipment",
+      "assetId": "research.r7.nagato-top",
+      "url": "http://127.0.0.1:4173/assets/research/round-7/nagato-top.png",
+      "source": "manifest",
+      "mimeType": "image/png",
+      "license": "CC-BY-3.0",
+      "expectedMetadata": {
+        "width": 937,
+        "height": 156,
+        "aspectRatio": 6.006410256410256,
+        "hasAlpha": true
+      },
+      "status": "ready",
+      "visual": {
+        "kind": "image",
+        "status": "ready",
+        "sourceUrl": "http://127.0.0.1:4173/assets/research/round-7/nagato-top.png",
+        "width": 937,
+        "height": 156,
+        "displayed": false,
+        "error": null
+      },
+      "error": null
+    },
+    {
+      "objectId": "r8m-ref-big.divider",
+      "assetId": null,
+      "url": null,
+      "source": "inline",
+      "mimeType": null,
+      "license": null,
+      "expectedMetadata": null,
+      "status": "ready",
+      "visual": {
+        "kind": "panel",
+        "status": "ready",
+        "displayed": false
+      },
+      "error": null
+    },
+    {
+      "objectId": "r8m-ref-big.label",
+      "assetId": null,
+      "url": null,
+      "source": "inline",
+      "mimeType": null,
+      "license": null,
+      "expectedMetadata": null,
+      "status": "ready",
+      "visual": {
+        "kind": "text",
+        "status": "ready",
+        "displayed": false
+      },
+      "error": null
+    },
+    {
+      "objectId": "r8m-ref-warm",
+      "assetId": null,
+      "url": null,
+      "source": "inline",
+      "mimeType": null,
+      "license": null,
+      "expectedMetadata": null,
+      "status": "ready",
+      "visual": {
+        "kind": "panel",
+        "status": "ready",
+        "displayed": false
+      },
+      "error": null
+    },
+    {
+      "objectId": "r8m-ref-warm.well",
+      "assetId": null,
+      "url": null,
+      "source": "inline",
+      "mimeType": null,
+      "license": null,
+      "expectedMetadata": null,
+      "status": "ready",
+      "visual": {
+        "kind": "panel",
+        "status": "ready",
+        "displayed": false
+      },
+      "error": null
+    },
+    {
+      "objectId": "r8m-ref-warm.equipment",
+      "assetId": "research.r7.kongo-top",
+      "url": "http://127.0.0.1:4173/assets/research/round-7/kongo-top.png",
+      "source": "manifest",
+      "mimeType": "image/png",
+      "license": "CC-BY-3.0",
+      "expectedMetadata": {
+        "width": 1200,
+        "height": 179,
+        "aspectRatio": 6.70391061452514,
+        "hasAlpha": true
+      },
+      "status": "ready",
+      "visual": {
+        "kind": "image",
+        "status": "ready",
+        "sourceUrl": "http://127.0.0.1:4173/assets/research/round-7/kongo-top.png",
+        "width": 1200,
+        "height": 179,
+        "displayed": false,
+        "error": null
+      },
+      "error": null
+    },
+    {
+      "objectId": "r8m-ref-warm.divider",
+      "assetId": null,
+      "url": null,
+      "source": "inline",
+      "mimeType": null,
+      "license": null,
+      "expectedMetadata": null,
+      "status": "ready",
+      "visual": {
+        "kind": "panel",
+        "status": "ready",
+        "displayed": false
+      },
+      "error": null
+    },
+    {
+      "objectId": "r8m-ref-warm.label",
+      "assetId": null,
+      "url": null,
+      "source": "inline",
+      "mimeType": null,
+      "license": null,
+      "expectedMetadata": null,
+      "status": "ready",
+      "visual": {
+        "kind": "text",
+        "status": "ready",
+        "displayed": false
+      },
+      "error": null
+    },
+    {
+      "objectId": "r8m-ref-warm.quantity",
+      "assetId": null,
+      "url": null,
+      "source": "inline",
+      "mimeType": null,
+      "license": null,
+      "expectedMetadata": null,
+      "status": "ready",
+      "visual": {
+        "kind": "text",
+        "status": "ready",
+        "displayed": false
+      },
+      "error": null
+    }
+  ],
+  "checks": {
+    "rewindRepeat": true,
+    "shipFullWidth": true,
+    "refThreeSection": true,
+    "refDividerPresent": true,
+    "quantityText": true,
+    "cardNoOverlap": true,
+    "visibilityWindows": true,
+    "unload": true,
+    "decodeFullMp4": true,
+    "allFramesReady": true,
+    "pixelVerified": false
+  },
+  "samples": [
+    {
+      "t": 0,
+      "zoom": 4.2,
+      "objects": [
+        {
+          "id": "r8m-classic-ship",
+          "layout": {
+            "x": 307.2,
+            "y": 237.6,
+            "rotation": 0,
+            "scaleX": 1,
+            "scaleY": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "visible": true,
+            "cardPlacement": {
+              "status": "fixed",
+              "offsetX": 0,
+              "offsetY": 0
+            }
+          }
+        },
+        {
+          "id": "r8m-classic-ship.well",
+          "layout": {
+            "x": 307.2,
+            "y": 223.92,
+            "rotation": 0,
+            "scaleX": 1,
+            "scaleY": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "visible": true
+          }
+        },
+        {
+          "id": "r8m-classic-ship.equipment",
+          "layout": {
+            "x": 307.2,
+            "y": 223.92,
+            "rotation": 0,
+            "scaleX": 1,
+            "scaleY": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "visible": true
+          }
+        },
+        {
+          "id": "r8m-classic-ship.label",
+          "layout": {
+            "x": 307.2,
+            "y": 257.04,
+            "rotation": 0,
+            "scaleX": 1,
+            "scaleY": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "visible": true
+          }
+        },
+        {
+          "id": "r8m-ship-ship",
+          "layout": {
+            "x": 307.2,
+            "y": 475.2,
+            "rotation": 0,
+            "scaleX": 1,
+            "scaleY": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "visible": true,
+            "cardPlacement": {
+              "status": "fixed",
+              "offsetX": 0,
+              "offsetY": 0
+            }
+          }
+        },
+        {
+          "id": "r8m-ship-ship.well",
+          "layout": {
+            "x": 307.2,
+            "y": 465.12,
+            "rotation": 0,
+            "scaleX": 1,
+            "scaleY": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "visible": true
+          }
+        },
+        {
+          "id": "r8m-ship-ship.equipment",
+          "layout": {
+            "x": 307.2,
+            "y": 465.12,
+            "rotation": 0,
+            "scaleX": 1,
+            "scaleY": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "visible": true
+          }
+        },
+        {
+          "id": "r8m-ship-ship.label",
+          "layout": {
+            "x": 307.2,
+            "y": 497.88,
+            "rotation": 0,
+            "scaleX": 1,
+            "scaleY": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "visible": true
+          }
+        },
+        {
+          "id": "r8m-ship-liberty",
+          "layout": {
+            "x": 307.2,
+            "y": 712.8000000000001,
+            "rotation": 0,
+            "scaleX": 1,
+            "scaleY": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "visible": true,
+            "cardPlacement": {
+              "status": "fixed",
+              "offsetX": 0,
+              "offsetY": 0
+            }
+          }
+        },
+        {
+          "id": "r8m-ship-liberty.well",
+          "layout": {
+            "x": 307.2,
+            "y": 703.84,
+            "rotation": 0,
+            "scaleX": 1,
+            "scaleY": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "visible": true
+          }
+        },
+        {
+          "id": "r8m-ship-liberty.equipment",
+          "layout": {
+            "x": 307.2,
+            "y": 703.84,
+            "rotation": 0,
+            "scaleX": 1,
+            "scaleY": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "visible": true
+          }
+        },
+        {
+          "id": "r8m-ship-liberty.label",
+          "layout": {
+            "x": 307.2,
+            "y": 732.96,
+            "rotation": 0,
+            "scaleX": 1,
+            "scaleY": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "visible": true
+          }
+        },
+        {
+          "id": "r8m-ship-liberty.status-pole",
+          "layout": {
+            "x": 391.5872,
+            "y": 674.6200000000001,
+            "rotation": 0,
+            "scaleX": 1,
+            "scaleY": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "visible": true
+          }
+        },
+        {
+          "id": "r8m-ship-liberty.status-flag",
+          "layout": {
+            "x": 402.9536,
+            "y": 674.1200000000001,
+            "rotation": 0,
+            "scaleX": 1,
+            "scaleY": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "visible": true
+          }
+        },
+        {
+          "id": "r8m-ship-liberty.quantity",
+          "layout": {
+            "x": 216.56079999999997,
+            "y": 674.8000000000001,
+            "rotation": 0,
+            "scaleX": 1,
+            "scaleY": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "visible": true
+          }
+        },
+        {
+          "id": "r8m-ref-infantry",
+          "layout": {
+            "x": 1075.2,
+            "y": 259.2,
+            "rotation": 0,
+            "scaleX": 1,
+            "scaleY": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "visible": true,
+            "cardPlacement": {
+              "status": "fixed",
+              "offsetX": 0,
+              "offsetY": 0
+            }
+          }
+        },
+        {
+          "id": "r8m-ref-infantry.well",
+          "layout": {
+            "x": 1075.2,
+            "y": 248.7025,
+            "rotation": 0,
+            "scaleX": 1,
+            "scaleY": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "visible": true
+          }
+        },
+        {
+          "id": "r8m-ref-infantry.equipment",
+          "layout": {
+            "x": 1075.2,
+            "y": 248.7025,
+            "rotation": 0,
+            "scaleX": 1,
+            "scaleY": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "visible": true
+          }
+        },
+        {
+          "id": "r8m-ref-infantry.divider",
+          "layout": {
+            "x": 1075.2,
+            "y": 288.775,
+            "rotation": 0,
+            "scaleX": 1,
+            "scaleY": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "visible": true
+          }
+        },
+        {
+          "id": "r8m-ref-infantry.label",
+          "layout": {
+            "x": 1075.2,
+            "y": 279.7725,
+            "rotation": 0,
+            "scaleX": 1,
+            "scaleY": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "visible": true
+          }
+        },
+        {
+          "id": "r8m-ref-big",
+          "layout": {
+            "x": 1075.2,
+            "y": 540,
+            "rotation": 0,
+            "scaleX": 1,
+            "scaleY": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "visible": true,
+            "cardPlacement": {
+              "status": "fixed",
+              "offsetX": 0,
+              "offsetY": 0
+            }
+          }
+        },
+        {
+          "id": "r8m-ref-big.well",
+          "layout": {
+            "x": 1075.2,
+            "y": 524.173,
+            "rotation": 0,
+            "scaleX": 1,
+            "scaleY": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "visible": true
+          }
+        },
+        {
+          "id": "r8m-ref-big.equipment",
+          "layout": {
+            "x": 1075.2,
+            "y": 524.173,
+            "rotation": 0,
+            "scaleX": 1,
+            "scaleY": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "visible": true
+          }
+        },
+        {
+          "id": "r8m-ref-big.divider",
+          "layout": {
+            "x": 1075.2,
+            "y": 585,
+            "rotation": 0,
+            "scaleX": 1,
+            "scaleY": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "visible": true
+          }
+        },
+        {
+          "id": "r8m-ref-big.label",
+          "layout": {
+            "x": 1075.2,
+            "y": 571.427,
+            "rotation": 0,
+            "scaleX": 1,
+            "scaleY": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "visible": true
+          }
+        },
+        {
+          "id": "r8m-ref-warm",
+          "layout": {
+            "x": 1075.2,
+            "y": 820.8,
+            "rotation": 0,
+            "scaleX": 1,
+            "scaleY": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "visible": true,
+            "cardPlacement": {
+              "status": "fixed",
+              "offsetX": 0,
+              "offsetY": 0
+            }
+          }
+        },
+        {
+          "id": "r8m-ref-warm.well",
+          "layout": {
+            "x": 1075.2,
+            "y": 807.5569999999999,
+            "rotation": 0,
+            "scaleX": 1,
+            "scaleY": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "visible": true
+          }
+        },
+        {
+          "id": "r8m-ref-warm.equipment",
+          "layout": {
+            "x": 1075.2,
+            "y": 807.5569999999999,
+            "rotation": 0,
+            "scaleX": 1,
+            "scaleY": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "visible": true
+          }
+        },
+        {
+          "id": "r8m-ref-warm.divider",
+          "layout": {
+            "x": 1075.2,
+            "y": 858.1099999999999,
+            "rotation": 0,
+            "scaleX": 1,
+            "scaleY": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "visible": true
+          }
+        },
+        {
+          "id": "r8m-ref-warm.label",
+          "layout": {
+            "x": 1075.2,
+            "y": 846.7529999999999,
+            "rotation": 0,
+            "scaleX": 1,
+            "scaleY": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "visible": true
+          }
+        },
+        {
+          "id": "r8m-ref-warm.quantity",
+          "layout": {
+            "x": 1013.6236,
+            "y": 771.55,
+            "rotation": 0,
+            "scaleX": 1,
+            "scaleY": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "visible": true
+          }
+        }
+      ]
+    },
+    {
+      "t": 1000,
+      "zoom": 4.333333333333333,
+      "objects": [
+        {
+          "id": "r8m-classic-ship",
+          "layout": {
+            "x": 307.2,
+            "y": 237.6,
+            "rotation": 0,
+            "scaleX": 1,
+            "scaleY": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "visible": true,
+            "cardPlacement": {
+              "status": "fixed",
+              "offsetX": 0,
+              "offsetY": 0
+            }
+          }
+        },
+        {
+          "id": "r8m-classic-ship.well",
+          "layout": {
+            "x": 307.2,
+            "y": 223.92,
+            "rotation": 0,
+            "scaleX": 1,
+            "scaleY": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "visible": true
+          }
+        },
+        {
+          "id": "r8m-classic-ship.equipment",
+          "layout": {
+            "x": 307.2,
+            "y": 223.92,
+            "rotation": 0,
+            "scaleX": 1,
+            "scaleY": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "visible": true
+          }
+        },
+        {
+          "id": "r8m-classic-ship.label",
+          "layout": {
+            "x": 307.2,
+            "y": 257.04,
+            "rotation": 0,
+            "scaleX": 1,
+            "scaleY": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "visible": true
+          }
+        },
+        {
+          "id": "r8m-ship-ship",
+          "layout": {
+            "x": 307.2,
+            "y": 475.2,
+            "rotation": 0,
+            "scaleX": 1,
+            "scaleY": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "visible": true,
+            "cardPlacement": {
+              "status": "fixed",
+              "offsetX": 0,
+              "offsetY": 0
+            }
+          }
+        },
+        {
+          "id": "r8m-ship-ship.well",
+          "layout": {
+            "x": 307.2,
+            "y": 465.12,
+            "rotation": 0,
+            "scaleX": 1,
+            "scaleY": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "visible": true
+          }
+        },
+        {
+          "id": "r8m-ship-ship.equipment",
+          "layout": {
+            "x": 307.2,
+            "y": 465.12,
+            "rotation": 0,
+            "scaleX": 1,
+            "scaleY": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "visible": true
+          }
+        },
+        {
+          "id": "r8m-ship-ship.label",
+          "layout": {
+            "x": 307.2,
+            "y": 497.88,
+            "rotation": 0,
+            "scaleX": 1,
+            "scaleY": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "visible": true
+          }
+        },
+        {
+          "id": "r8m-ship-liberty",
+          "layout": {
+            "x": 307.2,
+            "y": 712.8000000000001,
+            "rotation": 0,
+            "scaleX": 1,
+            "scaleY": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "visible": true,
+            "cardPlacement": {
+              "status": "fixed",
+              "offsetX": 0,
+              "offsetY": 0
+            }
+          }
+        },
+        {
+          "id": "r8m-ship-liberty.well",
+          "layout": {
+            "x": 307.2,
+            "y": 703.84,
+            "rotation": 0,
+            "scaleX": 1,
+            "scaleY": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "visible": true
+          }
+        },
+        {
+          "id": "r8m-ship-liberty.equipment",
+          "layout": {
+            "x": 307.2,
+            "y": 703.84,
+            "rotation": 0,
+            "scaleX": 1,
+            "scaleY": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "visible": true
+          }
+        },
+        {
+          "id": "r8m-ship-liberty.label",
+          "layout": {
+            "x": 307.2,
+            "y": 732.96,
+            "rotation": 0,
+            "scaleX": 1,
+            "scaleY": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "visible": true
+          }
+        },
+        {
+          "id": "r8m-ship-liberty.status-pole",
+          "layout": {
+            "x": 391.5872,
+            "y": 674.6200000000001,
+            "rotation": 0,
+            "scaleX": 1,
+            "scaleY": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "visible": true
+          }
+        },
+        {
+          "id": "r8m-ship-liberty.status-flag",
+          "layout": {
+            "x": 402.9536,
+            "y": 674.1200000000001,
+            "rotation": 0,
+            "scaleX": 1,
+            "scaleY": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "visible": true
+          }
+        },
+        {
+          "id": "r8m-ship-liberty.quantity",
+          "layout": {
+            "x": 216.56079999999997,
+            "y": 674.8000000000001,
+            "rotation": 0,
+            "scaleX": 1,
+            "scaleY": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "visible": true
+          }
+        },
+        {
+          "id": "r8m-ref-infantry",
+          "layout": {
+            "x": 1075.2,
+            "y": 259.2,
+            "rotation": 0,
+            "scaleX": 1,
+            "scaleY": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "visible": true,
+            "cardPlacement": {
+              "status": "fixed",
+              "offsetX": 0,
+              "offsetY": 0
+            }
+          }
+        },
+        {
+          "id": "r8m-ref-infantry.well",
+          "layout": {
+            "x": 1075.2,
+            "y": 248.7025,
+            "rotation": 0,
+            "scaleX": 1,
+            "scaleY": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "visible": true
+          }
+        },
+        {
+          "id": "r8m-ref-infantry.equipment",
+          "layout": {
+            "x": 1075.2,
+            "y": 248.7025,
+            "rotation": 0,
+            "scaleX": 1,
+            "scaleY": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "visible": true
+          }
+        },
+        {
+          "id": "r8m-ref-infantry.divider",
+          "layout": {
+            "x": 1075.2,
+            "y": 288.775,
+            "rotation": 0,
+            "scaleX": 1,
+            "scaleY": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "visible": true
+          }
+        },
+        {
+          "id": "r8m-ref-infantry.label",
+          "layout": {
+            "x": 1075.2,
+            "y": 279.7725,
+            "rotation": 0,
+            "scaleX": 1,
+            "scaleY": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "visible": true
+          }
+        },
+        {
+          "id": "r8m-ref-big",
+          "layout": {
+            "x": 1075.2,
+            "y": 540,
+            "rotation": 0,
+            "scaleX": 1,
+            "scaleY": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "visible": true,
+            "cardPlacement": {
+              "status": "fixed",
+              "offsetX": 0,
+              "offsetY": 0
+            }
+          }
+        },
+        {
+          "id": "r8m-ref-big.well",
+          "layout": {
+            "x": 1075.2,
+            "y": 524.173,
+            "rotation": 0,
+            "scaleX": 1,
+            "scaleY": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "visible": true
+          }
+        },
+        {
+          "id": "r8m-ref-big.equipment",
+          "layout": {
+            "x": 1075.2,
+            "y": 524.173,
+            "rotation": 0,
+            "scaleX": 1,
+            "scaleY": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "visible": true
+          }
+        },
+        {
+          "id": "r8m-ref-big.divider",
+          "layout": {
+            "x": 1075.2,
+            "y": 585,
+            "rotation": 0,
+            "scaleX": 1,
+            "scaleY": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "visible": true
+          }
+        },
+        {
+          "id": "r8m-ref-big.label",
+          "layout": {
+            "x": 1075.2,
+            "y": 571.427,
+            "rotation": 0,
+            "scaleX": 1,
+            "scaleY": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "visible": true
+          }
+        },
+        {
+          "id": "r8m-ref-warm",
+          "layout": {
+            "x": 1075.2,
+            "y": 820.8,
+            "rotation": 0,
+            "scaleX": 1,
+            "scaleY": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "visible": true,
+            "cardPlacement": {
+              "status": "fixed",
+              "offsetX": 0,
+              "offsetY": 0
+            }
+          }
+        },
+        {
+          "id": "r8m-ref-warm.well",
+          "layout": {
+            "x": 1075.2,
+            "y": 807.5569999999999,
+            "rotation": 0,
+            "scaleX": 1,
+            "scaleY": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "visible": true
+          }
+        },
+        {
+          "id": "r8m-ref-warm.equipment",
+          "layout": {
+            "x": 1075.2,
+            "y": 807.5569999999999,
+            "rotation": 0,
+            "scaleX": 1,
+            "scaleY": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "visible": true
+          }
+        },
+        {
+          "id": "r8m-ref-warm.divider",
+          "layout": {
+            "x": 1075.2,
+            "y": 858.1099999999999,
+            "rotation": 0,
+            "scaleX": 1,
+            "scaleY": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "visible": true
+          }
+        },
+        {
+          "id": "r8m-ref-warm.label",
+          "layout": {
+            "x": 1075.2,
+            "y": 846.7529999999999,
+            "rotation": 0,
+            "scaleX": 1,
+            "scaleY": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "visible": true
+          }
+        },
+        {
+          "id": "r8m-ref-warm.quantity",
+          "layout": {
+            "x": 1013.6236,
+            "y": 771.55,
+            "rotation": 0,
+            "scaleX": 1,
+            "scaleY": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "visible": true
+          }
+        }
+      ]
+    },
+    {
+      "t": 2000,
+      "zoom": 4.466666666666667,
+      "objects": [
+        {
+          "id": "r8m-classic-ship",
+          "layout": {
+            "x": 307.2,
+            "y": 237.6,
+            "rotation": 0,
+            "scaleX": 1,
+            "scaleY": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "visible": true,
+            "cardPlacement": {
+              "status": "fixed",
+              "offsetX": 0,
+              "offsetY": 0
+            }
+          }
+        },
+        {
+          "id": "r8m-classic-ship.well",
+          "layout": {
+            "x": 307.2,
+            "y": 223.92,
+            "rotation": 0,
+            "scaleX": 1,
+            "scaleY": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "visible": true
+          }
+        },
+        {
+          "id": "r8m-classic-ship.equipment",
+          "layout": {
+            "x": 307.2,
+            "y": 223.92,
+            "rotation": 0,
+            "scaleX": 1,
+            "scaleY": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "visible": true
+          }
+        },
+        {
+          "id": "r8m-classic-ship.label",
+          "layout": {
+            "x": 307.2,
+            "y": 257.04,
+            "rotation": 0,
+            "scaleX": 1,
+            "scaleY": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "visible": true
+          }
+        },
+        {
+          "id": "r8m-ship-ship",
+          "layout": {
+            "x": 307.2,
+            "y": 475.2,
+            "rotation": 0,
+            "scaleX": 1,
+            "scaleY": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "visible": true,
+            "cardPlacement": {
+              "status": "fixed",
+              "offsetX": 0,
+              "offsetY": 0
+            }
+          }
+        },
+        {
+          "id": "r8m-ship-ship.well",
+          "layout": {
+            "x": 307.2,
+            "y": 465.12,
+            "rotation": 0,
+            "scaleX": 1,
+            "scaleY": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "visible": true
+          }
+        },
+        {
+          "id": "r8m-ship-ship.equipment",
+          "layout": {
+            "x": 307.2,
+            "y": 465.12,
+            "rotation": 0,
+            "scaleX": 1,
+            "scaleY": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "visible": true
+          }
+        },
+        {
+          "id": "r8m-ship-ship.label",
+          "layout": {
+            "x": 307.2,
+            "y": 497.88,
+            "rotation": 0,
+            "scaleX": 1,
+            "scaleY": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "visible": true
+          }
+        },
+        {
+          "id": "r8m-ship-liberty",
+          "layout": {
+            "x": 307.2,
+            "y": 712.8000000000001,
+            "rotation": 0,
+            "scaleX": 1,
+            "scaleY": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "visible": true,
+            "cardPlacement": {
+              "status": "fixed",
+              "offsetX": 0,
+              "offsetY": 0
+            }
+          }
+        },
+        {
+          "id": "r8m-ship-liberty.well",
+          "layout": {
+            "x": 307.2,
+            "y": 703.84,
+            "rotation": 0,
+            "scaleX": 1,
+            "scaleY": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "visible": true
+          }
+        },
+        {
+          "id": "r8m-ship-liberty.equipment",
+          "layout": {
+            "x": 307.2,
+            "y": 703.84,
+            "rotation": 0,
+            "scaleX": 1,
+            "scaleY": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "visible": true
+          }
+        },
+        {
+          "id": "r8m-ship-liberty.label",
+          "layout": {
+            "x": 307.2,
+            "y": 732.96,
+            "rotation": 0,
+            "scaleX": 1,
+            "scaleY": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "visible": true
+          }
+        },
+        {
+          "id": "r8m-ship-liberty.status-pole",
+          "layout": {
+            "x": 391.5872,
+            "y": 674.6200000000001,
+            "rotation": 0,
+            "scaleX": 1,
+            "scaleY": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "visible": true
+          }
+        },
+        {
+          "id": "r8m-ship-liberty.status-flag",
+          "layout": {
+            "x": 402.9536,
+            "y": 674.1200000000001,
+            "rotation": 0,
+            "scaleX": 1,
+            "scaleY": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "visible": true
+          }
+        },
+        {
+          "id": "r8m-ship-liberty.quantity",
+          "layout": {
+            "x": 216.56079999999997,
+            "y": 674.8000000000001,
+            "rotation": 0,
+            "scaleX": 1,
+            "scaleY": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "visible": true
+          }
+        },
+        {
+          "id": "r8m-ref-infantry",
+          "layout": {
+            "x": 1075.2,
+            "y": 259.2,
+            "rotation": 0,
+            "scaleX": 1,
+            "scaleY": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "visible": true,
+            "cardPlacement": {
+              "status": "fixed",
+              "offsetX": 0,
+              "offsetY": 0
+            }
+          }
+        },
+        {
+          "id": "r8m-ref-infantry.well",
+          "layout": {
+            "x": 1075.2,
+            "y": 248.7025,
+            "rotation": 0,
+            "scaleX": 1,
+            "scaleY": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "visible": true
+          }
+        },
+        {
+          "id": "r8m-ref-infantry.equipment",
+          "layout": {
+            "x": 1075.2,
+            "y": 248.7025,
+            "rotation": 0,
+            "scaleX": 1,
+            "scaleY": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "visible": true
+          }
+        },
+        {
+          "id": "r8m-ref-infantry.divider",
+          "layout": {
+            "x": 1075.2,
+            "y": 288.775,
+            "rotation": 0,
+            "scaleX": 1,
+            "scaleY": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "visible": true
+          }
+        },
+        {
+          "id": "r8m-ref-infantry.label",
+          "layout": {
+            "x": 1075.2,
+            "y": 279.7725,
+            "rotation": 0,
+            "scaleX": 1,
+            "scaleY": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "visible": true
+          }
+        },
+        {
+          "id": "r8m-ref-big",
+          "layout": {
+            "x": 1075.2,
+            "y": 540,
+            "rotation": 0,
+            "scaleX": 1,
+            "scaleY": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "visible": true,
+            "cardPlacement": {
+              "status": "fixed",
+              "offsetX": 0,
+              "offsetY": 0
+            }
+          }
+        },
+        {
+          "id": "r8m-ref-big.well",
+          "layout": {
+            "x": 1075.2,
+            "y": 524.173,
+            "rotation": 0,
+            "scaleX": 1,
+            "scaleY": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "visible": true
+          }
+        },
+        {
+          "id": "r8m-ref-big.equipment",
+          "layout": {
+            "x": 1075.2,
+            "y": 524.173,
+            "rotation": 0,
+            "scaleX": 1,
+            "scaleY": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "visible": true
+          }
+        },
+        {
+          "id": "r8m-ref-big.divider",
+          "layout": {
+            "x": 1075.2,
+            "y": 585,
+            "rotation": 0,
+            "scaleX": 1,
+            "scaleY": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "visible": true
+          }
+        },
+        {
+          "id": "r8m-ref-big.label",
+          "layout": {
+            "x": 1075.2,
+            "y": 571.427,
+            "rotation": 0,
+            "scaleX": 1,
+            "scaleY": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "visible": true
+          }
+        },
+        {
+          "id": "r8m-ref-warm",
+          "layout": {
+            "x": 1075.2,
+            "y": 820.8,
+            "rotation": 0,
+            "scaleX": 1,
+            "scaleY": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "visible": true,
+            "cardPlacement": {
+              "status": "fixed",
+              "offsetX": 0,
+              "offsetY": 0
+            }
+          }
+        },
+        {
+          "id": "r8m-ref-warm.well",
+          "layout": {
+            "x": 1075.2,
+            "y": 807.5569999999999,
+            "rotation": 0,
+            "scaleX": 1,
+            "scaleY": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "visible": true
+          }
+        },
+        {
+          "id": "r8m-ref-warm.equipment",
+          "layout": {
+            "x": 1075.2,
+            "y": 807.5569999999999,
+            "rotation": 0,
+            "scaleX": 1,
+            "scaleY": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "visible": true
+          }
+        },
+        {
+          "id": "r8m-ref-warm.divider",
+          "layout": {
+            "x": 1075.2,
+            "y": 858.1099999999999,
+            "rotation": 0,
+            "scaleX": 1,
+            "scaleY": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "visible": true
+          }
+        },
+        {
+          "id": "r8m-ref-warm.label",
+          "layout": {
+            "x": 1075.2,
+            "y": 846.7529999999999,
+            "rotation": 0,
+            "scaleX": 1,
+            "scaleY": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "visible": true
+          }
+        },
+        {
+          "id": "r8m-ref-warm.quantity",
+          "layout": {
+            "x": 1013.6236,
+            "y": 771.55,
+            "rotation": 0,
+            "scaleX": 1,
+            "scaleY": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "visible": true
+          }
+        }
+      ]
+    },
+    {
+      "t": 3000,
+      "zoom": 4.6,
+      "objects": [
+        {
+          "id": "r8m-classic-ship",
+          "layout": {
+            "x": 307.2,
+            "y": 237.6,
+            "rotation": 0,
+            "scaleX": 1,
+            "scaleY": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "visible": true,
+            "cardPlacement": {
+              "status": "fixed",
+              "offsetX": 0,
+              "offsetY": 0
+            }
+          }
+        },
+        {
+          "id": "r8m-classic-ship.well",
+          "layout": {
+            "x": 307.2,
+            "y": 223.92,
+            "rotation": 0,
+            "scaleX": 1,
+            "scaleY": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "visible": true
+          }
+        },
+        {
+          "id": "r8m-classic-ship.equipment",
+          "layout": {
+            "x": 307.2,
+            "y": 223.92,
+            "rotation": 0,
+            "scaleX": 1,
+            "scaleY": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "visible": true
+          }
+        },
+        {
+          "id": "r8m-classic-ship.label",
+          "layout": {
+            "x": 307.2,
+            "y": 257.04,
+            "rotation": 0,
+            "scaleX": 1,
+            "scaleY": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "visible": true
+          }
+        },
+        {
+          "id": "r8m-ship-ship",
+          "layout": {
+            "x": 307.2,
+            "y": 475.2,
+            "rotation": 0,
+            "scaleX": 1,
+            "scaleY": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "visible": true,
+            "cardPlacement": {
+              "status": "fixed",
+              "offsetX": 0,
+              "offsetY": 0
+            }
+          }
+        },
+        {
+          "id": "r8m-ship-ship.well",
+          "layout": {
+            "x": 307.2,
+            "y": 465.12,
+            "rotation": 0,
+            "scaleX": 1,
+            "scaleY": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "visible": true
+          }
+        },
+        {
+          "id": "r8m-ship-ship.equipment",
+          "layout": {
+            "x": 307.2,
+            "y": 465.12,
+            "rotation": 0,
+            "scaleX": 1,
+            "scaleY": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "visible": true
+          }
+        },
+        {
+          "id": "r8m-ship-ship.label",
+          "layout": {
+            "x": 307.2,
+            "y": 497.88,
+            "rotation": 0,
+            "scaleX": 1,
+            "scaleY": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "visible": true
+          }
+        },
+        {
+          "id": "r8m-ship-liberty",
+          "layout": {
+            "x": 307.2,
+            "y": 712.8000000000001,
+            "rotation": 0,
+            "scaleX": 1,
+            "scaleY": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "visible": true,
+            "cardPlacement": {
+              "status": "fixed",
+              "offsetX": 0,
+              "offsetY": 0
+            }
+          }
+        },
+        {
+          "id": "r8m-ship-liberty.well",
+          "layout": {
+            "x": 307.2,
+            "y": 703.84,
+            "rotation": 0,
+            "scaleX": 1,
+            "scaleY": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "visible": true
+          }
+        },
+        {
+          "id": "r8m-ship-liberty.equipment",
+          "layout": {
+            "x": 307.2,
+            "y": 703.84,
+            "rotation": 0,
+            "scaleX": 1,
+            "scaleY": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "visible": true
+          }
+        },
+        {
+          "id": "r8m-ship-liberty.label",
+          "layout": {
+            "x": 307.2,
+            "y": 732.96,
+            "rotation": 0,
+            "scaleX": 1,
+            "scaleY": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "visible": true
+          }
+        },
+        {
+          "id": "r8m-ship-liberty.status-pole",
+          "layout": {
+            "x": 391.5872,
+            "y": 674.6200000000001,
+            "rotation": 0,
+            "scaleX": 1,
+            "scaleY": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "visible": true
+          }
+        },
+        {
+          "id": "r8m-ship-liberty.status-flag",
+          "layout": {
+            "x": 402.9536,
+            "y": 674.1200000000001,
+            "rotation": 0,
+            "scaleX": 1,
+            "scaleY": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "visible": true
+          }
+        },
+        {
+          "id": "r8m-ship-liberty.quantity",
+          "layout": {
+            "x": 216.56079999999997,
+            "y": 674.8000000000001,
+            "rotation": 0,
+            "scaleX": 1,
+            "scaleY": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "visible": true
+          }
+        },
+        {
+          "id": "r8m-ref-infantry",
+          "layout": {
+            "x": 1075.2,
+            "y": 259.2,
+            "rotation": 0,
+            "scaleX": 1,
+            "scaleY": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "visible": true,
+            "cardPlacement": {
+              "status": "fixed",
+              "offsetX": 0,
+              "offsetY": 0
+            }
+          }
+        },
+        {
+          "id": "r8m-ref-infantry.well",
+          "layout": {
+            "x": 1075.2,
+            "y": 248.7025,
+            "rotation": 0,
+            "scaleX": 1,
+            "scaleY": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "visible": true
+          }
+        },
+        {
+          "id": "r8m-ref-infantry.equipment",
+          "layout": {
+            "x": 1075.2,
+            "y": 248.7025,
+            "rotation": 0,
+            "scaleX": 1,
+            "scaleY": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "visible": true
+          }
+        },
+        {
+          "id": "r8m-ref-infantry.divider",
+          "layout": {
+            "x": 1075.2,
+            "y": 288.775,
+            "rotation": 0,
+            "scaleX": 1,
+            "scaleY": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "visible": true
+          }
+        },
+        {
+          "id": "r8m-ref-infantry.label",
+          "layout": {
+            "x": 1075.2,
+            "y": 279.7725,
+            "rotation": 0,
+            "scaleX": 1,
+            "scaleY": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "visible": true
+          }
+        },
+        {
+          "id": "r8m-ref-big",
+          "layout": {
+            "x": 1075.2,
+            "y": 540,
+            "rotation": 0,
+            "scaleX": 1,
+            "scaleY": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "visible": true,
+            "cardPlacement": {
+              "status": "fixed",
+              "offsetX": 0,
+              "offsetY": 0
+            }
+          }
+        },
+        {
+          "id": "r8m-ref-big.well",
+          "layout": {
+            "x": 1075.2,
+            "y": 524.173,
+            "rotation": 0,
+            "scaleX": 1,
+            "scaleY": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "visible": true
+          }
+        },
+        {
+          "id": "r8m-ref-big.equipment",
+          "layout": {
+            "x": 1075.2,
+            "y": 524.173,
+            "rotation": 0,
+            "scaleX": 1,
+            "scaleY": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "visible": true
+          }
+        },
+        {
+          "id": "r8m-ref-big.divider",
+          "layout": {
+            "x": 1075.2,
+            "y": 585,
+            "rotation": 0,
+            "scaleX": 1,
+            "scaleY": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "visible": true
+          }
+        },
+        {
+          "id": "r8m-ref-big.label",
+          "layout": {
+            "x": 1075.2,
+            "y": 571.427,
+            "rotation": 0,
+            "scaleX": 1,
+            "scaleY": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "visible": true
+          }
+        },
+        {
+          "id": "r8m-ref-warm",
+          "layout": {
+            "x": 1075.2,
+            "y": 820.8,
+            "rotation": 0,
+            "scaleX": 1,
+            "scaleY": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "visible": true,
+            "cardPlacement": {
+              "status": "fixed",
+              "offsetX": 0,
+              "offsetY": 0
+            }
+          }
+        },
+        {
+          "id": "r8m-ref-warm.well",
+          "layout": {
+            "x": 1075.2,
+            "y": 807.5569999999999,
+            "rotation": 0,
+            "scaleX": 1,
+            "scaleY": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "visible": true
+          }
+        },
+        {
+          "id": "r8m-ref-warm.equipment",
+          "layout": {
+            "x": 1075.2,
+            "y": 807.5569999999999,
+            "rotation": 0,
+            "scaleX": 1,
+            "scaleY": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "visible": true
+          }
+        },
+        {
+          "id": "r8m-ref-warm.divider",
+          "layout": {
+            "x": 1075.2,
+            "y": 858.1099999999999,
+            "rotation": 0,
+            "scaleX": 1,
+            "scaleY": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "visible": true
+          }
+        },
+        {
+          "id": "r8m-ref-warm.label",
+          "layout": {
+            "x": 1075.2,
+            "y": 846.7529999999999,
+            "rotation": 0,
+            "scaleX": 1,
+            "scaleY": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "visible": true
+          }
+        },
+        {
+          "id": "r8m-ref-warm.quantity",
+          "layout": {
+            "x": 1013.6236,
+            "y": 771.55,
+            "rotation": 0,
+            "scaleX": 1,
+            "scaleY": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "visible": true
+          }
+        }
+      ]
+    },
+    {
+      "t": 4000,
+      "zoom": 4.466666666666667,
+      "objects": [
+        {
+          "id": "r8m-classic-ship",
+          "layout": {
+            "x": 307.2,
+            "y": 237.6,
+            "rotation": 0,
+            "scaleX": 1,
+            "scaleY": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "visible": true,
+            "cardPlacement": {
+              "status": "fixed",
+              "offsetX": 0,
+              "offsetY": 0
+            }
+          }
+        },
+        {
+          "id": "r8m-classic-ship.well",
+          "layout": {
+            "x": 307.2,
+            "y": 223.92,
+            "rotation": 0,
+            "scaleX": 1,
+            "scaleY": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "visible": true
+          }
+        },
+        {
+          "id": "r8m-classic-ship.equipment",
+          "layout": {
+            "x": 307.2,
+            "y": 223.92,
+            "rotation": 0,
+            "scaleX": 1,
+            "scaleY": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "visible": true
+          }
+        },
+        {
+          "id": "r8m-classic-ship.label",
+          "layout": {
+            "x": 307.2,
+            "y": 257.04,
+            "rotation": 0,
+            "scaleX": 1,
+            "scaleY": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "visible": true
+          }
+        },
+        {
+          "id": "r8m-ship-ship",
+          "layout": {
+            "x": 307.2,
+            "y": 475.2,
+            "rotation": 0,
+            "scaleX": 1,
+            "scaleY": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "visible": true,
+            "cardPlacement": {
+              "status": "fixed",
+              "offsetX": 0,
+              "offsetY": 0
+            }
+          }
+        },
+        {
+          "id": "r8m-ship-ship.well",
+          "layout": {
+            "x": 307.2,
+            "y": 465.12,
+            "rotation": 0,
+            "scaleX": 1,
+            "scaleY": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "visible": true
+          }
+        },
+        {
+          "id": "r8m-ship-ship.equipment",
+          "layout": {
+            "x": 307.2,
+            "y": 465.12,
+            "rotation": 0,
+            "scaleX": 1,
+            "scaleY": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "visible": true
+          }
+        },
+        {
+          "id": "r8m-ship-ship.label",
+          "layout": {
+            "x": 307.2,
+            "y": 497.88,
+            "rotation": 0,
+            "scaleX": 1,
+            "scaleY": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "visible": true
+          }
+        },
+        {
+          "id": "r8m-ship-liberty",
+          "layout": {
+            "x": 307.2,
+            "y": 712.8000000000001,
+            "rotation": 0,
+            "scaleX": 1,
+            "scaleY": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "visible": true,
+            "cardPlacement": {
+              "status": "fixed",
+              "offsetX": 0,
+              "offsetY": 0
+            }
+          }
+        },
+        {
+          "id": "r8m-ship-liberty.well",
+          "layout": {
+            "x": 307.2,
+            "y": 703.84,
+            "rotation": 0,
+            "scaleX": 1,
+            "scaleY": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "visible": true
+          }
+        },
+        {
+          "id": "r8m-ship-liberty.equipment",
+          "layout": {
+            "x": 307.2,
+            "y": 703.84,
+            "rotation": 0,
+            "scaleX": 1,
+            "scaleY": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "visible": true
+          }
+        },
+        {
+          "id": "r8m-ship-liberty.label",
+          "layout": {
+            "x": 307.2,
+            "y": 732.96,
+            "rotation": 0,
+            "scaleX": 1,
+            "scaleY": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "visible": true
+          }
+        },
+        {
+          "id": "r8m-ship-liberty.status-pole",
+          "layout": {
+            "x": 391.5872,
+            "y": 674.6200000000001,
+            "rotation": 0,
+            "scaleX": 1,
+            "scaleY": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "visible": true
+          }
+        },
+        {
+          "id": "r8m-ship-liberty.status-flag",
+          "layout": {
+            "x": 402.9536,
+            "y": 674.1200000000001,
+            "rotation": 0,
+            "scaleX": 1,
+            "scaleY": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "visible": true
+          }
+        },
+        {
+          "id": "r8m-ship-liberty.quantity",
+          "layout": {
+            "x": 216.56079999999997,
+            "y": 674.8000000000001,
+            "rotation": 0,
+            "scaleX": 1,
+            "scaleY": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "visible": true
+          }
+        },
+        {
+          "id": "r8m-ref-infantry",
+          "layout": {
+            "x": 1075.2,
+            "y": 259.2,
+            "rotation": 0,
+            "scaleX": 1,
+            "scaleY": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "visible": true,
+            "cardPlacement": {
+              "status": "fixed",
+              "offsetX": 0,
+              "offsetY": 0
+            }
+          }
+        },
+        {
+          "id": "r8m-ref-infantry.well",
+          "layout": {
+            "x": 1075.2,
+            "y": 248.7025,
+            "rotation": 0,
+            "scaleX": 1,
+            "scaleY": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "visible": true
+          }
+        },
+        {
+          "id": "r8m-ref-infantry.equipment",
+          "layout": {
+            "x": 1075.2,
+            "y": 248.7025,
+            "rotation": 0,
+            "scaleX": 1,
+            "scaleY": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "visible": true
+          }
+        },
+        {
+          "id": "r8m-ref-infantry.divider",
+          "layout": {
+            "x": 1075.2,
+            "y": 288.775,
+            "rotation": 0,
+            "scaleX": 1,
+            "scaleY": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "visible": true
+          }
+        },
+        {
+          "id": "r8m-ref-infantry.label",
+          "layout": {
+            "x": 1075.2,
+            "y": 279.7725,
+            "rotation": 0,
+            "scaleX": 1,
+            "scaleY": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "visible": true
+          }
+        },
+        {
+          "id": "r8m-ref-big",
+          "layout": {
+            "x": 1075.2,
+            "y": 540,
+            "rotation": 0,
+            "scaleX": 1,
+            "scaleY": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "visible": true,
+            "cardPlacement": {
+              "status": "fixed",
+              "offsetX": 0,
+              "offsetY": 0
+            }
+          }
+        },
+        {
+          "id": "r8m-ref-big.well",
+          "layout": {
+            "x": 1075.2,
+            "y": 524.173,
+            "rotation": 0,
+            "scaleX": 1,
+            "scaleY": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "visible": true
+          }
+        },
+        {
+          "id": "r8m-ref-big.equipment",
+          "layout": {
+            "x": 1075.2,
+            "y": 524.173,
+            "rotation": 0,
+            "scaleX": 1,
+            "scaleY": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "visible": true
+          }
+        },
+        {
+          "id": "r8m-ref-big.divider",
+          "layout": {
+            "x": 1075.2,
+            "y": 585,
+            "rotation": 0,
+            "scaleX": 1,
+            "scaleY": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "visible": true
+          }
+        },
+        {
+          "id": "r8m-ref-big.label",
+          "layout": {
+            "x": 1075.2,
+            "y": 571.427,
+            "rotation": 0,
+            "scaleX": 1,
+            "scaleY": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "visible": true
+          }
+        },
+        {
+          "id": "r8m-ref-warm",
+          "layout": {
+            "x": 1075.2,
+            "y": 820.8,
+            "rotation": 0,
+            "scaleX": 1,
+            "scaleY": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "visible": true,
+            "cardPlacement": {
+              "status": "fixed",
+              "offsetX": 0,
+              "offsetY": 0
+            }
+          }
+        },
+        {
+          "id": "r8m-ref-warm.well",
+          "layout": {
+            "x": 1075.2,
+            "y": 807.5569999999999,
+            "rotation": 0,
+            "scaleX": 1,
+            "scaleY": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "visible": true
+          }
+        },
+        {
+          "id": "r8m-ref-warm.equipment",
+          "layout": {
+            "x": 1075.2,
+            "y": 807.5569999999999,
+            "rotation": 0,
+            "scaleX": 1,
+            "scaleY": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "visible": true
+          }
+        },
+        {
+          "id": "r8m-ref-warm.divider",
+          "layout": {
+            "x": 1075.2,
+            "y": 858.1099999999999,
+            "rotation": 0,
+            "scaleX": 1,
+            "scaleY": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "visible": true
+          }
+        },
+        {
+          "id": "r8m-ref-warm.label",
+          "layout": {
+            "x": 1075.2,
+            "y": 846.7529999999999,
+            "rotation": 0,
+            "scaleX": 1,
+            "scaleY": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "visible": true
+          }
+        },
+        {
+          "id": "r8m-ref-warm.quantity",
+          "layout": {
+            "x": 1013.6236,
+            "y": 771.55,
+            "rotation": 0,
+            "scaleX": 1,
+            "scaleY": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "visible": true
+          }
+        }
+      ]
+    },
+    {
+      "t": 5000,
+      "zoom": 4.333333333333333,
+      "objects": [
+        {
+          "id": "r8m-classic-ship",
+          "layout": {
+            "x": 307.2,
+            "y": 237.6,
+            "rotation": 0,
+            "scaleX": 1,
+            "scaleY": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "visible": true,
+            "cardPlacement": {
+              "status": "fixed",
+              "offsetX": 0,
+              "offsetY": 0
+            }
+          }
+        },
+        {
+          "id": "r8m-classic-ship.well",
+          "layout": {
+            "x": 307.2,
+            "y": 223.92,
+            "rotation": 0,
+            "scaleX": 1,
+            "scaleY": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "visible": true
+          }
+        },
+        {
+          "id": "r8m-classic-ship.equipment",
+          "layout": {
+            "x": 307.2,
+            "y": 223.92,
+            "rotation": 0,
+            "scaleX": 1,
+            "scaleY": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "visible": true
+          }
+        },
+        {
+          "id": "r8m-classic-ship.label",
+          "layout": {
+            "x": 307.2,
+            "y": 257.04,
+            "rotation": 0,
+            "scaleX": 1,
+            "scaleY": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "visible": true
+          }
+        },
+        {
+          "id": "r8m-ship-ship",
+          "layout": {
+            "x": 307.2,
+            "y": 475.2,
+            "rotation": 0,
+            "scaleX": 1,
+            "scaleY": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "visible": true,
+            "cardPlacement": {
+              "status": "fixed",
+              "offsetX": 0,
+              "offsetY": 0
+            }
+          }
+        },
+        {
+          "id": "r8m-ship-ship.well",
+          "layout": {
+            "x": 307.2,
+            "y": 465.12,
+            "rotation": 0,
+            "scaleX": 1,
+            "scaleY": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "visible": true
+          }
+        },
+        {
+          "id": "r8m-ship-ship.equipment",
+          "layout": {
+            "x": 307.2,
+            "y": 465.12,
+            "rotation": 0,
+            "scaleX": 1,
+            "scaleY": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "visible": true
+          }
+        },
+        {
+          "id": "r8m-ship-ship.label",
+          "layout": {
+            "x": 307.2,
+            "y": 497.88,
+            "rotation": 0,
+            "scaleX": 1,
+            "scaleY": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "visible": true
+          }
+        },
+        {
+          "id": "r8m-ship-liberty",
+          "layout": {
+            "x": 307.2,
+            "y": 712.8000000000001,
+            "rotation": 0,
+            "scaleX": 1,
+            "scaleY": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "visible": true,
+            "cardPlacement": {
+              "status": "fixed",
+              "offsetX": 0,
+              "offsetY": 0
+            }
+          }
+        },
+        {
+          "id": "r8m-ship-liberty.well",
+          "layout": {
+            "x": 307.2,
+            "y": 703.84,
+            "rotation": 0,
+            "scaleX": 1,
+            "scaleY": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "visible": true
+          }
+        },
+        {
+          "id": "r8m-ship-liberty.equipment",
+          "layout": {
+            "x": 307.2,
+            "y": 703.84,
+            "rotation": 0,
+            "scaleX": 1,
+            "scaleY": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "visible": true
+          }
+        },
+        {
+          "id": "r8m-ship-liberty.label",
+          "layout": {
+            "x": 307.2,
+            "y": 732.96,
+            "rotation": 0,
+            "scaleX": 1,
+            "scaleY": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "visible": true
+          }
+        },
+        {
+          "id": "r8m-ship-liberty.status-pole",
+          "layout": {
+            "x": 391.5872,
+            "y": 674.6200000000001,
+            "rotation": 0,
+            "scaleX": 1,
+            "scaleY": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "visible": true
+          }
+        },
+        {
+          "id": "r8m-ship-liberty.status-flag",
+          "layout": {
+            "x": 402.9536,
+            "y": 674.1200000000001,
+            "rotation": 0,
+            "scaleX": 1,
+            "scaleY": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "visible": true
+          }
+        },
+        {
+          "id": "r8m-ship-liberty.quantity",
+          "layout": {
+            "x": 216.56079999999997,
+            "y": 674.8000000000001,
+            "rotation": 0,
+            "scaleX": 1,
+            "scaleY": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "visible": true
+          }
+        },
+        {
+          "id": "r8m-ref-infantry",
+          "layout": {
+            "x": 1075.2,
+            "y": 259.2,
+            "rotation": 0,
+            "scaleX": 1,
+            "scaleY": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "visible": true,
+            "cardPlacement": {
+              "status": "fixed",
+              "offsetX": 0,
+              "offsetY": 0
+            }
+          }
+        },
+        {
+          "id": "r8m-ref-infantry.well",
+          "layout": {
+            "x": 1075.2,
+            "y": 248.7025,
+            "rotation": 0,
+            "scaleX": 1,
+            "scaleY": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "visible": true
+          }
+        },
+        {
+          "id": "r8m-ref-infantry.equipment",
+          "layout": {
+            "x": 1075.2,
+            "y": 248.7025,
+            "rotation": 0,
+            "scaleX": 1,
+            "scaleY": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "visible": true
+          }
+        },
+        {
+          "id": "r8m-ref-infantry.divider",
+          "layout": {
+            "x": 1075.2,
+            "y": 288.775,
+            "rotation": 0,
+            "scaleX": 1,
+            "scaleY": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "visible": true
+          }
+        },
+        {
+          "id": "r8m-ref-infantry.label",
+          "layout": {
+            "x": 1075.2,
+            "y": 279.7725,
+            "rotation": 0,
+            "scaleX": 1,
+            "scaleY": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "visible": true
+          }
+        },
+        {
+          "id": "r8m-ref-big",
+          "layout": {
+            "x": 1075.2,
+            "y": 540,
+            "rotation": 0,
+            "scaleX": 1,
+            "scaleY": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "visible": true,
+            "cardPlacement": {
+              "status": "fixed",
+              "offsetX": 0,
+              "offsetY": 0
+            }
+          }
+        },
+        {
+          "id": "r8m-ref-big.well",
+          "layout": {
+            "x": 1075.2,
+            "y": 524.173,
+            "rotation": 0,
+            "scaleX": 1,
+            "scaleY": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "visible": true
+          }
+        },
+        {
+          "id": "r8m-ref-big.equipment",
+          "layout": {
+            "x": 1075.2,
+            "y": 524.173,
+            "rotation": 0,
+            "scaleX": 1,
+            "scaleY": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "visible": true
+          }
+        },
+        {
+          "id": "r8m-ref-big.divider",
+          "layout": {
+            "x": 1075.2,
+            "y": 585,
+            "rotation": 0,
+            "scaleX": 1,
+            "scaleY": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "visible": true
+          }
+        },
+        {
+          "id": "r8m-ref-big.label",
+          "layout": {
+            "x": 1075.2,
+            "y": 571.427,
+            "rotation": 0,
+            "scaleX": 1,
+            "scaleY": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "visible": true
+          }
+        },
+        {
+          "id": "r8m-ref-warm",
+          "layout": {
+            "x": 1075.2,
+            "y": 820.8,
+            "rotation": 0,
+            "scaleX": 1,
+            "scaleY": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "visible": true,
+            "cardPlacement": {
+              "status": "fixed",
+              "offsetX": 0,
+              "offsetY": 0
+            }
+          }
+        },
+        {
+          "id": "r8m-ref-warm.well",
+          "layout": {
+            "x": 1075.2,
+            "y": 807.5569999999999,
+            "rotation": 0,
+            "scaleX": 1,
+            "scaleY": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "visible": true
+          }
+        },
+        {
+          "id": "r8m-ref-warm.equipment",
+          "layout": {
+            "x": 1075.2,
+            "y": 807.5569999999999,
+            "rotation": 0,
+            "scaleX": 1,
+            "scaleY": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "visible": true
+          }
+        },
+        {
+          "id": "r8m-ref-warm.divider",
+          "layout": {
+            "x": 1075.2,
+            "y": 858.1099999999999,
+            "rotation": 0,
+            "scaleX": 1,
+            "scaleY": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "visible": true
+          }
+        },
+        {
+          "id": "r8m-ref-warm.label",
+          "layout": {
+            "x": 1075.2,
+            "y": 846.7529999999999,
+            "rotation": 0,
+            "scaleX": 1,
+            "scaleY": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "visible": true
+          }
+        },
+        {
+          "id": "r8m-ref-warm.quantity",
+          "layout": {
+            "x": 1013.6236,
+            "y": 771.55,
+            "rotation": 0,
+            "scaleX": 1,
+            "scaleY": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "visible": true
+          }
+        }
+      ]
+    },
+    {
+      "t": 5900,
+      "zoom": 4.213333333333334,
+      "objects": [
+        {
+          "id": "r8m-classic-ship",
+          "layout": {
+            "x": 307.2,
+            "y": 237.6,
+            "rotation": 0,
+            "scaleX": 1,
+            "scaleY": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "visible": true,
+            "cardPlacement": {
+              "status": "fixed",
+              "offsetX": 0,
+              "offsetY": 0
+            }
+          }
+        },
+        {
+          "id": "r8m-classic-ship.well",
+          "layout": {
+            "x": 307.2,
+            "y": 223.92,
+            "rotation": 0,
+            "scaleX": 1,
+            "scaleY": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "visible": true
+          }
+        },
+        {
+          "id": "r8m-classic-ship.equipment",
+          "layout": {
+            "x": 307.2,
+            "y": 223.92,
+            "rotation": 0,
+            "scaleX": 1,
+            "scaleY": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "visible": true
+          }
+        },
+        {
+          "id": "r8m-classic-ship.label",
+          "layout": {
+            "x": 307.2,
+            "y": 257.04,
+            "rotation": 0,
+            "scaleX": 1,
+            "scaleY": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "visible": true
+          }
+        },
+        {
+          "id": "r8m-ship-ship",
+          "layout": {
+            "x": 307.2,
+            "y": 475.2,
+            "rotation": 0,
+            "scaleX": 1,
+            "scaleY": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "visible": true,
+            "cardPlacement": {
+              "status": "fixed",
+              "offsetX": 0,
+              "offsetY": 0
+            }
+          }
+        },
+        {
+          "id": "r8m-ship-ship.well",
+          "layout": {
+            "x": 307.2,
+            "y": 465.12,
+            "rotation": 0,
+            "scaleX": 1,
+            "scaleY": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "visible": true
+          }
+        },
+        {
+          "id": "r8m-ship-ship.equipment",
+          "layout": {
+            "x": 307.2,
+            "y": 465.12,
+            "rotation": 0,
+            "scaleX": 1,
+            "scaleY": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "visible": true
+          }
+        },
+        {
+          "id": "r8m-ship-ship.label",
+          "layout": {
+            "x": 307.2,
+            "y": 497.88,
+            "rotation": 0,
+            "scaleX": 1,
+            "scaleY": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "visible": true
+          }
+        },
+        {
+          "id": "r8m-ship-liberty",
+          "layout": {
+            "x": 307.2,
+            "y": 712.8000000000001,
+            "rotation": 0,
+            "scaleX": 1,
+            "scaleY": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "visible": true,
+            "cardPlacement": {
+              "status": "fixed",
+              "offsetX": 0,
+              "offsetY": 0
+            }
+          }
+        },
+        {
+          "id": "r8m-ship-liberty.well",
+          "layout": {
+            "x": 307.2,
+            "y": 703.84,
+            "rotation": 0,
+            "scaleX": 1,
+            "scaleY": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "visible": true
+          }
+        },
+        {
+          "id": "r8m-ship-liberty.equipment",
+          "layout": {
+            "x": 307.2,
+            "y": 703.84,
+            "rotation": 0,
+            "scaleX": 1,
+            "scaleY": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "visible": true
+          }
+        },
+        {
+          "id": "r8m-ship-liberty.label",
+          "layout": {
+            "x": 307.2,
+            "y": 732.96,
+            "rotation": 0,
+            "scaleX": 1,
+            "scaleY": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "visible": true
+          }
+        },
+        {
+          "id": "r8m-ship-liberty.status-pole",
+          "layout": {
+            "x": 391.5872,
+            "y": 674.6200000000001,
+            "rotation": 0,
+            "scaleX": 1,
+            "scaleY": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "visible": true
+          }
+        },
+        {
+          "id": "r8m-ship-liberty.status-flag",
+          "layout": {
+            "x": 402.9536,
+            "y": 674.1200000000001,
+            "rotation": 0,
+            "scaleX": 1,
+            "scaleY": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "visible": true
+          }
+        },
+        {
+          "id": "r8m-ship-liberty.quantity",
+          "layout": {
+            "x": 216.56079999999997,
+            "y": 674.8000000000001,
+            "rotation": 0,
+            "scaleX": 1,
+            "scaleY": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "visible": true
+          }
+        },
+        {
+          "id": "r8m-ref-infantry",
+          "layout": {
+            "x": 1075.2,
+            "y": 259.2,
+            "rotation": 0,
+            "scaleX": 1,
+            "scaleY": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "visible": true,
+            "cardPlacement": {
+              "status": "fixed",
+              "offsetX": 0,
+              "offsetY": 0
+            }
+          }
+        },
+        {
+          "id": "r8m-ref-infantry.well",
+          "layout": {
+            "x": 1075.2,
+            "y": 248.7025,
+            "rotation": 0,
+            "scaleX": 1,
+            "scaleY": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "visible": true
+          }
+        },
+        {
+          "id": "r8m-ref-infantry.equipment",
+          "layout": {
+            "x": 1075.2,
+            "y": 248.7025,
+            "rotation": 0,
+            "scaleX": 1,
+            "scaleY": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "visible": true
+          }
+        },
+        {
+          "id": "r8m-ref-infantry.divider",
+          "layout": {
+            "x": 1075.2,
+            "y": 288.775,
+            "rotation": 0,
+            "scaleX": 1,
+            "scaleY": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "visible": true
+          }
+        },
+        {
+          "id": "r8m-ref-infantry.label",
+          "layout": {
+            "x": 1075.2,
+            "y": 279.7725,
+            "rotation": 0,
+            "scaleX": 1,
+            "scaleY": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "visible": true
+          }
+        },
+        {
+          "id": "r8m-ref-big",
+          "layout": {
+            "x": 1075.2,
+            "y": 540,
+            "rotation": 0,
+            "scaleX": 1,
+            "scaleY": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "visible": true,
+            "cardPlacement": {
+              "status": "fixed",
+              "offsetX": 0,
+              "offsetY": 0
+            }
+          }
+        },
+        {
+          "id": "r8m-ref-big.well",
+          "layout": {
+            "x": 1075.2,
+            "y": 524.173,
+            "rotation": 0,
+            "scaleX": 1,
+            "scaleY": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "visible": true
+          }
+        },
+        {
+          "id": "r8m-ref-big.equipment",
+          "layout": {
+            "x": 1075.2,
+            "y": 524.173,
+            "rotation": 0,
+            "scaleX": 1,
+            "scaleY": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "visible": true
+          }
+        },
+        {
+          "id": "r8m-ref-big.divider",
+          "layout": {
+            "x": 1075.2,
+            "y": 585,
+            "rotation": 0,
+            "scaleX": 1,
+            "scaleY": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "visible": true
+          }
+        },
+        {
+          "id": "r8m-ref-big.label",
+          "layout": {
+            "x": 1075.2,
+            "y": 571.427,
+            "rotation": 0,
+            "scaleX": 1,
+            "scaleY": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "visible": true
+          }
+        },
+        {
+          "id": "r8m-ref-warm",
+          "layout": {
+            "x": 1075.2,
+            "y": 820.8,
+            "rotation": 0,
+            "scaleX": 1,
+            "scaleY": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "visible": true,
+            "cardPlacement": {
+              "status": "fixed",
+              "offsetX": 0,
+              "offsetY": 0
+            }
+          }
+        },
+        {
+          "id": "r8m-ref-warm.well",
+          "layout": {
+            "x": 1075.2,
+            "y": 807.5569999999999,
+            "rotation": 0,
+            "scaleX": 1,
+            "scaleY": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "visible": true
+          }
+        },
+        {
+          "id": "r8m-ref-warm.equipment",
+          "layout": {
+            "x": 1075.2,
+            "y": 807.5569999999999,
+            "rotation": 0,
+            "scaleX": 1,
+            "scaleY": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "visible": true
+          }
+        },
+        {
+          "id": "r8m-ref-warm.divider",
+          "layout": {
+            "x": 1075.2,
+            "y": 858.1099999999999,
+            "rotation": 0,
+            "scaleX": 1,
+            "scaleY": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "visible": true
+          }
+        },
+        {
+          "id": "r8m-ref-warm.label",
+          "layout": {
+            "x": 1075.2,
+            "y": 846.7529999999999,
+            "rotation": 0,
+            "scaleX": 1,
+            "scaleY": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "visible": true
+          }
+        },
+        {
+          "id": "r8m-ref-warm.quantity",
+          "layout": {
+            "x": 1013.6236,
+            "y": 771.55,
+            "rotation": 0,
+            "scaleX": 1,
+            "scaleY": 1,
+            "offsetX": 0,
+            "offsetY": 0,
+            "visible": true
+          }
+        }
+      ]
+    }
+  ],
+  "pageErrors": [],
+  "failedRequests": [],
+  "sourceCommit": "48cea0bee8c3084c65519392ed1da3070de88bae"
+}

@@ -22,7 +22,8 @@
         "icon",
         "flag",
         "text",
-        "video"
+        "video",
+        "panel"
       ]
     },
     "assetUrl": {
@@ -236,6 +237,9 @@
             "null"
           ],
           "minLength": 1
+        },
+        "inheritOpacity": {
+          "type": "boolean"
         }
       },
       "additionalProperties": false,
@@ -341,6 +345,83 @@
       "type": "string",
       "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]*$",
       "description": "V0.7 timeline input only; resolve via asset manifest before overlay creation."
+    },
+    "cardLayout": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "mode": {
+          "enum": [
+            "allow",
+            "avoid"
+          ]
+        },
+        "priority": {
+          "type": "integer",
+          "minimum": -10000,
+          "maximum": 10000
+        },
+        "maxOffsetPx": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 320
+        },
+        "gapPx": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 32
+        }
+      },
+      "required": [
+        "mode",
+        "priority",
+        "maxOffsetPx",
+        "gapPx"
+      ]
+    },
+    "appearance": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "backgroundColor": {
+          "type": "string",
+          "pattern": "^#[0-9a-fA-F]{6}([0-9a-fA-F]{2})?$"
+        },
+        "borderColor": {
+          "type": "string",
+          "pattern": "^#[0-9a-fA-F]{6}([0-9a-fA-F]{2})?$"
+        },
+        "color": {
+          "type": "string",
+          "pattern": "^#[0-9a-fA-F]{6}([0-9a-fA-F]{2})?$"
+        },
+        "borderWidth": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 8
+        },
+        "borderRadius": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 40
+        },
+        "fontSize": {
+          "type": "number",
+          "minimum": 8,
+          "maximum": 72
+        },
+        "fontWeight": {
+          "enum": [
+            400,
+            500,
+            600,
+            700
+          ]
+        },
+        "shadow": {
+          "type": "boolean"
+        }
+      }
     }
   },
   "anyOf": [

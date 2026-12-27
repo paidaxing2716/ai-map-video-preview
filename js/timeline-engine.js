@@ -1,3 +1,4 @@
+import { expandUnitCards } from './unit-card.js';
 import { validateOverlayObject, sampleOverlayAnimation } from './overlay-engine.js';
 import { resolveTimelineObject, validatePreparedAsset } from './asset-resolver.js';
 import { mapVideoTime } from './video-media.js';
@@ -40,7 +41,9 @@ export function compileTimeline(input, { geography, assetResolver } = {}) {
   requireValue(input.camera[0].timeMs === 0, 'camera 第一帧必须为 0ms');
   requireValue(Array.isArray(input.objects) && Array.isArray(input.clips), 'objects/clips 必须为数组');
   const objects = new Map(), assetReferences = [];
-  for (const raw of input.objects) {
+  const generated = expandUnitCards(input.unitCards === undefined ? [] : input.unitCards);
+  requireValue(!generated.length || input.objects.every(raw => (raw?.object?.composition?.layer ?? raw?.object?.layer)!=='unit-cards'), 'unit-cards 层保留给生成的组合牌');
+  for (const raw of [...input.objects, ...generated]) {
     requireValue(plain(raw), '对象条目无效');
     const {object,asset}=resolveTimelineObject(raw.object,assetResolver);
     const entry={...raw,object};
@@ -79,6 +82,7 @@ export function compileTimeline(input, { geography, assetResolver } = {}) {
       const end = clip.startMs + clip.animation.durationMs;
       requireValue(end <= durationMs, 'clip 越过场景终点：' + clip.id);
       for (const property of Object.keys(clip.animation.tracks)) {
+        requireValue(!target.object.cardLayout || !['size.width', 'size.height', 'anchor'].includes(property), '组合牌根对象请使用 scale 而非尺寸/anchor 轨道：' + clip.id);
         nonOverlapping(intervals, JSON.stringify([clip.targetId, property]), clip.startMs, end);
       }
     } else if (clip.type === 'media') {
@@ -93,7 +97,8 @@ export function compileTimeline(input, { geography, assetResolver } = {}) {
       '视频缺少 media clip：' + entry.object.id);
   }
   const mapEffects = compileMapEffects(input.mapEffects === undefined ? [] : input.mapEffects, durationMs, geography);
-  return copy({ ...input, assetReferences, mapEffects, objects: ordered, clips: [...input.clips].sort((a, b) => a.startMs - b.startMs) });
+  const { unitCards: _authoredCards, ...base } = input;
+  return copy({ ...base, assetReferences, mapEffects, objects: ordered, clips: [...input.clips].sort((a, b) => a.startMs - b.startMs) });
 }
 
 function cameraAt(frames, time) {

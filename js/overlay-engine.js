@@ -1,12 +1,13 @@
+import { placeUnitCards, validateAppearance, validateCardLayout } from './unit-card.js';
 import { bounded } from './frame-readiness.js';
 import { normalizeVideoMedia, validateVideoMedia, resolveVideoRange, createVideoMediaAdapter } from './video-media.js';
 
 const COORDINATE_SPACES = new Set(['geographic', 'canvas-normalized', 'parent-local']);
-const OBJECT_TYPES = new Set(['image', 'pip', 'label', 'character', 'icon', 'flag', 'text', 'video']);
+const OBJECT_TYPES = new Set(['image', 'pip', 'label', 'character', 'icon', 'flag', 'text', 'video', 'panel']);
 const ASSET_TYPES = new Set(['image', 'pip', 'character', 'icon', 'flag']);
 const TEXT_TYPES = new Set(['label', 'text']);
 const ANCHORS = new Set(['center', 'bottom-center', 'top-left']);
-const DEFAULT_LAYERS = ['map', 'routes', 'objects', 'media', 'text', 'effects'];
+const DEFAULT_LAYERS = ['map', 'routes', 'objects', 'unit-cards', 'media', 'text', 'effects'];
 
 function isPlainObject(value) {
   return !!value && typeof value === 'object' && !Array.isArray(value);
@@ -39,10 +40,13 @@ function normalizeOverlayObject(input) {
     layer: composition.layer ?? input.layer ?? 'objects',
     zIndex: composition.zIndex ?? input.zIndex ?? 1,
     groupId: Object.hasOwn(composition, 'groupId') ? composition.groupId : input.groupId ?? null,
-    parentId: Object.hasOwn(composition, 'parentId') ? composition.parentId : input.parentId ?? null
+    parentId: Object.hasOwn(composition, 'parentId') ? composition.parentId : input.parentId ?? null,
+    ...(composition.inheritOpacity !== undefined ? { inheritOpacity: composition.inheritOpacity } : {})
   };
   return {
     ...input,
+    ...(isPlainObject(input.appearance)?{appearance:{...input.appearance}}:{}),
+    ...(isPlainObject(input.cardLayout)?{cardLayout:{...input.cardLayout}}:{}),
     // Keep the original flat aliases synchronized for V0.6 callers migrating from the prototype API.
     coordinateSpace: normalizedTransform.coordinateSpace,
     position: Array.isArray(normalizedTransform.position)
@@ -122,6 +126,10 @@ export function validateOverlayObject(input) {
   if (transform.coordinateSpace === 'parent-local' && !object.composition.parentId) errors.push('parent-local 对象必须指定 composition.parentId');
   if (transform.coordinateSpace !== 'parent-local' && object.composition.parentId) errors.push('指定 parentId 的对象必须使用 parent-local 坐标');
   if (input.visible !== undefined && typeof input.visible !== 'boolean') errors.push('visible 必须是布尔值');
+  if (input.appearance !== undefined && (!(TEXT_TYPES.has(input.type) || input.type === 'panel') || !validateAppearance(input.appearance))) errors.push('appearance 无效');
+  if (input.type === 'panel' && (!size.width || !size.height)) errors.push('panel 必须包含尺寸');
+  if (input.cardLayout !== undefined && (input.type!=='panel' || transform.anchor!=='center' || object.composition.parentId || !validateCardLayout(input.cardLayout))) errors.push('cardLayout 无效');
+  if (object.composition.inheritOpacity !== undefined && typeof object.composition.inheritOpacity !== 'boolean') errors.push('inheritOpacity 无效');
   return { valid: errors.length === 0, errors };
 }
 
@@ -320,6 +328,11 @@ export function createOverlayEngine({ map, container } = {}) {
       frame.appendChild(canvas);
       return frame;
     }
+    if (object.type === 'panel') {
+      const panel = doc.createElement('div');
+      panel.className = 'scene-overlay-panel';
+      return panel;
+    }
     if (TEXT_TYPES.has(object.type)) {
       const label = doc.createElement('div');
       label.className = 'scene-overlay-label';
@@ -403,7 +416,8 @@ export function createOverlayEngine({ map, container } = {}) {
         ? map.project(transform.position)
         : { x: transform.position.x * rect.width, y: transform.position.y * rect.height };
       return { x: point.x, y: point.y, rotation: transform.rotation, scaleX: transform.scale.x, scaleY: transform.scale.y,
-        offsetX: transform.offsetX, offsetY: transform.offsetY, visible };
+        offsetX: transform.offsetX + (record.cardPlacement?.offsetX ?? 0), offsetY: transform.offsetY + (record.cardPlacement?.offsetY ?? 0), visible,
+        ...(record.cardPlacement ? { cardPlacement: {...record.cardPlacement} } : {}) };
     }
     const parent = objects.get(parentId);
     if (!parent) throw new Error('父对象不存在：' + parentId);
@@ -425,6 +439,27 @@ export function createOverlayEngine({ map, container } = {}) {
     };
   }
 
+  function effectiveOpacity(record) {
+    const own=effectiveTransform(record).opacity;
+    const parent=record.object.composition.inheritOpacity && objects.get(record.object.composition.parentId);
+    return parent ? own*effectiveOpacity(parent) : own;
+  }
+
+  function renderAppearance(record) {
+    const {object,element}=record;
+    if (!(TEXT_TYPES.has(object.type)||object.type==='panel')) return;
+    const a=object.appearance;
+    if(a) element.classList.add('scene-overlay-custom-appearance');
+    else element.classList.remove('scene-overlay-custom-appearance');
+    for(const k of ['backgroundColor','borderColor','color','borderWidth','borderRadius','fontSize','fontWeight']) {
+      const value=a?.[k];
+      element.style[k]=value===undefined?'':String(value)+(['borderWidth','borderRadius','fontSize'].includes(k)?'px':'');
+    }
+    element.style.boxShadow=a?.shadow===true?'0 3px 10px #14251d66':a?'none':'';
+    if(TEXT_TYPES.has(object.type)&&a) { element.style.lineHeight=effectiveTransform(record).size.height+'px'; }
+    else element.style.lineHeight='';
+  }
+
   function renderOne(record) {
     const { element } = record;
     const transform = effectiveTransform(record);
@@ -434,12 +469,25 @@ export function createOverlayEngine({ map, container } = {}) {
     element.style.width = transform.size.width ? transform.size.width + 'px' : '';
     element.style.height = transform.size.height ? transform.size.height + 'px' : '';
     record.effectiveVisible = layout.visible;
-    element.style.opacity = String(Math.max(0, Math.min(1, transform.opacity)));
+    element.style.opacity = String(Math.max(0, Math.min(1, effectiveOpacity(record))));
+    renderAppearance(record);
     element.style.display = layout.visible ? '' : 'none';
     element.style.transform = `${anchorTransform[transform.anchor]} translate(${layout.offsetX}px, ${layout.offsetY}px) rotate(${layout.rotation}deg) scale(${layout.scaleX}, ${layout.scaleY})`;
   }
 
   function render() {
+    const candidates=[];
+    for(const record of objects.values()) record.cardPlacement=null;
+    for(const record of objects.values()) {
+      const l=record.object.cardLayout; if(!l)continue;
+      const p=resolveLayout(record); if(!p.visible||effectiveOpacity(record)===0)continue;
+      const t=effectiveTransform(record), a=p.rotation*Math.PI/180, w=t.size.width*p.scaleX,h=t.size.height*p.scaleY;
+      candidates.push({id:record.object.id,...l,x:p.x+p.offsetX,y:p.y+p.offsetY,width:Math.abs(Math.cos(a))*w+Math.abs(Math.sin(a))*h,height:Math.abs(Math.sin(a))*w+Math.abs(Math.cos(a))*h});
+    }
+    if(candidates.length) {
+      const r=container.getBoundingClientRect();
+      for(const [id,placement] of placeUnitCards(candidates,r)) objects.get(id).cardPlacement=placement;
+    }
     for (const record of objects.values()) renderOne(record);
     sortElements();
   }
@@ -451,6 +499,7 @@ export function createOverlayEngine({ map, container } = {}) {
       record.media.configure(object);
       return;
     }
+    if (object.type === 'panel') return;
     if (TEXT_TYPES.has(object.type)) {
       element.textContent = object.text;
       return;
@@ -490,8 +539,7 @@ export function createOverlayEngine({ map, container } = {}) {
     if (object.type === 'video') record.media = createVideoMediaAdapter(element.querySelector('video'), object, { frame: element, surface: element.querySelector('canvas') });
     objects.set(object.id, record);
     root.appendChild(element);
-    renderOne(record);
-    sortElements();
+    render();
     return { ok: true, id: object.id, element };
   }
 
@@ -564,6 +612,7 @@ export function createOverlayEngine({ map, container } = {}) {
     record.media?.destroy();
     record.element.remove();
     objects.delete(id);
+    render();
     return { ok: true, id };
   }
 
@@ -659,6 +708,8 @@ export function createOverlayEngine({ map, container } = {}) {
         scale: { ...record.object.transform.scale }
       },
       composition: { ...record.object.composition },
+      ...(record.object.appearance?{appearance:{...record.object.appearance}}:{}),
+      ...(record.object.cardLayout?{cardLayout:{...record.object.cardLayout}}:{}),
       ...(record.media ? { media: { ...record.object.media } } : {})
     };
   }
@@ -669,6 +720,7 @@ export function createOverlayEngine({ map, container } = {}) {
     const {object,element}=record;
     const displayed=element.style.display!=='none' && element.isConnected!==false;
     if (record.media) return {...record.media.getVisualState(),displayed};
+    if (object.type === 'panel') return {kind:'panel',status:'ready',displayed};
     if (TEXT_TYPES.has(object.type)) return {kind:'text',status:'ready',displayed};
     const img=object.type==='pip'?element.querySelector('img'):element;
     const src=img?.currentSrc||img?.src;
@@ -685,7 +737,7 @@ export function createOverlayEngine({ map, container } = {}) {
       if(record.media) {
         const ready=await bounded(record.media.ready(),{signal,timeoutMs,label:id});
         if(!ready.ok) throw new Error(ready.error);
-      } else if(!TEXT_TYPES.has(record.object.type)) {
+      } else if(!TEXT_TYPES.has(record.object.type)&&record.object.type!=='panel') {
         const img=record.object.type==='pip'?record.element.querySelector('img'):record.element;
         const src=img.src;
         await bounded(img.decode(),{signal,timeoutMs,label:id+' 图片'});

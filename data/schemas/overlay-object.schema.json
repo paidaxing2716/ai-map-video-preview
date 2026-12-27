@@ -370,6 +370,11 @@
           "type": "number",
           "minimum": 0,
           "maximum": 32
+        },
+        "topOverhangPx": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 64
         }
       },
       "required": [
@@ -420,6 +425,11 @@
         },
         "shadow": {
           "type": "boolean"
+        },
+        "shape": {
+          "enum": [
+            "flag"
+          ]
         }
       }
     }

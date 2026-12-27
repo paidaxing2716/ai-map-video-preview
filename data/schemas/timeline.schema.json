@@ -506,6 +506,28 @@
                 "type": "number",
                 "minimum": 0,
                 "maximum": 20
+              },
+              "flagWellColor": {
+                "type": "string",
+                "pattern": "^#[0-9a-fA-F]{6}([0-9a-fA-F]{2})?$"
+              },
+              "flagRatio": {
+                "type": "number",
+                "minimum": 0.24,
+                "maximum": 0.5
+              },
+              "labelRatio": {
+                "type": "number",
+                "minimum": 0.23,
+                "maximum": 0.36
+              },
+              "padding": {
+                "type": "number",
+                "minimum": 2,
+                "maximum": 5
+              },
+              "equipmentShadow": {
+                "type": "boolean"
               }
             }
           },
@@ -540,6 +562,81 @@
             "type": "integer",
             "minimum": -10000,
             "maximum": 10000
+          },
+          "variant": {
+            "enum": [
+              "classic",
+              "compact"
+            ]
+          },
+          "statusFlag": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "color"
+            ],
+            "properties": {
+              "color": {
+                "type": "string",
+                "pattern": "^#[0-9a-fA-F]{6}([0-9a-fA-F]{2})?$"
+              },
+              "poleColor": {
+                "type": "string",
+                "pattern": "^#[0-9a-fA-F]{6}([0-9a-fA-F]{2})?$"
+              },
+              "borderColor": {
+                "type": "string",
+                "pattern": "^#[0-9a-fA-F]{6}([0-9a-fA-F]{2})?$"
+              },
+              "label": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 40
+              },
+              "startMs": {
+                "type": "number",
+                "minimum": 0
+              },
+              "endMs": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              }
+            }
+          },
+          "quantity": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "value"
+            ],
+            "properties": {
+              "value": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 999999
+              },
+              "unit": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 2
+              },
+              "backgroundColor": {
+                "type": "string",
+                "pattern": "^#[0-9a-fA-F]{6}([0-9a-fA-F]{2})?$"
+              },
+              "color": {
+                "type": "string",
+                "pattern": "^#[0-9a-fA-F]{6}([0-9a-fA-F]{2})?$"
+              },
+              "startMs": {
+                "type": "number",
+                "minimum": 0
+              },
+              "endMs": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              }
+            }
           }
         }
       }

@@ -126,7 +126,7 @@ export function validateOverlayObject(input) {
   if (transform.coordinateSpace === 'parent-local' && !object.composition.parentId) errors.push('parent-local 对象必须指定 composition.parentId');
   if (transform.coordinateSpace !== 'parent-local' && object.composition.parentId) errors.push('指定 parentId 的对象必须使用 parent-local 坐标');
   if (input.visible !== undefined && typeof input.visible !== 'boolean') errors.push('visible 必须是布尔值');
-  if (input.appearance !== undefined && (!(TEXT_TYPES.has(input.type) || input.type === 'panel') || !validateAppearance(input.appearance))) errors.push('appearance 无效');
+  if (input.appearance !== undefined && (!(TEXT_TYPES.has(input.type) || input.type === 'panel' || (['icon','flag'].includes(input.type)&&isPlainObject(input.appearance)&&Object.keys(input.appearance).every(k=>k==='shadow'))) || !validateAppearance(input.appearance) || (input.appearance?.shape!==undefined&&input.type!=='panel'))) errors.push('appearance 无效');
   if (input.type === 'panel' && (!size.width || !size.height)) errors.push('panel 必须包含尺寸');
   if (input.cardLayout !== undefined && (input.type!=='panel' || transform.anchor!=='center' || object.composition.parentId || !validateCardLayout(input.cardLayout))) errors.push('cardLayout 无效');
   if (object.composition.inheritOpacity !== undefined && typeof object.composition.inheritOpacity !== 'boolean') errors.push('inheritOpacity 无效');
@@ -331,6 +331,7 @@ export function createOverlayEngine({ map, container } = {}) {
     if (object.type === 'panel') {
       const panel = doc.createElement('div');
       panel.className = 'scene-overlay-panel';
+      if(object.alt) { panel.setAttribute('role','img'); panel.setAttribute('aria-label',object.alt); }
       return panel;
     }
     if (TEXT_TYPES.has(object.type)) {
@@ -447,14 +448,19 @@ export function createOverlayEngine({ map, container } = {}) {
 
   function renderAppearance(record) {
     const {object,element}=record;
-    if (!(TEXT_TYPES.has(object.type)||object.type==='panel')) return;
     const a=object.appearance;
+    if (['icon','flag'].includes(object.type)) {
+      element.style.filter=a?.shadow===false?'none':a?.shadow===true?'drop-shadow(0 1px 2px #13201955)':'';
+      return;
+    }
+    if (!(TEXT_TYPES.has(object.type)||object.type==='panel')) return;
     if(a) element.classList.add('scene-overlay-custom-appearance');
     else element.classList.remove('scene-overlay-custom-appearance');
     for(const k of ['backgroundColor','borderColor','color','borderWidth','borderRadius','fontSize','fontWeight']) {
       const value=a?.[k];
       element.style[k]=value===undefined?'':String(value)+(['borderWidth','borderRadius','fontSize'].includes(k)?'px':'');
     }
+    element.style.clipPath=a?.shape==='flag'?'polygon(0 0, 48% 9%, 100% 0, 100% 86%, 55% 100%, 0 89%)':'';
     element.style.boxShadow=a?.shadow===true?'0 3px 10px #14251d66':a?'none':'';
     if(TEXT_TYPES.has(object.type)&&a) { element.style.lineHeight=effectiveTransform(record).size.height+'px'; }
     else element.style.lineHeight='';
@@ -481,7 +487,7 @@ export function createOverlayEngine({ map, container } = {}) {
     for(const record of objects.values()) {
       const l=record.object.cardLayout; if(!l)continue;
       const p=resolveLayout(record); if(!p.visible||effectiveOpacity(record)===0)continue;
-      const t=effectiveTransform(record), a=p.rotation*Math.PI/180, w=t.size.width*p.scaleX,h=t.size.height*p.scaleY;
+      const t=effectiveTransform(record), a=p.rotation*Math.PI/180, w=t.size.width*p.scaleX,h=(t.size.height+2*(l.topOverhangPx??0))*p.scaleY;
       candidates.push({id:record.object.id,...l,x:p.x+p.offsetX,y:p.y+p.offsetY,width:Math.abs(Math.cos(a))*w+Math.abs(Math.sin(a))*h,height:Math.abs(Math.sin(a))*w+Math.abs(Math.cos(a))*h});
     }
     if(candidates.length) {

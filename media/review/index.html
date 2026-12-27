@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>地图样片 · Map Video Lab</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#101917;color:#f6f3e8;font:16px/1.6 system-ui,"Microsoft Yahei",sans-serif;color-scheme:dark}
+main{max-width:1216px;margin:auto;padding:0 clamp(14px,4vw,44px) 48px}
+header,nav,.row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+header{padding:18px 0;border-bottom:1px solid #30413a;font-size:14px}strong{letter-spacing:.15em}
+a{color:#e5c595;text-underline-offset:4px}header a{text-decoration:none}
+small,footer,p{color:#a6b9b1}p{margin:10px 0 16px;font-size:15px}small{display:block;color:#e5c595;margin-top:26px}
+h1,h2{line-height:1.25;margin:.3em 0}h1{font-size:clamp(26px,4vw,42px);letter-spacing:.045em}h2{font-size:23px}
+video,.pane{width:100%;display:block;aspect-ratio:16/9;background:#192421;border-radius:5px}
+section{margin-top:38px;border-top:1px solid #30413a;padding-top:24px}
+button,select{font:inherit;font-size:14px;padding:7px 13px;background:#1e2e28;color:#e6ece7;border:1px solid #415249;border-radius:5px;cursor:pointer}
+button[aria-pressed=true]{background:#e5c595;border-color:#e5c595;color:#19211e}button:hover,select:hover{border-color:#e5c595}
+nav{justify-content:flex-start;margin:9px 0;gap:7px}.pane{position:relative;overflow:hidden;cursor:ew-resize;touch-action:pan-y}
+img{width:100%;height:100%;display:block;position:absolute;inset:0;user-select:none;pointer-events:none}
+#front{clip-path:inset(0 0 0 var(--pos,38%))}#cut{position:absolute;top:0;bottom:0;left:var(--pos,38%);width:2px;background:white;box-shadow:0 0 4px #0007}
+#cut:after{content:'↔';color:#203128;position:absolute;background:#fffffff2;width:36px;height:36px;line-height:34px;text-align:center;top:50%;border-radius:50%;transform:translate(-50%,-50%);font-size:21px}
+input{width:100%;margin:15px 0;accent-color:#e5c595;cursor:pointer}footer{font-size:12px;padding-top:24px;overflow-wrap:anywhere}
+[hidden]{display:none!important}#err{color:#ffc591}.row a{font-size:14px}label{font-size:14px}
+@media(max-width:540px){button,select{padding:6px 9px}header strong{font-size:12px}.row a{font-size:13px}}
+</style>
+<main>
+<header><strong>MAP VIDEO LAB　/　样片室</strong><a href="../../">返回地图 ↗</a></header>
+<p id="err" role="status">正在加载样片…</p>
+<article hidden>
+<small id="info"></small>
+<div class="row"><h1 id="title"></h1><select aria-label="选择测试片" id="archive"></select></div>
+<p id="description"></p>
+<video controls muted playsinline preload="metadata" aria-label="测试片"></video>
+<div class="row"><p>支持全屏播放和拖动进度。</p><a id="mp4">单独打开 MP4 ↗</a></div>
+<section hidden>
+<div class="row"><h2>同一机位，比较底图</h2><label><input style="width:auto;margin:0" type="checkbox" id="base" checked> 显示左侧原版</label></div>
+<p>拖动分隔线比较画面。原生方案调整图层和设色，两种离线方案加上河网。带字版取自推镜首尾帧及西部试排。</p>
+<nav id="locations" aria-label="机位"></nav>
+<nav id="styles" aria-label="处理方式"></nav>
+<div class="pane"><img id="back" alt="原版"><img id="front" alt="候选"><div id="cut"></div></div>
+<input type="range" aria-label="左右对比位置" id="slider" min="0" max="100" value="38">
+<div class="row"><a id="a" target="_blank" rel="noopener">原版原图 ↗</a><a id="b" target="_blank" rel="noopener"></a></div>
+</section>
+<footer><span id="credits"></span> · <a href="https://github.com/tilezen/joerd/blob/master/docs/attribution.md">地形数据来源</a></footer>
+</article>
+</main>
+<script>
+'use strict';
+const $=s=>document.querySelector(s),player=$('video'),pane=$('.pane'),slider=$('#slider');
+const styles={native:'原生晕渲',single:'单光源',ink:'多尺度',label:'多尺度＋地名'};
+let cam='wide',style='ink',root,items;
+function buttons(nav,options,value,onchange){
+  $(nav).replaceChildren();
+  for(const [k,label] of Object.entries(options)){
+    const b=document.createElement('button');b.textContent=label;b.setAttribute('aria-pressed',String(k===value));
+    b.onclick=()=>{onchange(k);for(const el of $(nav).children)el.setAttribute('aria-pressed',String(b===el));refresh()};
+    $(nav).append(b);
+  }
+}
+function refresh(){
+  $('#back').src=$('#a').href=root+cam+'-original.jpg';
+  $('#front').src=$('#b').href=root+cam+'-'+style+'.jpg';
+  $('#front').alt=styles[style];$('#b').textContent=styles[style]+'原图 ↗';
+}
+function reveal(){
+  const on=$('#base').checked;
+  $('#cut').hidden=slider.hidden=!on;
+  pane.style.setProperty('--pos',(on?slider.value:0)+'%');
+  pane.style.cursor=on?'ew-resize':'default';
+}
+function scrub(e){
+  const rect=pane.getBoundingClientRect();
+  slider.value=(e.clientX-rect.left)*100/rect.width;reveal();
+}
+pane.onpointerdown=e=>{pane.setPointerCapture(e.pointerId);scrub(e)};
+pane.onpointermove=e=>{if(pane.hasPointerCapture(e.pointerId))scrub(e)};
+slider.oninput=$('#base').onchange=reveal;
+buttons('#locations',{wide:'南亚全景',east:'达卡周边',west:'西部山地'},cam,k=>cam=k);
+buttons('#styles',styles,style,k=>style=k);
+function openClip(id){
+  const entry=items.find(i=>i.id===id)||items[0];
+  root=entry.id+'/';$('#archive').value=entry.id;
+  for(const k of ['title','info','description','credits'])$('#'+k).textContent=entry[k];
+  player.poster=root+'poster.jpg';player.src=$('#mp4').href=root+'preview.mp4';
+  $('section').hidden=entry.comparison!=='south-asia-01';
+  if(!$('section').hidden){refresh();reveal()}
+  $('article').hidden=false;$('#err').hidden=true;
+}
+fetch('catalog.json',{cache:'no-store'}).then(r=>r.json()).then(data=>{
+ items=data;
+ for(const entry of items)$('#archive').add(new Option(entry.title,entry.id));
+ $('#archive').hidden=items.length<2;
+ $('#archive').onchange=e=>location.hash=e.target.value;
+ window.onhashchange=()=>openClip(location.hash.slice(1));window.onhashchange();
+}).catch(()=>{$('#err').textContent='样片目录加载失败，请刷新后重试。'});
+</script>
+</html>

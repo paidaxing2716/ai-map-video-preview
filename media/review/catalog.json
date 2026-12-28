@@ -1,5 +1,13 @@
 [
   {
+    "id": "map-art-02",
+    "title": "从三角洲到山前平原",
+    "info": "地图美术 02　／　12 秒　·　1080p　·　30 帧/秒　·　无声",
+    "description": "沿河网向西平移，再拉远看南亚全景。切换带字版和纯底图会保留播放位置。画面使用现代边界和示意配色。",
+    "credits": "Natural Earth / world-atlas · Mapzen Terrain Tiles © Mapzen contributors · SRTM courtesy of the U.S. Geological Survey · Noto Sans CJK",
+    "comparison": "south-asia-02"
+  },
+  {
     "id": "map-art-01",
     "title": "南亚全景到达卡",
     "info": "地图美术 01　／　6 秒　·　1080p　·　30 帧/秒　·　无声",

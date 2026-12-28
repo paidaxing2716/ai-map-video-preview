@@ -93,14 +93,19 @@ function videoVersion(k){
   const first=k==='first',old=player.ended?0:player.currentTime,play=!player.paused;
   player.pause();
   player.poster=root+(first?'first.jpg':'poster.jpg');
+  player.preload='auto';
+  player.onloadedmetadata=()=>{
+    player.onloadedmetadata=null;
+    if(old>0)player.currentTime=Math.min(old,player.duration);
+    if(play)player.play().catch(()=>{});
+  };
   player.src=$('#mp4').href=root+k+'.mp4';
-  if(old>0)player.currentTime=old;
-  if(play)player.play().catch(()=>{});
 }
 function openClip(id){
   const entry=items.find(i=>i.id===id)||items[0];
   root=entry.id+'/';$('#archive').value=entry.id;
   for(const k of ['title','info','description','credits'])$('#'+k).textContent=entry[k];
+  player.onloadedmetadata=null;player.preload='metadata';
   player.poster=root+'poster.jpg';player.src=$('#mp4').href=root+'preview.mp4';
   round2=entry.comparison==='south-asia-02';
   $('section').hidden=!(round2||entry.comparison==='south-asia-01');

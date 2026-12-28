@@ -1,5 +1,12 @@
 [
   {
+    "id": "short-test-03",
+    "title": "舰队在等谁？",
+    "info": "短测 03　·　10 秒　·　1080p　·　30 帧/秒　·　普通话男声旁白",
+    "description": "三艘舰船已经到齐，为什么还停在港外？跟着锚形港徽，从海上的编队转向岸边。现代海岸与虚构港区，仅作动作示意。",
+    "credits": "F 版地图 · Natural Earth / world-atlas · Mapzen Terrain Tiles © Mapzen contributors · SRTM courtesy of the U.S. Geological Survey · Noto Serif CJK / Noto Sans CJK · 舰船 Kongo1944.png © Alexpl（去底、裁切、缩放、旋转、着色、描边）https://commons.wikimedia.org/wiki/File:Kongo1944.png · CC BY 3.0 https://creativecommons.org/licenses/by/3.0/ · 坦克 PANZER TANK（水平翻转）charner1963 / Openclipart · CC0 https://openclipart.org/detail/188222/panzer-tank · 旁白由 AI 合成"
+  },
+  {
     "id": "short-test-02",
     "title": "海上会合",
     "info": "短测 02　·　10 秒　·　1080p　·　30 帧/秒　·　无声",

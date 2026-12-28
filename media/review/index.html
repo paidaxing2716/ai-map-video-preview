@@ -28,14 +28,14 @@ input{width:100%;margin:15px 0;accent-color:#e5c595;cursor:pointer}footer{font-s
 <p id="err" role="status">正在加载样片…</p>
 <article hidden>
 <small id="info"></small>
-<div class="row"><h1 id="title"></h1><select aria-label="选择测试片" id="archive"></select></div>
+<div class="row"><h1 id="title"></h1><select style="max-width:100%" aria-label="选择测试片" id="archive"></select></div>
 <p id="description"></p>
 <nav id="editions" aria-label="视频版本"></nav>
 <video controls muted playsinline preload="metadata" aria-label="测试片"></video>
 <div class="row"><p>支持全屏播放和拖动进度。</p><a id="mp4">单独打开 MP4 ↗</a></div>
 <section hidden>
-<div class="row"><h2>同一机位，比较底图</h2><label><input style="width:auto;margin:0" type="checkbox" id="base" checked> 显示左侧原版</label></div>
-<p>拖动分隔线比较画面。原生方案调整图层和设色，三种离线方案加上河网。带字版取自推镜首尾帧及西部试排。</p>
+<div class="row"><h2>同一机位，比较底图</h2><label><input style="width:auto;margin:0" type="checkbox" id="base" checked> 显示左侧对照</label></div>
+<p id="hint">拖动分隔线比较画面。原生方案调整图层和设色，三种离线方案加上河网。带字版取自推镜首尾帧及西部试排。</p>
 <nav id="locations" aria-label="机位"></nav>
 <nav id="styles" aria-label="处理方式"></nav>
 <div class="pane"><img id="back" alt="原版"><img id="front" alt="候选"><div id="cut"></div></div>
@@ -48,8 +48,9 @@ input{width:100%;margin:15px 0;accent-color:#e5c595;cursor:pointer}footer{font-s
 <script>
 'use strict';
 const $=s=>document.querySelector(s),player=$('video'),pane=$('.pane'),slider=$('#slider');
-const styles={native:'A 原生晕渲',single:'B 单光源',ink:'C 多尺度',soft:'D 柔化地形',label:'D 带地名'};
-let cam='wide',style='soft',root,items;
+const originalHint=$("#hint").textContent;
+const baseStyles={native:'A 原生晕渲',single:'B 单光源',ink:'C 多尺度',soft:'D 柔化地形',label:'D 带地名'};
+let cam,style,styles,root,items,round2;
 function buttons(nav,options,value,onchange){
   $(nav).replaceChildren();
   for(const [k,label] of Object.entries(options)){
@@ -61,6 +62,8 @@ function buttons(nav,options,value,onchange){
 function refresh(){
   $('#back').src=$('#a').href=root+cam+'-original.jpg';
   $('#front').src=$('#b').href=root+cam+'-'+style+'.jpg';
+  $('#back').alt=round2?'D 首轮':'原版';
+  $('#a').textContent=$('#back').alt+'原图 ↗';
   $('#front').alt=styles[style];$('#b').textContent=styles[style]+'原图 ↗';
 }
 function reveal(){
@@ -76,8 +79,16 @@ function scrub(e){
 pane.onpointerdown=e=>{pane.setPointerCapture(e.pointerId);scrub(e)};
 pane.onpointermove=e=>{if(pane.hasPointerCapture(e.pointerId))scrub(e)};
 slider.oninput=$('#base').onchange=reveal;
-buttons('#locations',{wide:'南亚全景',east:'达卡周边',west:'西部山地'},cam,k=>cam=k);
-buttons('#styles',styles,style,k=>style=k);
+function options(){
+  cam=round2?'east':'wide';style=round2?'atlas':'soft';
+  styles=round2?{atlas:'E 精修底图',caption:'E 标题与字幕'}:baseStyles;
+  $('#hint').textContent=round2
+    ?'左侧为第一轮 D 版，右侧为 E 版。拖动分隔线比较河口和山脊，或切到带字画面检查排版。'
+    :originalHint;
+  buttons('#locations',round2?{east:'东部河口',west:'西部山地',wide:'南亚全景'}:{wide:'南亚全景',east:'达卡周边',west:'西部山地'},cam,k=>cam=k);
+  buttons('#styles',styles,style,k=>style=k);
+  buttons('#editions',round2?{preview:'带标题与字幕',first:'纯底图'}:{preview:'D   坡度柔化',first:'C   多尺度原版'},'preview',videoVersion);
+}
 function videoVersion(k){
   const first=k==='first',old=player.ended?0:player.currentTime,play=!player.paused;
   player.pause();
@@ -91,10 +102,11 @@ function openClip(id){
   root=entry.id+'/';$('#archive').value=entry.id;
   for(const k of ['title','info','description','credits'])$('#'+k).textContent=entry[k];
   player.poster=root+'poster.jpg';player.src=$('#mp4').href=root+'preview.mp4';
-  $('section').hidden=entry.comparison!=='south-asia-01';
+  round2=entry.comparison==='south-asia-02';
+  $('section').hidden=!(round2||entry.comparison==='south-asia-01');
   $('#editions').hidden=$('section').hidden;
   if(!$('section').hidden){
-    buttons('#editions',{preview:'D   坡度柔化',first:'C   多尺度原版'},'preview',videoVersion);
+    options();
     refresh();reveal()
   }
   $('article').hidden=false;$('#err').hidden=true;

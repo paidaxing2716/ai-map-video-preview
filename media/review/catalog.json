@@ -1,5 +1,12 @@
 [
   {
+    "id": "short-test-01-v2",
+    "title": "山前集结 · 装甲车队",
+    "info": "短测 01　／　第二版　·　8 秒　·　1080p　·　30 帧/秒　·　无声",
+    "description": "沿红色箭头看车队从山麓驶向集结点。6.1 秒停车，金旗随后展开。采用现代边界和虚构编组，仅作动作示意。",
+    "credits": "F 版地图 · Natural Earth / world-atlas · Mapzen Terrain Tiles © Mapzen contributors · SRTM courtesy of the U.S. Geological Survey · Noto Serif CJK / Noto Sans CJK · 坦克插画 PANZER TANK（水平翻转）· charner1963 / Openclipart · CC0 1.0 · https://openclipart.org/detail/188222/panzer-tank"
+  },
+  {
     "id": "map-art-03",
     "title": "南亚地形图 · F 复古印刷版",
     "info": "地图美术 03　／　12 秒　·　1080p　·　30 帧/秒　·　无声",

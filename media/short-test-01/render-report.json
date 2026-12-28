@@ -1,0 +1,39 @@
+{
+  "sceneId": "scene.short-test-01",
+  "frames": 240,
+  "fps": 30,
+  "width": 1920,
+  "height": 1080,
+  "durationSeconds": 8,
+  "codec": "h264",
+  "bytes": 4937631,
+  "audio": false,
+  "plate": {
+    "script": "docs/map-art/03/plate.cjs",
+    "mode": "print",
+    "frame": 218
+  },
+  "card": {
+    "assetId": "research.r5.panzer",
+    "variant": "compact",
+    "size": [
+      132,
+      66
+    ]
+  },
+  "checks": {
+    "plateReusedPerFrame": true,
+    "cardGeoAnchoredToPlateProjection": true,
+    "arrowLeadsCard": true,
+    "quantityAppearsAtMs": 1900,
+    "statusFlagAppearsAtMs": 5100,
+    "subtitleSwitchesAtMs": 5000,
+    "distinctFramesNotStatic": true,
+    "fullDecode": true,
+    "pixelVerified": false
+  },
+  "engineGap": [
+    "timelineEngine / unitCards 的浏览器运行时未接入：本片在离线 canvas 管线内复刻了 position 缓动与进度语义。",
+    "F 版尚未成为 MapLibre 图层，因此引擎的 mapEffects 无法直接叠加在本底图上。"
+  ]
+}

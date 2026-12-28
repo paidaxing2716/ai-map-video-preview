@@ -1,5 +1,13 @@
 [
   {
+    "id": "map-art-03",
+    "title": "南亚地形图 · F 复古印刷版",
+    "info": "地图美术 03　／　12 秒　·　1080p　·　30 帧/秒　·　无声",
+    "description": "开头看三角洲的岛岸，7 秒看山脊和纸纹，最后看全景。切换版本会保留进度。画面采用现代边界和示意配色。",
+    "credits": "Natural Earth / world-atlas · Mapzen Terrain Tiles © Mapzen contributors · SRTM courtesy of the U.S. Geological Survey · Noto Serif CJK / Noto Sans CJK",
+    "comparison": "south-asia-03"
+  },
+  {
     "id": "map-art-02",
     "title": "从三角洲到山前平原",
     "info": "地图美术 02　／　12 秒　·　1080p　·　30 帧/秒　·　无声",

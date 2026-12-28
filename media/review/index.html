@@ -37,6 +37,7 @@ input{width:100%;margin:15px 0;accent-color:#e5c595;cursor:pointer}footer{font-s
 <div class="row"><h2>同一机位，比较底图</h2><label><input style="width:auto;margin:0" type="checkbox" id="base" checked> 显示左侧对照</label></div>
 <p id="hint">拖动分隔线比较画面。原生方案调整图层和设色，三种离线方案加上河网。带字版取自推镜首尾帧及西部试排。</p>
 <nav id="locations" aria-label="机位"></nav>
+<label id="control" hidden>左侧对照　<select id="baseline"></select></label>
 <nav id="styles" aria-label="处理方式"></nav>
 <div class="pane"><img id="back" alt="原版"><img id="front" alt="候选"><div id="cut"></div></div>
 <input type="range" aria-label="左右对比位置" id="slider" min="0" max="100" value="38">
@@ -50,19 +51,22 @@ input{width:100%;margin:15px 0;accent-color:#e5c595;cursor:pointer}footer{font-s
 const $=s=>document.querySelector(s),player=$('video'),pane=$('.pane'),slider=$('#slider');
 const originalHint=$("#hint").textContent;
 const baseStyles={native:'A 原生晕渲',single:'B 单光源',ink:'C 多尺度',soft:'D 柔化地形',label:'D 带地名'};
-let cam,style,styles,root,items,round2;
+let cam,style,styles,root,items,round2,round3;
+const hasE=()=>items.some(x=>x.id==='map-art-02');
 function buttons(nav,options,value,onchange){
   $(nav).replaceChildren();
   for(const [k,label] of Object.entries(options)){
-    const b=document.createElement('button');b.textContent=label;b.setAttribute('aria-pressed',String(k===value));
+    const b=document.createElement('button');b.dataset.key=k;b.textContent=label;b.setAttribute('aria-pressed',String(k===value));
     b.onclick=()=>{onchange(k);for(const el of $(nav).children)el.setAttribute('aria-pressed',String(b===el));refresh()};
     $(nav).append(b);
   }
 }
 function refresh(){
-  $('#back').src=$('#a').href=root+cam+'-original.jpg';
+  const base=$('#baseline'),which=round3?base.value:'original';
+  const left=round3&&['original','atlas'].includes(which)?'map-art-02/':root;
+  $('#back').src=$('#a').href=left+cam+'-'+which+'.jpg';
   $('#front').src=$('#b').href=root+cam+'-'+style+'.jpg';
-  $('#back').alt=round2?'D 首轮':'原版';
+  $('#back').alt=round3?base.selectedOptions[0].textContent:round2?'D 首轮':'原版';
   $('#a').textContent=$('#back').alt+'原图 ↗';
   $('#front').alt=styles[style];$('#b').textContent=styles[style]+'原图 ↗';
 }
@@ -79,7 +83,24 @@ function scrub(e){
 pane.onpointerdown=e=>{pane.setPointerCapture(e.pointerId);scrub(e)};
 pane.onpointermove=e=>{if(pane.hasPointerCapture(e.pointerId))scrub(e)};
 slider.oninput=$('#base').onchange=reveal;
+$('#baseline').onchange=refresh;
 function options(){
+  $('#control').hidden=!round3;
+  if(round3){
+    cam='east';style='print';
+    const base=$('#baseline');
+    base.replaceChildren();
+    if(hasE())base.append(new Option('E 河口版','atlas'),new Option('D 山地版','original'));
+    base.append(new Option('素版','plain'),new Option('重做旧版','aged'));
+    styles={print:'F 复古印刷',caption:'F 带字版',plain:'素版',aged:'重做旧版'};
+    $('#hint').textContent='选机位，再选左侧对照。下排按钮切换右侧画面。拖动分隔线，观察河口墨线、山脊和大片平原的纸纹。';
+    buttons('#locations',{east:'东部河口',west:'西部山地',wide:'南亚全景'},cam,k=>cam=k);
+    buttons('#styles',styles,style,k=>style=k);
+    const films={preview:'F 带字版',first:'F 纯底图'};
+    if(hasE())Object.assign(films,{previous:'E 带字版',clean:'E 纯底图'});
+    buttons('#editions',films,'preview',videoVersion);
+    return;
+  }
   cam=round2?'east':'wide';style=round2?'atlas':'soft';
   styles=round2?{atlas:'E 精修底图',caption:'E 标题与字幕'}:baseStyles;
   $('#hint').textContent=round2
@@ -90,25 +111,28 @@ function options(){
   buttons('#editions',round2?{preview:'带标题与字幕',first:'纯底图'}:{preview:'D   坡度柔化',first:'C   多尺度原版'},'preview',videoVersion);
 }
 function videoVersion(k){
-  const first=k==='first',old=player.ended?0:player.currentTime,play=!player.paused;
+  const folder=k==='previous'||k==='clean'?'map-art-02/':root;
+  const first=k==='first'||k==='clean',old=player.ended?0:player.currentTime,play=!player.paused;
   player.pause();
-  player.poster=root+(first?'first.jpg':'poster.jpg');
+  player.poster=folder+(first?'first.jpg':'poster.jpg');
   player.preload='auto';
   player.onloadedmetadata=()=>{
     player.onloadedmetadata=null;
     if(old>0)player.currentTime=Math.min(old,player.duration);
     if(play)player.play().catch(()=>{});
   };
-  player.src=$('#mp4').href=root+k+'.mp4';
+  player.src=$('#mp4').href=folder+(first?'first':'preview')+'.mp4';
 }
 function openClip(id){
   const entry=items.find(i=>i.id===id)||items[0];
+  $('#base').checked=true;slider.value=38;
   root=entry.id+'/';$('#archive').value=entry.id;
   for(const k of ['title','info','description','credits'])$('#'+k).textContent=entry[k];
   player.onloadedmetadata=null;player.preload='metadata';
   player.poster=root+'poster.jpg';player.src=$('#mp4').href=root+'preview.mp4';
   round2=entry.comparison==='south-asia-02';
-  $('section').hidden=!(round2||entry.comparison==='south-asia-01');
+  round3=entry.comparison==='south-asia-03';
+  $('section').hidden=!(round3||round2||entry.comparison==='south-asia-01');
   $('#editions').hidden=$('section').hidden;
   if(!$('section').hidden){
     options();

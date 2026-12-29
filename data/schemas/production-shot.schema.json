@@ -1,0 +1,425 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ai-map-video.local/schemas/production-shot.schema.json",
+  "title": "Offline map production shot 1.0.0",
+  "description": "Absolute milliseconds, [longitude,latitude], 1920x1080 px. Track keys are relative to their window. Run check:shot for references, timing, projected frame coverage and media.",
+  "oneOf": [{"$ref":"#/$defs/convoy"},{"$ref":"#/$defs/assembly"},{"$ref":"#/$defs/rendezvous"}],
+  "$defs": {
+    "ms": {"type":"integer","minimum":0,"maximum":3600000},
+    "geo": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 2,
+      "prefixItems": [{"type":"number","minimum":-180,"maximum":180},{"type":"number","minimum":-85,"maximum":85}]
+    },
+    "screen": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 2,
+      "prefixItems": [{"type":"number","minimum":0,"maximum":1920},{"type":"number","minimum":0,"maximum":1080}]
+    },
+    "point": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["timeMs","value"],
+      "properties": {
+        "timeMs": {"$ref":"#/$defs/ms"},
+        "value": {"type":"number","minimum":0,"maximum":1},
+        "easing": {"enum":["linear","ease-in-out","step"]}
+      }
+    },
+    "caption": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["startMs","endMs","text"],
+      "properties": {
+        "startMs": {"$ref":"#/$defs/ms"},
+        "endMs": {"$ref":"#/$defs/ms"},
+        "text": {"type":"string","pattern":"\\S"},
+        "afterArrival": {"type":"boolean"}
+      }
+    },
+    "label": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["text","position","fontPx"],
+      "properties": {
+        "text": {"type":"string","pattern":"\\S"},
+        "position": {"$ref":"#/$defs/geo"},
+        "fontPx": {"type":"number","exclusiveMinimum":0}
+      }
+    },
+    "land": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id","assetId","startMs","endMs","route","role","label","quantity","unit"],
+      "properties": {
+        "id": {"type":"string","pattern":"^[a-zA-Z0-9][a-zA-Z0-9_.-]*$"},
+        "assetId": {"type":"string","pattern":"^[a-zA-Z0-9][a-zA-Z0-9_.-]*$"},
+        "startMs": {"$ref":"#/$defs/ms"},
+        "endMs": {"$ref":"#/$defs/ms"},
+        "route": {"type":"array","minItems":2,"items":{"$ref":"#/$defs/geo"}},
+        "role": {"const":"land"},
+        "label": {"type":"string","pattern":"\\S"},
+        "quantity": {"type":"integer","minimum":1,"maximum":999},
+        "unit": {"type":"string","pattern":"\\S"}
+      }
+    },
+    "ship": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id","assetId","startMs","endMs","route","role","lengthPx"],
+      "properties": {
+        "id": {"type":"string","pattern":"^[a-zA-Z0-9][a-zA-Z0-9_.-]*$"},
+        "assetId": {"type":"string","pattern":"^[a-zA-Z0-9][a-zA-Z0-9_.-]*$"},
+        "startMs": {"$ref":"#/$defs/ms"},
+        "endMs": {"$ref":"#/$defs/ms"},
+        "route": {"type":"array","minItems":2,"items":{"$ref":"#/$defs/geo"}},
+        "role": {"const":"sea"},
+        "lengthPx": {"type":"number","exclusiveMinimum":0},
+        "delayBias": {"type":"number","minimum":0,"maximum":1},
+        "brake": {"type":"number","exclusiveMinimum":0,"exclusiveMaximum":1}
+      }
+    },
+    "plane": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id","assetId","startMs","endMs","route","role","lengthPx"],
+      "properties": {
+        "id": {"type":"string","pattern":"^[a-zA-Z0-9][a-zA-Z0-9_.-]*$"},
+        "assetId": {"type":"string","pattern":"^[a-zA-Z0-9][a-zA-Z0-9_.-]*$"},
+        "startMs": {"$ref":"#/$defs/ms"},
+        "endMs": {"$ref":"#/$defs/ms"},
+        "route": {"type":"array","minItems":2,"items":{"$ref":"#/$defs/geo"}},
+        "role": {"const":"air"},
+        "lengthPx": {"type":"number","exclusiveMinimum":0}
+      }
+    },
+    "heading": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["stage","side","anchorPx","color","subtitle"],
+      "properties": {
+        "stage": {"enum":["open","travel","result"]},
+        "side": {"enum":["left","right"]},
+        "anchorPx": {"$ref":"#/$defs/screen"},
+        "color": {"type":"string","pattern":"^#[0-9a-fA-F]{6}$"},
+        "subtitle": {"type":"string","pattern":"\\S"},
+        "title": {"type":"string","pattern":"\\S"}
+      }
+    },
+    "voiceGroup": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["captions"],
+      "properties": {
+        "captions": {"type":"array","minItems":1,"items":{"type":"integer","minimum":0}},
+        "cue": {"type":"string","pattern":"\\S"},
+        "after": {"type":"string","pattern":"\\S"},
+        "offsetMs": {"type":"integer","minimum":-3600000,"maximum":3600000}
+      }
+    },
+    "audio": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["voice"],
+      "properties": {
+        "voice": {"type":"string","pattern":"\\S"},
+        "narration": {"type":"array","minItems":1,"items":{"$ref":"#/$defs/voiceGroup"}},
+        "cuts": {"type":"string","pattern":"\\S"}
+      }
+    },
+    "convoy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["shotVersion","id","template","durationMs","fps","camera","units","captions","style","action"],
+      "properties": {
+        "shotVersion": {"const":"1.0.0"},
+        "id": {"type":"string","pattern":"^[a-zA-Z0-9][a-zA-Z0-9_.-]*$"},
+        "template": {"const":"convoy"},
+        "durationMs": {"type":"integer","minimum":1,"maximum":3600000},
+        "fps": {"type":"integer","minimum":1,"maximum":60},
+        "camera": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["timeMs","zoom","center"],
+            "properties": {
+              "timeMs": {"$ref":"#/$defs/ms"},
+              "zoom": {"type":"number","minimum":2,"maximum":10},
+              "center": {"$ref":"#/$defs/geo"},
+              "easing": {"enum":["linear","ease-in-out"]},
+              "bearing": {"const":0},
+              "pitch": {"const":0}
+            }
+          }
+        },
+        "units": {"type":"array","minItems":1,"maxItems":1,"items":{"$ref":"#/$defs/land"}},
+        "captions": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["startMs","endMs","text"],
+            "properties": {
+              "startMs": {"$ref":"#/$defs/ms"},
+              "endMs": {"$ref":"#/$defs/ms"},
+              "text": {"type":"string","pattern":"\\S"},
+              "afterArrival": {"type":"boolean"},
+              "opacity": {"type":"array","minItems":1,"items":{"$ref":"#/$defs/point"}}
+            }
+          }
+        },
+        "style": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["plate","title","note","kicker","destination","labels"],
+          "properties": {
+            "plate": {"const":"F"},
+            "title": {"type":"string","pattern":"\\S"},
+            "note": {"type":"string","pattern":"\\S"},
+            "kicker": {"type":"string","pattern":"\\S"},
+            "destination": {"type":"string","pattern":"\\S"},
+            "labels": {
+              "type": "array",
+              "minItems": 0,
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["text","position","fontPx"],
+                "properties": {
+                  "text": {"type":"string","pattern":"\\S"},
+                  "position": {"$ref":"#/$defs/geo"},
+                  "fontPx": {"type":"number","exclusiveMinimum":0},
+                  "gapPx": {"type":"number","minimum":0}
+                }
+              }
+            },
+            "titleAtPx": {"$ref":"#/$defs/screen"},
+            "flagColor": {"type":"string","pattern":"^#[0-9a-fA-F]{6}$"}
+          }
+        },
+        "action": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["titleInMs","titleOutMs","cardMs","quantityMs","flagMs","arrow"],
+          "properties": {
+            "titleInMs": {"$ref":"#/$defs/ms"},
+            "titleOutMs": {"$ref":"#/$defs/ms"},
+            "cardMs": {"$ref":"#/$defs/ms"},
+            "quantityMs": {"$ref":"#/$defs/ms"},
+            "flagMs": {"$ref":"#/$defs/ms"},
+            "arrow": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["startMs","endMs","progress"],
+              "properties": {
+                "startMs": {"$ref":"#/$defs/ms"},
+                "endMs": {"$ref":"#/$defs/ms"},
+                "progress": {"type":"array","minItems":1,"items":{"$ref":"#/$defs/point"}}
+              }
+            },
+            "showDestinationMs": {"$ref":"#/$defs/ms"}
+          }
+        },
+        "$schema": {"type":"string","pattern":"\\S"},
+        "metadata": {"type":"string","pattern":"\\S"},
+        "audio": {"$ref":"#/$defs/audio"},
+        "reviewMs": {"type":"array","minItems":1,"items":{"$ref":"#/$defs/ms"}}
+      }
+    },
+    "assembly": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["shotVersion","id","template","durationMs","fps","camera","units","captions","style","action"],
+      "properties": {
+        "shotVersion": {"const":"1.0.0"},
+        "id": {"type":"string","pattern":"^[a-zA-Z0-9][a-zA-Z0-9_.-]*$"},
+        "template": {"const":"assembly"},
+        "durationMs": {"type":"integer","minimum":1,"maximum":3600000},
+        "fps": {"type":"integer","minimum":1,"maximum":60},
+        "camera": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["timeMs","zoom","center","scale"],
+            "properties": {
+              "timeMs": {"$ref":"#/$defs/ms"},
+              "zoom": {"type":"number","minimum":2,"maximum":10},
+              "center": {"$ref":"#/$defs/geo"},
+              "scale": {"type":"number","exclusiveMinimum":0}
+            }
+          }
+        },
+        "units": {"type":"array","minItems":1,"items":{"oneOf":[{"$ref":"#/$defs/ship"},{"$ref":"#/$defs/plane"}]}},
+        "captions": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["startMs","endMs","text"],
+            "properties": {
+              "startMs": {"$ref":"#/$defs/ms"},
+              "endMs": {"$ref":"#/$defs/ms"},
+              "text": {"type":"string","pattern":"\\S"},
+              "afterArrival": {"type":"boolean"},
+              "afterShip": {"type":"string","pattern":"^[a-zA-Z0-9][a-zA-Z0-9_.-]*$"}
+            }
+          }
+        },
+        "style": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["plate","title","note","region","counter","target","labels"],
+          "properties": {
+            "plate": {"const":"F"},
+            "title": {"type":"string","pattern":"\\S"},
+            "note": {"type":"string","pattern":"\\S"},
+            "region": {"type":"string","pattern":"\\S"},
+            "counter": {"type":"string","pattern":"\\S"},
+            "target": {"type":"string","pattern":"\\S"},
+            "labels": {"type":"array","minItems":0,"items":{"$ref":"#/$defs/label"}},
+            "titleAtPx": {"$ref":"#/$defs/screen"},
+            "captionMode": {"enum":["stages","timed"]}
+          }
+        },
+        "action": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["counterMs","area","wake"],
+          "properties": {
+            "counterMs": {"$ref":"#/$defs/ms"},
+            "area": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["center","radiusDeg","revealMs","openMs"],
+              "properties": {
+                "center": {"$ref":"#/$defs/geo"},
+                "radiusDeg": {
+                  "type": "array",
+                  "minItems": 2,
+                  "maxItems": 2,
+                  "prefixItems": [{"type":"number","exclusiveMinimum":0},{"type":"number","exclusiveMinimum":0}]
+                },
+                "revealMs": {"$ref":"#/$defs/ms"},
+                "openMs": {"type":"integer","minimum":1}
+              }
+            },
+            "wake": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["growMs","initial","durationMs","width","length"],
+              "properties": {
+                "growMs": {"type":"integer","minimum":1},
+                "initial": {"type":"number","minimum":0,"maximum":1},
+                "durationMs": {"type":"integer","minimum":1},
+                "width": {"type":"number","exclusiveMinimum":0},
+                "length": {"type":"number","exclusiveMinimum":0}
+              }
+            }
+          }
+        },
+        "$schema": {"type":"string","pattern":"\\S"},
+        "metadata": {"type":"string","pattern":"\\S"},
+        "audio": {"$ref":"#/$defs/audio"},
+        "reviewMs": {"type":"array","minItems":1,"items":{"$ref":"#/$defs/ms"}}
+      }
+    },
+    "rendezvous": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["shotVersion","id","template","durationMs","fps","camera","units","captions","style","action","from"],
+      "properties": {
+        "shotVersion": {"const":"1.0.0"},
+        "id": {"type":"string","pattern":"^[a-zA-Z0-9][a-zA-Z0-9_.-]*$"},
+        "template": {"const":"rendezvous"},
+        "durationMs": {"type":"integer","minimum":1,"maximum":3600000},
+        "fps": {"type":"integer","minimum":1,"maximum":60},
+        "camera": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["timeMs","zoom","anchorPx"],
+            "properties": {
+              "timeMs": {"$ref":"#/$defs/ms"},
+              "zoom": {"type":"number","minimum":2,"maximum":10},
+              "anchorPx": {"$ref":"#/$defs/screen"}
+            }
+          }
+        },
+        "units": {"type":"array","minItems":1,"maxItems":1,"items":{"$ref":"#/$defs/land"}},
+        "captions": {"type":"array","minItems":1,"items":{"$ref":"#/$defs/caption"}},
+        "style": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["plate","title","note","fleetName","fleetUnit","labels","headings"],
+          "properties": {
+            "plate": {"const":"F"},
+            "title": {"type":"string","pattern":"\\S"},
+            "note": {"type":"string","pattern":"\\S"},
+            "fleetName": {"type":"string","pattern":"\\S"},
+            "fleetUnit": {"type":"string","pattern":"\\S"},
+            "labels": {
+              "type": "array",
+              "minItems": 0,
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["text","position","fontPx"],
+                "properties": {
+                  "text": {"type":"string","pattern":"\\S"},
+                  "position": {"$ref":"#/$defs/geo"},
+                  "fontPx": {"type":"number","exclusiveMinimum":0},
+                  "phase": {"const":"shore"}
+                }
+              }
+            },
+            "headings": {"type":"array","minItems":1,"items":{"$ref":"#/$defs/heading"}},
+            "arrivalOffsetPx": {"type":"array","minItems":2,"maxItems":2,"prefixItems":[{"type":"number"},{"type":"number"}]}
+          }
+        },
+        "action": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["port","askMs","panMs","shoreMs","cardMs","flagDelayMs","resolveDelayMs"],
+          "properties": {
+            "port": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["name","position"],
+              "properties": {"name":{"type":"string","pattern":"\\S"},"position":{"$ref":"#/$defs/geo"}}
+            },
+            "askMs": {"$ref":"#/$defs/ms"},
+            "panMs": {"$ref":"#/$defs/ms"},
+            "shoreMs": {"$ref":"#/$defs/ms"},
+            "cardMs": {"$ref":"#/$defs/ms"},
+            "flagDelayMs": {"$ref":"#/$defs/ms"},
+            "resolveDelayMs": {"$ref":"#/$defs/ms"}
+          }
+        },
+        "from": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["shot","id"],
+          "properties": {
+            "shot": {"type":"string","pattern":"\\S"},
+            "id": {"type":"string","pattern":"^[a-zA-Z0-9][a-zA-Z0-9_.-]*$"},
+            "unitIds": {"type":"array","minItems":1,"items":{"type":"string","pattern":"^[a-zA-Z0-9][a-zA-Z0-9_.-]*$"}}
+          }
+        },
+        "$schema": {"type":"string","pattern":"\\S"},
+        "metadata": {"type":"string","pattern":"\\S"},
+        "audio": {"$ref":"#/$defs/audio"},
+        "reviewMs": {"type":"array","minItems":1,"items":{"$ref":"#/$defs/ms"}}
+      }
+    }
+  }
+}

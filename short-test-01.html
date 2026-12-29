@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101a22">
+<title>短测 01 · 装甲车队走进 F 版地图</title>
+<style>
+  :root{color-scheme:dark;--bg:#101a22;--panel:#172630;--line:#29404b;--muted:#9bb0b9;--text:#eaf1f2;--accent:#d5a85c}
+  *{box-sizing:border-box}
+  body{margin:0;background:radial-gradient(ellipse at 15% 0%,#213743 0,transparent 42%),var(--bg);
+       color:var(--text);font:15px/1.6 Inter,"Segoe UI","Microsoft YaHei",sans-serif}
+  header{display:flex;align-items:center;justify-content:space-between;gap:20px;
+         padding:18px clamp(16px,4vw,52px);border-bottom:1px solid var(--line)}
+  .brand{display:flex;align-items:center;gap:12px}
+  .mark{display:grid;place-items:center;width:38px;height:38px;border:1px solid #8d7449;
+        border-radius:10px;color:var(--accent);font-weight:800}
+  h1{margin:0;font-size:18px;letter-spacing:.08em}
+  .sub{color:var(--muted);font-size:12px;margin-top:2px}
+  .nav{display:flex;gap:9px}
+  .nav a{color:var(--muted);text-decoration:none;font-size:13px;border:1px solid var(--line);
+         border-radius:8px;padding:7px 13px}
+  .nav a:hover{color:var(--text)}
+  main{max-width:1500px;margin:auto;padding:26px clamp(12px,3vw,40px) 44px}
+  .eyebrow{color:var(--accent);font-size:11px;letter-spacing:.16em;font-weight:700}
+  h2{font-size:26px;margin:6px 0 6px}
+  .desc{color:var(--muted);margin:0 0 22px;font-size:13px;max-width:860px}
+  .card{border:1px solid var(--line);border-radius:13px;background:var(--panel);
+        padding:20px;margin-bottom:22px}
+  .card h3{margin:0 0 4px;font-size:17px}
+  .card .hint{color:var(--muted);font-size:12px;margin:0 0 14px}
+  video{display:block;width:100%;max-height:680px;background:#0b1319;border-radius:9px}
+  img{display:block;width:100%;height:auto;border-radius:9px;background:#0b1319}
+  .meta{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:12px;color:var(--muted);font-size:12px}
+  .meta b{color:var(--text);font-weight:600}
+  .strip{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:6px}
+  .strip figure{margin:0}
+  .strip figcaption{color:var(--muted);font-size:11px;margin-top:5px;text-align:center}
+  .strip img{border:1px solid var(--line)}
+  @media(max-width:820px){.strip{grid-template-columns:1fr 1fr}.nav{display:none}}
+  table{width:100%;border-collapse:collapse;font-size:13px;margin-top:8px}
+  th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line)}
+  th{color:var(--muted);font-weight:600;font-size:12px}
+  .ok{color:#8fd18f;font-weight:700}
+  .warn{color:#d5a85c;font-weight:700}
+  footer{max-width:1500px;margin:auto;padding:0 clamp(12px,3vw,40px) 40px;color:var(--muted);font-size:12px}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <span class="mark">M</span>
+    <div>
+      <h1>MAP VIDEO LAB</h1>
+      <div class="sub">短测 01 · 装甲车队走进 F 版地图</div>
+    </div>
+  </div>
+  <nav class="nav">
+    <a href="./media/review/">← 样片室</a>
+    <a href="./preview.html">预览中心</a>
+  </nav>
+</header>
+
+<main>
+  <div class="eyebrow">SHORT TEST 01　/　第一版</div>
+  <h2>8 秒 · 山前平原 · 装甲车队行进与抵达</h2>
+  <p><a style="color:var(--accent);font-weight:700" href="./media/review/?v=st01v2#short-test-01-v2">▶ 播放新版《山前集结》</a></p>
+  <p class="desc">
+    按 <code>docs/SHORT_TEST_01.md</code> 制作。验证目标不是美术定稿，而是
+    <strong>观众在正常速度下能否读出「谁在移动、朝哪里走、何时抵达」</strong>。
+    底图为地图美术 03 的 F 版西部机位，逐帧重绘。
+  </p>
+
+  <section class="card">
+    <h3>成片</h3>
+    <p class="hint">8 秒 · 240 帧 · 1920×1080 · 30 fps · H.264 · 无音频</p>
+    <video id="v" controls playsinline preload="metadata" poster="./media/short-test-01/poster.jpg">
+      <source src="./media/short-test-01/short-test-01.mp4" type="video/mp4">
+      当前浏览器不支持 MP4 播放。
+    </video>
+    <div class="meta" id="meta">正在读取视频信息…</div>
+  </section>
+
+  <section class="card">
+    <h3>关键时刻</h3>
+    <p class="hint">0s 起幅 / 2s 行进 / 4s 箭头满 / 5s 抵达切换 / 6s 状态旗 / 8s 收尾</p>
+    <div class="strip">
+      <figure><img src="./media/short-test-01/frame-000.jpg" alt="0 秒"><figcaption>0.0s　起幅，无叠加</figcaption></figure>
+      <figure><img src="./media/short-test-01/frame-060.jpg" alt="2 秒"><figcaption>2.0s　牌与箭头就位</figcaption></figure>
+      <figure><img src="./media/short-test-01/frame-120.jpg" alt="4 秒"><figcaption>4.0s　箭头延伸至满</figcaption></figure>
+      <figure><img src="./media/short-test-01/frame-150.jpg" alt="5 秒"><figcaption>5.0s　抵达切换</figcaption></figure>
+      <figure><img src="./media/short-test-01/frame-180.jpg" alt="6 秒"><figcaption>6.0s　状态旗出现</figcaption></figure>
+      <figure><img src="./media/short-test-01/frame-239.jpg" alt="8 秒"><figcaption>8.0s　收尾留白</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="card">
+    <h3>验收状态</h3>
+    <p class="hint">自动化断言 13/13 通过；人工审片尚未完成</p>
+    <table>
+      <tr><th>检查项</th><th>结果</th></tr>
+      <tr><td>时长在 6–10 秒内</td><td class="ok">8s</td></tr>
+      <tr><td>编码 / 分辨率 / 帧率</td><td class="ok">H.264 / 1920×1080 / 30fps / 240 帧</td></tr>
+      <tr><td>完整解码</td><td class="ok">无错误</td></tr>
+      <tr><td>画面持续变化（非静态）</td><td class="ok">帧差采样 10000+</td></tr>
+      <tr><td>数量徽标 / 状态旗时点</td><td class="ok">1900ms / 5100ms</td></tr>
+      <tr><td>字幕切换</td><td class="ok">5000ms</td></tr>
+      <tr><td>车队位移方向</td><td class="ok">东南 dx=0.150 dy=0.125</td></tr>
+      <tr><td>箭头先于车队到位</td><td class="ok">3200ms &lt; 6500ms</td></tr>
+      <tr><td>人工审片（可读性 / 遮挡 / 手机宽度）</td><td class="warn">待确认</td></tr>
+      <tr><td>引擎运行时接入</td><td class="warn">未接通（离线复刻语义）</td></tr>
+    </table>
+  </section>
+
+  <section class="card">
+    <h3>请重点看这几处</h3>
+    <p class="hint">这些是脚本判断不了、需要人眼确认的地方</p>
+    <table>
+      <tr><th>观察点</th><th>怎么判断</th></tr>
+      <tr><td>动作可读性</td><td>关掉声音看一遍，能否说出「谁在动、朝哪走、什么时候到」</td></tr>
+      <tr><td>遮挡关系</td><td>牌有没有压住箭头尖，箭头有没有压住字幕</td></tr>
+      <tr><td>手机宽度</td><td>把浏览器缩到手机宽度，字幕和牌面文字还认不认得出</td></tr>
+      <tr><td>起步与停车</td><td>2 秒起步、5 秒减速时，画面有没有突跳或错层</td></tr>
+    </table>
+  </section>
+</main>
+
+<footer>
+  底图：本项目 F 版制图（print 模式 / 西部机位 frame 218），逐帧重绘，非静态截图平移<br>
+  装备：charner1963 / Openclipart，CC0-1.0 · 现代边界、虚构编组、示意数量，不代表任何实际战役
+</footer>
+
+<script>
+(() => {
+  const v = document.getElementById('v');
+  const meta = document.getElementById('meta');
+  fetch('./media/short-test-01/render-report.json', { cache: 'no-store' })
+    .then(r => { if (!r.ok) throw new Error('no report'); return r.json(); })
+    .then(rep => {
+      meta.innerHTML = [
+        `<span><b>${rep.frames}</b> 帧</span>`,
+        `<span><b>${rep.width}×${rep.height}</b></span>`,
+        `<span><b>${rep.fps}</b> FPS</span>`,
+        `<span><b>${(rep.bytes / 1048576).toFixed(2)}</b> MB</span>`,
+        `<span>底图 <b>${rep.plate.mode}</b> · frame <b>${rep.plate.frame}</b></span>`,
+      ].join('');
+    })
+    .catch(() => { meta.textContent = '视频信息读取失败，仍可直接播放。'; });
+})();
+</script>
+</body>
+</html>

@@ -7,7 +7,12 @@
   <link href="https://unpkg.com/maplibre-gl@5.6.2/dist/maplibre-gl.css" rel="stylesheet" />
   <link href="./css/style.css" rel="stylesheet" />
   <style>
-    .latest-video-toggle{margin-left:12px;border:1px solid #879786;background:#344b3c;color:#f0ead8;padding:7px 11px;cursor:pointer}
+    .latest-video-toggle,.review-link{font:inherit;font-size:13px;white-space:nowrap;border-radius:4px}
+    .review-link{padding:8px 14px;background:#ebc889;color:#192c21;text-decoration:none;font-weight:700}
+    .review-link:hover,.review-link:focus-visible{background:#ffe2aa}
+    @media(max-width:900px){.topbar{padding:0 12px}.topbar #statusText,.topbar .status-dot{display:none}}
+    @media(max-width:440px){.topbar .brand>div{display:none}.topbar .status{gap:6px}}
+    .latest-video-toggle{border:1px solid #879786;background:#344b3c;color:#f0ead8;padding:7px 11px;cursor:pointer}
     .latest-video-panel{position:absolute;z-index:30;top:72px;right:20px;width:min(460px,calc(100vw - 32px));padding:15px;background:rgba(24,39,32,.97);color:#eee9d9;border:1px solid #9b987d;box-shadow:0 12px 36px #14221988}
     .latest-video-panel[hidden]{display:none}.latest-video-panel h2{font-size:16px;margin:0 0 10px}
     .latest-video-panel video{display:block;width:100%;max-height:260px;background:#080d0b}
@@ -19,18 +24,18 @@
 <body>
   <header class="topbar">
     <div class="brand"><span class="brand-mark">M</span><div><strong>MAP VIDEO LAB</strong><small>地图视频引擎 · MVP 01</small></div></div>
-    <div class="status"><span class="status-dot"></span><span id="statusText">正在加载地图数据…</span><button id="latestVideoToggle" class="latest-video-toggle" type="button">▶ 最新成片</button></div>
+    <div class="status"><span class="status-dot"></span><span id="statusText">正在加载地图数据…</span><button id="latestVideoToggle" class="latest-video-toggle" type="button">引擎演示</button><a class="review-link" href="./short-test-01.html">短测初版</a><a class="review-link" href="./media/review/?v=st03#short-test-03">▶ 最新成片</a></div>
   </header>
   <main class="workspace">
-    <section id="latestVideoPanel" class="latest-video-panel" hidden aria-label="最新生成视频">
+    <section id="latestVideoPanel" class="latest-video-panel" hidden aria-label="引擎演示">
       <button id="latestVideoClose" class="latest-video-close" type="button" aria-label="关闭">×</button>
-      <h2>最新生成视频</h2>
+      <h2>引擎演示</h2>
       <video id="latestVideo" controls playsinline preload="metadata" poster="./media/contact-sheet.jpg">
         <source id="latestVideoSource" src="./media/first-official-test.mp4" type="video/mp4">
         当前浏览器不支持 MP4 播放。
       </video>
       <div id="latestVideoMeta" class="latest-video-meta">正在读取视频信息…</div>
-      <p id="latestVideoStatus" class="latest-video-status" aria-live="polite">加载最新测试样片…</p>
+      <p id="latestVideoStatus" class="latest-video-status" aria-live="polite">加载引擎演示…</p>
     </section>
     <div id="map" aria-label="南亚地图"></div>
     <div class="map-vignette"></div>
@@ -111,7 +116,7 @@
       video.poster='./media/contact-sheet.jpg?v='+v;
       video.load();
       meta.textContent=[report.durationSeconds+' 秒',report.width+' × '+report.height,report.fps+' FPS',report.codec||'H.264',report.generatedAt?new Date(report.generatedAt).toLocaleString():''].filter(Boolean).join(' · ');
-      status.textContent='最新样片已就绪，可直接在网页内播放。';
+      status.textContent='这是引擎演示。请点击顶部的“最新成片”查看地图样片。';
     })
     .catch(()=>{meta.textContent='暂无已发布的 MP4 测试样片。';status.textContent='等待下一次成功渲染后自动更新。';});
 })();
